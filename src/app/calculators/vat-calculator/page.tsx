@@ -13,7 +13,7 @@ const PAGE_URL = `${siteConfig.url}/calculators/vat-calculator`;
 export const metadata: Metadata = {
   title: "VAT Calculator South Africa — Add or Reverse 15% VAT",
   description:
-    "Free South African VAT calculator. Add or remove 15% VAT from any amount instantly, with the working shown. No signup, nothing uploaded — runs entirely in your browser.",
+    "Free VAT calculator for South Africa. Add or reverse 15% VAT, calculate inclusive and exclusive prices in rand, and see the working instantly.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "VAT Calculator South Africa — Add or Reverse 15% VAT",
@@ -126,14 +126,12 @@ export default function VatCalculatorPage() {
           <section className="mt-10 border-t border-navy/10 pt-8 dark:border-white/10">
             <h2 className="text-xl font-bold text-navy dark:text-white">Do you need to charge VAT at all?</h2>
             <p className="mt-3 text-sm leading-relaxed text-navy/75 dark:text-white/70">
-              Only if you&rsquo;re registered with SARS as a VAT vendor. Registration becomes compulsory once your
-              taxable turnover exceeds R1 million in any rolling twelve-month period, and you can register
-              voluntarily from R50,000. Charging VAT, or issuing a document that looks like a tax invoice, without
+              Only if you&rsquo;re registered with SARS as a VAT vendor. Check the current compulsory and voluntary registration thresholds and eligibility rules with SARS before registering. Charging VAT, or issuing a document that looks like a tax invoice, without
               being registered is not allowed — and it&rsquo;s a common mistake for a growing business that crosses
               the threshold mid-year without noticing.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-navy/75 dark:text-white/70">
-              A valid tax invoice needs the words &ldquo;Tax Invoice&rdquo;, your name, address and VAT number, the
+              See the official <a href="https://www.sars.gov.za/types-of-tax/value-added-tax/" className="font-semibold text-gold hover:underline">SARS VAT guidance</a> for current registration and invoicing rules. A valid tax invoice needs the words &ldquo;Tax Invoice&rdquo;, your name, address and VAT number, the
               date and a unique invoice number, a description of what was supplied, the amount, and the VAT charged
               — plus the buyer&rsquo;s details for anything over R5,000.
             </p>
