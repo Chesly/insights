@@ -12,7 +12,7 @@ const PAGE_URL = `${siteConfig.url}/calculators`;
 export const metadata: Metadata = {
   title: "Free Business Calculators for South African SMEs",
   description:
-    "Free South African business calculators: tender bids, 80/20 and 90/10 points, funding readiness, business loan repayments, import costs, VAT and retention. No signup.",
+    "Free South African business calculators for VAT, tender points, funding readiness, loan repayments, import costs and retention. No signup.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "Free Business Calculators for South African SMEs",
@@ -63,6 +63,10 @@ export default function CalculatorsHubPage() {
       />
 
       <div className="container-page py-12">
+        <section className="mb-8 max-w-3xl">
+          <h2 className="text-xl font-bold">Choose the right calculator for your business</h2>
+          <p className="mt-3 leading-relaxed">Preparing a government tender? Start with the tender bid and preference points calculators. Planning cash flow? Use the VAT, loan repayment or retention calculators. If you are applying for business funding, start with funding readiness. Results are planning estimates; check the applicable tender documents, tax rules and lender terms before making decisions.</p>
+        </section>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {CALCULATORS.map((c) => (
             <Link
