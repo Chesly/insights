@@ -10,9 +10,9 @@ type Resource = { href: string; title: string; label: string };
 // Server-rendered contextual links. No client-side fetch, tracking dependency,
 // or guessed CMS URLs; unpublished or removed resources are omitted.
 export default async function ResourceEcosystem({
-  kind, slug, directory = false,
-}: { kind?: ResourceKind; slug?: string; directory?: boolean }) {
-  const clusters = directory ? RESOURCE_CLUSTERS : kind && slug ? clustersFor(kind, slug) : [];
+  kind, slug, directory = false, topic,
+}: { kind?: ResourceKind; slug?: string; directory?: boolean; topic?: string }) {
+  const clusters = directory ? RESOURCE_CLUSTERS : topic ? RESOURCE_CLUSTERS.filter(c => c.title === topic) : kind && slug ? clustersFor(kind, slug) : [];
   if (!clusters.length) return null;
   const [posts, products, facts] = await Promise.all([
     getAllPosts(false, ["insights", "how-to", "coffee"]),

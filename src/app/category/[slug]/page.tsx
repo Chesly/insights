@@ -1,3 +1,5 @@
+import ResourceEcosystem from "@/components/ResourceEcosystem";
+import { ARCHIVE_TOPICS } from "@/lib/archiveTopics";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -24,8 +26,8 @@ export async function generateMetadata({
     return { title: "Not Found", robots: { index: false, follow: false } };
   }
   return {
-    title: `${name} Articles`,
-    description: `All ${name} articles from ${siteConfig.shortName}.`,
+    title: ARCHIVE_TOPICS[slug]?.title || `${name} Articles`,
+    description: ARCHIVE_TOPICS[slug]?.description || `All ${name} articles from ${siteConfig.shortName}.`,
     alternates: {
       canonical: `${siteConfig.url}/category/${slug}`,
       types: { "application/rss+xml": `${siteConfig.url}/category/${slug}/rss.xml` }
@@ -77,7 +79,7 @@ export default async function CategoryPage({
 
       <PageHero
         title={name}
-        subtitle={`${posts.length} article${posts.length === 1 ? "" : "s"}`}
+        subtitle={ARCHIVE_TOPICS[slug]?.description || `${posts.length} article${posts.length === 1 ? "" : "s"}`}
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Categories", href: "/category" },
@@ -126,6 +128,7 @@ export default async function CategoryPage({
           )}
         </div>
       </div>
+      {ARCHIVE_TOPICS[slug] && <div className="container-page"><ResourceEcosystem topic={ARCHIVE_TOPICS[slug].topic} /></div>}
     </div>
   );
 }

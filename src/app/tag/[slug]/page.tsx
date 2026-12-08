@@ -1,3 +1,5 @@
+import ResourceEcosystem from "@/components/ResourceEcosystem";
+import { ARCHIVE_TOPICS } from "@/lib/archiveTopics";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -29,8 +31,8 @@ export async function generateMetadata({
   const posts = await getPostsByTag(slug);
   if (["var", "sports-analytics"].includes(slug)) return { title: "Not Found", robots: { index: false, follow: false } };
   return {
-    title: `#${label}`,
-    description: `Articles tagged ${label} on ${siteConfig.shortName}.`,
+    title: ARCHIVE_TOPICS[slug] ? `${label} Articles & Resources | South Africa` : `#${label}`,
+    description: ARCHIVE_TOPICS[slug] ? `Browse articles tagged ${label}, with related South African calculators, tools and guides.` : `Articles tagged ${label} on ${siteConfig.shortName}.`,
     alternates: { canonical: `${siteConfig.url}/tag/${slug}` },
     // A tag archive with only one article is navigationally useful but too thin to index.
     robots: posts.length < 2 ? { index: false, follow: true } : undefined
@@ -81,7 +83,7 @@ export default async function TagPage({
 
       <PageHero
         title={`#${label}`}
-        subtitle={`${posts.length} article${posts.length === 1 ? "" : "s"}`}
+        subtitle={ARCHIVE_TOPICS[slug]?.description || `${posts.length} article${posts.length === 1 ? "" : "s"}`}
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Articles", href: "/insights" },
@@ -125,6 +127,7 @@ export default async function TagPage({
           )}
         </div>
       </div>
+      {ARCHIVE_TOPICS[slug] && <div className="container-page"><ResourceEcosystem topic={ARCHIVE_TOPICS[slug].topic} /></div>}
     </div>
   );
 }

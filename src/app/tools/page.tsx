@@ -6,7 +6,7 @@ import PageHero from "@/components/PageHero";
 import { getAllDownloads, pricing } from "@/lib/downloads";
 
 export const metadata: Metadata = {
-  title: siteConfig.pages.downloads.title,
+  title: "South African Business Tools, Excel Templates & Toolkits",
   description: "Business toolkits and templates for South African SMEs: tenders, funding, VAT, bookkeeping, payroll, fleet and stock management.",
   alternates: { canonical: `${siteConfig.url}/tools` }
 };
