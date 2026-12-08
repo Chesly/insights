@@ -1,3 +1,4 @@
+import ResourceEcosystem from "@/components/ResourceEcosystem";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -125,6 +126,7 @@ export default async function FactPage({
         <Link href="/facts" className="mt-10 inline-block text-sm font-semibold text-gold hover:underline">
           ← More Did You Know facts
         </Link>
+        <ResourceEcosystem kind="facts" slug={fact.slug} />
       </article>
     </div>
   );

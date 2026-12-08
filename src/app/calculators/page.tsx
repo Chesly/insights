@@ -1,3 +1,4 @@
+import ResourceEcosystem from "@/components/ResourceEcosystem";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/lib/siteConfig";
@@ -11,7 +12,7 @@ const PAGE_URL = `${siteConfig.url}/calculators`;
 export const metadata: Metadata = {
   title: "Free Business Calculators for South African SMEs",
   description:
-    "Free South African calculators for tender bids and preference points, funding readiness, import costs and profit, VAT, and retention payments. No signup or file uploads.",
+    "Free South African business calculators: tender bids, 80/20 and 90/10 points, funding readiness, import costs, VAT and retention. No signup.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "Free Business Calculators for South African SMEs",
@@ -91,6 +92,7 @@ export default function CalculatorsHubPage() {
         </div>
       </div>
 
+      <div className="container-page"><ResourceEcosystem directory /></div>
       <ProductsTeaser />
     </div>
   );

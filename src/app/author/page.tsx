@@ -6,7 +6,7 @@ import { getAllAuthors } from "@/lib/authors";
 
 export const metadata: Metadata = {
   title: "Authors",
-  description: `Meet the writers and contributors behind ${siteConfig.name}.`,
+  description: `Meet the writers and contributors behind ${siteConfig.name}, and explore their articles, experience and practical South African business guidance.`,
   alternates: { canonical: `${siteConfig.url}/author` }
 };
 
@@ -15,6 +15,7 @@ export default async function AuthorsIndexPage() {
   return (
     <div className="container-page py-12">
       <h1 className="text-3xl font-bold text-navy dark:text-white">Authors</h1>
+      <p className="mt-4 max-w-2xl text-navy/70 dark:text-white/70">Explore the people behind our South African business guides, calculators and practical resources. Each author profile lists their published articles and areas of expertise, so you can find relevant reading and understand who contributes to Insights.</p>
       <div className="mt-8 grid gap-6 sm:grid-cols-2">
         {authors.map((author) => (
           <Link

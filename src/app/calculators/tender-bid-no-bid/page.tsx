@@ -1,3 +1,4 @@
+import ResourceEcosystem from "@/components/ResourceEcosystem";
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/siteConfig";
 import PageHero from "@/components/PageHero";
@@ -309,7 +310,7 @@ export default function TenderBidNoBidCalculatorPage() {
         </div>
       </div>
 
-      <ProductsTeaser />
+      <div className="container-page"><ResourceEcosystem kind="calculators" slug="tender-bid-no-bid" /></div><ProductsTeaser />
     </div>
   );
 }

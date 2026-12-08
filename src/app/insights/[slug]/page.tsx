@@ -1,3 +1,4 @@
+import ResourceEcosystem from "@/components/ResourceEcosystem";
 import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -162,6 +163,8 @@ export default async function BlogPostPage({
         className="prose mt-2 max-w-none text-left prose-headings:text-navy dark:prose-invert dark:prose-headings:text-white prose-headings:mt-8 prose-headings:mb-3 prose-h2:text-xl prose-h3:text-lg prose-p:my-3 prose-img:my-6 prose-blockquote:my-4 prose-ul:my-3 prose-ol:my-3 prose-li:my-1"
         dangerouslySetInnerHTML={{ __html: post.content }}
       />
+
+      <ResourceEcosystem kind="articles" slug={post.slug} />
 
       {/* Key Takeaways */}
       {post.keyTakeaways && post.keyTakeaways.length > 0 && !/<h[1-6][^>]*>\s*(?:<[^>]+>\s*)*key takeaways\b/i.test(post.content) && (

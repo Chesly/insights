@@ -10,7 +10,7 @@ import ProductsTeaser from "@/components/ProductsTeaser";
 export const metadata: Metadata = {
   title: "How-To Guides for South African Businesses",
   description:
-    "Clear, practical step-by-step guides for South African suppliers and small businesses, including government supplier registration, tenders and business administration.",
+    "Step-by-step guides for South African businesses: government supplier registration, tenders, procurement, funding and business administration.",
   alternates: { canonical: `${siteConfig.url}/how-to` },
   openGraph: {
     title: `How-To Guides | ${siteConfig.shortName}`,
