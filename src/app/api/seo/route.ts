@@ -92,7 +92,7 @@ export async function GET() {
   // assuming the templates still emit what they did when this was written.
   const samplePost = posts.find(p => p.status === 'published')
   const sampleUrl = samplePost
-    ? `${siteConfig.url}/${samplePost.section === 'coffee' ? 'coffee' : 'insights'}/${samplePost.slug}`
+    ? `${siteConfig.url}/${['coffee', 'how-to', 'insights'].includes(samplePost.section) ? samplePost.section : 'insights'}/${samplePost.slug}`
     : null
 
   const [sitemapOk, robotsOk, sampleHtml] = await Promise.all([
@@ -109,7 +109,7 @@ export async function GET() {
     personSchema: sampleHtml ? sampleHtml.includes('"@type":"Person"') : null,
     openGraph: sampleHtml ? /property="og:/.test(sampleHtml) : null,
     twitterCards: sampleHtml ? /name="twitter:/.test(sampleHtml) : null,
-    canonicalUrls: totalPosts - missingMeta > 0,
+    canonicalUrls: sampleHtml && sampleUrl ? (sampleHtml.match(/<link\b[^>]*rel=["']canonical["'][^>]*>/i)?.[0].match(/href=["']([^"']+)["']/i)?.[1] === sampleUrl) : null,
     sampleUrl,
   }
 

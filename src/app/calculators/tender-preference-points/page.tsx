@@ -1,3 +1,4 @@
+import ResourceEcosystem from "@/components/ResourceEcosystem";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/lib/siteConfig";
@@ -129,7 +130,7 @@ export default function TenderPreferencePointsPage() {
             <div className="mt-4 space-y-3">{FAQS.map((item) => <details key={item.question} className="border border-navy/10 p-4 dark:border-white/10"><summary className="cursor-pointer font-semibold text-navy dark:text-white">{item.question}</summary><p className="mt-3 text-sm leading-relaxed text-navy/70 dark:text-white/70">{item.answer}</p></details>)}</div>
           </section>
         </div>
-      </main>
+      </main><div className="container-page"><ResourceEcosystem kind="calculators" slug="tender-preference-points" /></div>
     </div>
   );
 }

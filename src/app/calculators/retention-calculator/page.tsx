@@ -1,3 +1,4 @@
+import ResourceEcosystem from "@/components/ResourceEcosystem";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/lib/siteConfig";
@@ -187,7 +188,7 @@ export default function RetentionCalculatorPage() {
         </div>
       </div>
 
-      <ProductsTeaser />
+      <div className="container-page"><ResourceEcosystem kind="calculators" slug="retention-calculator" /></div><ProductsTeaser />
     </div>
   );
 }

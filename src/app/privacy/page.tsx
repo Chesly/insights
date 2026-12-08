@@ -7,7 +7,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const page = await getPageBySlug("privacy");
   return {
     title: page?.seo_title || page?.title || "Privacy Policy",
-    description: page?.meta_description,
+    description: page?.meta_description?.trim() || "Read how Chesly.Tech Insights handles personal information when you use our guides, calculators, downloads and business tools.",
     alternates: { canonical: `${siteConfig.url}/privacy` },
   };
 }

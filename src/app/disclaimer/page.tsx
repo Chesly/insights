@@ -7,7 +7,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const page = await getPageBySlug("disclaimer");
   return {
     title: page?.seo_title || page?.title || "Disclaimer",
-    description: page?.meta_description,
+    description: page?.meta_description?.trim() || "Understand the limitations of information, calculators and business resources published by Chesly.Tech Insights before relying on them.",
     alternates: { canonical: `${siteConfig.url}/disclaimer` },
   };
 }

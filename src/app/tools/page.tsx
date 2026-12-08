@@ -1,3 +1,4 @@
+import ResourceEcosystem from "@/components/ResourceEcosystem";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/lib/siteConfig";
@@ -6,7 +7,7 @@ import { getAllDownloads, pricing } from "@/lib/downloads";
 
 export const metadata: Metadata = {
   title: siteConfig.pages.downloads.title,
-  description: siteConfig.pages.downloads.intro,
+  description: "Business toolkits and templates for South African SMEs: tenders, funding, VAT, bookkeeping, payroll, fleet and stock management.",
   alternates: { canonical: `${siteConfig.url}/tools` }
 };
 
@@ -97,6 +98,7 @@ export default async function DownloadsPage() {
           </div>
         )}
       </div>
+      <div className="container-page"><ResourceEcosystem directory /></div>
     </div>
   );
 }

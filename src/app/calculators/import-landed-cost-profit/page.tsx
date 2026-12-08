@@ -1,3 +1,4 @@
+import ResourceEcosystem from "@/components/ResourceEcosystem";
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/siteConfig";
 import PageHero from "@/components/PageHero";
@@ -21,4 +22,4 @@ export default function Page(){return <div>
  <main className="container-page py-10"><div className="mx-auto max-w-3xl"><ImportLandedCostCalculator/>
  <section className="mt-12 border-t border-navy/10 pt-8 dark:border-white/10"><h2 className="text-xl font-bold text-navy dark:text-white">Why the cheap supplier price can be misleading</h2><p className="mt-3 leading-relaxed text-navy/70 dark:text-white/70">A supplier may quote an attractive unit price but require hundreds of units. That MOQ changes the cash needed before the goods even leave the supplier. Freight, customs duty, import VAT, clearing and delivery then change the true cost again. The useful number for a reseller is the landed cost per sellable unit — and the margin left after that cost.</p></section>
  <section className="mt-8"><h2 className="text-xl font-bold text-navy dark:text-white">Frequently asked questions</h2><div className="mt-4 space-y-3">{FAQ.map(x=><details key={x.question} className="border border-navy/10 p-4 dark:border-white/10"><summary className="cursor-pointer font-semibold text-navy dark:text-white">{x.question}</summary><p className="mt-3 text-sm leading-relaxed text-navy/70 dark:text-white/70">{x.answer}</p></details>)}</div></section>
- </div></main><ProductsTeaser/></div>}
+ </div></main><div className="container-page"><ResourceEcosystem kind="calculators" slug="import-landed-cost-profit" /></div><ProductsTeaser/></div>}

@@ -1,0 +1,76 @@
+// Curated South African business search-intent clusters. Stable slugs, not locations.
+// CMS resources are resolved against published records before links are rendered.
+export type ResourceCluster = {
+  title: string;
+  description: string;
+  calculators: string[];
+  products: string[];
+  articles: string[];
+  facts: string[];
+  guides?: { href: string; title: string }[];
+};
+export const RESOURCE_CLUSTERS: ResourceCluster[] = [
+  {
+    title: "Government tenders & procurement",
+    description: "Assess a bid, compare preference points and prepare your tender submission.",
+    calculators: ["tender-bid-no-bid", "tender-preference-points", "retention-calculator"],
+    products: ["south-african-tender-toolkit"],
+    articles: ["tender-rfq-po-guide", "what-is-the-gauteng-pcard-system", "what-is-the-gauteng-pcard-system-a-guide-for-small-businesses", "how-to-register-on-csd", "transnet-tender-portal", "what-is-cidb", "how-to-register-on-the-cidb-and-start-winning-construction-tender", "why-register-on-csd"],
+    facts: ["tender-scoring-80-20-90-10-system", "tender-price-evaluation-taxes-included", "cheapest-supplier-does-not-guarantee-tender-win", "tender-too-big-operational-capacity", "csd-registration-no-guarantee-government-work", "cidb-classes-of-construction-work", "cidb-gb-ce-dominate-register"],
+    guides: [{href: "/guides/south-africa-tender-preference-points", title: "South African tender preference points guide"}]
+  },
+  {
+    title: "Purchase orders, funding & cash flow",
+    description: "Prepare for funding, assess cash-flow exposure and manage government supplier payments.",
+    calculators: ["funding-readiness-assessment", "retention-calculator", "tender-bid-no-bid"],
+    products: ["purchase-order-funding-toolkit-south-african-edition", "income-expense-tracker-south-african-edition"],
+    articles: ["selling-to-gauteng-government-what-vendors-need-to-know-about-the-new-invoice-system", "why-government-suppliers-need-to-understand-their-invoice-status", "what-is-the-gauteng-pcard-system", "what-is-the-gauteng-pcard-system-a-guide-for-small-businesses", "ultimate-guide-purchase-order-funding", "purchase-order-funding-providers-south-africa", "purchase-order-funding-cost-south-africa", "how-to-qualify-purchase-order-funding-south-africa", "how-to-prepare-business-purchase-order-funding", "how-to-improve-your-chances-getting-purchase-order-funding", "documents-required-purchase-order-funding", "can-startups-purchase-order-funding", "how-long-does-purchase-order-funding-take-south-africa", "how-much-does-purchase-order-funding-cost", "purchase-order-funding-rejected", "fake-government-purchase-order"],
+    facts: ["po-funding-alternative-financing", "payment-terms-30-days-invoice-clock", "small-business-failure-cash-flow", "assets-vs-solvency-cash-flow-distinction", "invoice-is-a-business-record"]
+  },
+  {
+    title: "VAT & bookkeeping",
+    description: "Calculate VAT, organise your income and expenses, and explore practical business records.",
+    calculators: ["vat-calculator", "retention-calculator"],
+    products: ["vat-toolkit-premium-2027", "income-expense-tracker-south-african-edition", "south-african-tax-return-toolkit-2027-edition"],
+    articles: ["selling-to-gauteng-government-what-vendors-need-to-know-about-the-new-invoice-system", "why-government-suppliers-need-to-understand-their-invoice-status"],
+    facts: ["tax-number-vs-vat-number-different", "vat-invoice-legal-requirements", "vat-registration-threshold-raised-r2-3-million", "invoice-is-a-business-record"]
+  },
+  {
+    title: "Payroll & employer administration",
+    description: "Organise payroll records and compare starter and premium payroll tools for South African employers.",
+    calculators: [],
+    products: ["payroll-manager-starter-2027", "payroll-control-premium-2027", "income-expense-tracker-south-african-edition"],
+    articles: [],
+    facts: ["skills-development-levy-employer-payroll-tax"]
+  },
+  {
+    title: "Fleet & operating costs",
+    description: "Track business running costs and vehicle expenditure alongside your business accounts.",
+    calculators: [],
+    products: ["business-fleet-cost-tracker-south-african-edition", "income-expense-tracker-south-african-edition"],
+    articles: [],
+    facts: ["fleet-hidden-costs-depreciation-downtime"]
+  },
+  {
+    title: "Importing, landed cost & profit",
+    description: "Plan overseas purchases and estimate the total landed cost and profit before ordering stock.",
+    calculators: ["import-landed-cost-profit", "vat-calculator"],
+    products: ["income-expense-tracker-south-african-edition"],
+    articles: ["common-import-export-mistakes-south-africa", "how-get-import-export-code-south-africa", "what-can-you-import-and-export-south-africa"],
+    facts: ["container-shipping-rates-import-prices"]
+  },
+  {
+    title: "Spaza shops & informal retail",
+    description: "Manage everyday trading, stock, cash-up and prepare your business for funding.",
+    calculators: ["funding-readiness-assessment", "import-landed-cost-profit"],
+    products: ["spaza-shop-informal-trader-stock-cash-up-toolkit", "income-expense-tracker-south-african-edition"],
+    articles: ["how-to-apply-for-spaza-shop-funding-in-south-africa", "50-products-every-south-african-spaza-shop-should-stock"],
+    facts: ["small-business-failure-cash-flow"],
+    guides: [{href: "/spaza-support", title: "Spaza shop support and practical guides"}]
+  }
+];
+
+export type ResourceKind = "calculators" | "products" | "articles" | "facts";
+export function clustersFor(kind: ResourceKind, slug: string) {
+  return RESOURCE_CLUSTERS.filter(c => c[kind].includes(slug.toLowerCase()));
+}

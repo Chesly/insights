@@ -1,3 +1,4 @@
+import ResourceEcosystem from "@/components/ResourceEcosystem";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/lib/siteConfig";
@@ -170,7 +171,7 @@ export default function VatCalculatorPage() {
         </div>
       </div>
 
-      <ProductsTeaser />
+      <div className="container-page"><ResourceEcosystem kind="calculators" slug="vat-calculator" /></div><ProductsTeaser />
     </div>
   );
 }

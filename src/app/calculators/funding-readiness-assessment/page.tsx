@@ -1,3 +1,4 @@
+import ResourceEcosystem from "@/components/ResourceEcosystem";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/lib/siteConfig";
@@ -41,6 +42,6 @@ export default function FundingReadinessPage(){
     <div className="mt-8 text-sm text-navy/60 dark:text-white/60">If your funding need is tied to a confirmed customer order, also read our <Link className="font-semibold text-gold hover:underline" href="/insights/what-is-purchase-order-funding">purchase order funding guide</Link>.</div>
    </div>
   </main>
-  <ProductsTeaser />
+  <div className="container-page"><ResourceEcosystem kind="calculators" slug="funding-readiness-assessment" /></div><ProductsTeaser />
  </div>;
 }

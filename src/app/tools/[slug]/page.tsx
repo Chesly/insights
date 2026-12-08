@@ -1,3 +1,4 @@
+import ResourceEcosystem from "@/components/ResourceEcosystem";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -339,6 +340,8 @@ export default async function DownloadDetailPage({
         </section>
       )}
 
+      <div className="container-page"><ResourceEcosystem kind="products" slug={item.slug} /></div>
+
       {relatedReading.length > 0 && (
         <section className="border-t border-navy/10 bg-navy/[0.02] py-14 dark:border-white/10 dark:bg-white/[0.02]" aria-labelledby="related-reading-heading">
           <div className="container-page">
@@ -354,7 +357,7 @@ export default async function DownloadDetailPage({
               {relatedReading.map((post) => (
                 <Link
                   key={post.slug}
-                  href={`/${post.section === "coffee" ? "coffee" : "insights"}/${post.slug}`}
+                  href={`/${post.section || "insights"}/${post.slug}`}
                   className="group block"
                 >
                   <div className="relative w-full overflow-hidden bg-navy/5 dark:bg-white/5 aspect-[285/200]">
@@ -393,7 +396,7 @@ export default async function DownloadDetailPage({
               {latestPosts.map((post) => (
                 <Link
                   key={post.slug}
-                  href={`/${post.section === "coffee" ? "coffee" : "insights"}/${post.slug}`}
+                  href={`/${post.section || "insights"}/${post.slug}`}
                   className="group block"
                 >
                   <div className="relative w-full overflow-hidden bg-navy/5 dark:bg-white/5 aspect-[285/200]">

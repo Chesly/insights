@@ -7,7 +7,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const page = await getPageBySlug("terms");
   return {
     title: page?.seo_title || page?.title || "Terms of Use",
-    description: page?.meta_description,
+    description: page?.meta_description?.trim() || "Review the terms for using Chesly.Tech Insights, including its articles, calculators, downloadable business tools and products.",
     alternates: { canonical: `${siteConfig.url}/terms` },
   };
 }
