@@ -10,7 +10,7 @@ const PAGE_URL = siteConfig.url + "/calculators/tender-preference-points";
 
 export const metadata: Metadata = {
   title: "Tender Preference Points Calculator South Africa | 80/20 & 90/10",
-  description: "Calculate South African tender price and specific-goal points under the 2022 Preferential Procurement Regulations. Compare acceptable bids and see the 80/20 or 90/10 result.",
+  description: "Free South African tender points calculator. Compare acceptable bids using 80/20 or 90/10 price and specific-goal scoring.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "South African Tender Preference Points Calculator",
@@ -105,6 +105,9 @@ export default function TenderPreferencePointsPage() {
               </div>
             </div>
 
+            <h2>Worked example: 80/20 tender scoring</h2>
+            <p>If the lowest acceptable goods and services bid is R100,000 and your bid is R110,000, your price score is 80 × (1 − 10,000 ÷ 100,000) = 72. With 15 verified specific-goal points, your total is 87 out of 100. Check the tender rules before relying on this example.</p>
+            <p>Before submitting, use our <Link href="/calculators/tender-bid-no-bid">tender bid/no-bid calculator</Link> to assess commercial viability and cash exposure.</p>
             <h2>There is no R30,000 minimum in the 2022 regulations</h2>
             <p>National Treasury’s implementation guide explains that the previous R30,000 minimum was omitted from the 2022 regulations. This calculator therefore does not switch the preference system off for smaller tenders. Tenders advertised before the 2022 regulations took effect on 16 January 2023 may fall under the previous rules, so check the tender date and its stated evaluation method.</p>
 
