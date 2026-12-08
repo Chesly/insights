@@ -24,11 +24,22 @@ export async function generateMetadata({
   const fact = await getFactBySlug(slug);
   if (!fact) return {};
   const url = `${siteConfig.url}/facts/${fact.slug}`;
+  const searchMetadata: Record<string, { title: string; description: string }> = {
+    "sole-proprietor-vs-company-personal-liability": {
+      title: "Sole Proprietor vs Pty Ltd Company in South Africa",
+      description: "Compare a sole proprietorship and a registered private company (Pty Ltd), including personal liability, business debts and protection of personal assets."
+    },
+    "tax-number-vs-vat-number-different": {
+      title: "Tax Number vs VAT Number in South Africa: What Is the Difference?",
+      description: "Understand the difference between a SARS income tax number and a VAT registration number, and why they are not interchangeable."
+    }
+  };
+  const search = searchMetadata[fact.slug];
   return {
-    title: `${fact.headline} | Did You Know? | ${siteConfig.shortName}`,
-    description: fact.fact_text,
+    title: search?.title || `${fact.headline} | Did You Know? | ${siteConfig.shortName}`,
+    description: search?.description || fact.fact_text,
     alternates: { canonical: url },
-    openGraph: { type: "article", url, title: fact.headline, description: fact.fact_text },
+    openGraph: { type: "article", url, title: search?.title || fact.headline, description: search?.description || fact.fact_text },
   };
 }
 

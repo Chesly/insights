@@ -30,10 +30,31 @@ export async function generateMetadata({
   // Guard against legacy SEO titles accidentally stored as raw slugs.
   // Prefer the editorial headline instead of publishing a slug as the page title.
   const seoTitle = post.seoTitle?.trim();
-  const title = seoTitle && !/^[a-z0-9]+(?:-[a-z0-9]+){3,}$/.test(seoTitle)
+  const fallbackTitle = seoTitle && !/^[a-z0-9]+(?:-[a-z0-9]+){3,}$/.test(seoTitle)
     ? seoTitle
     : post.title;
-  const description = post.seoDescription || post.description;
+  // High-impression pages: distinguish search intent and make the article's actual answer explicit.
+  const searchMetadata: Record<string, { title: string; description: string }> = {
+    "what-is-the-gauteng-pcard-system": {
+      title: "Gauteng PCard System: How It Works for Suppliers",
+      description: "Understand Gauteng's PCard procurement process, how suppliers receive RFQs, what happens after an order and how payments work."
+    },
+    "what-is-the-gauteng-pcard-system-a-guide-for-small-businesses": {
+      title: "Gauteng PCard Guide for Small Businesses: Supplier Readiness",
+      description: "Learn what small businesses need before receiving Gauteng PCard opportunities, how RFQs work and how to prepare as a supplier."
+    },
+    "selling-to-gauteng-government-what-vendors-need-to-know-about-the-new-invoice-system": {
+      title: "Gauteng Invoice Portal: Vendor Registration & Submission Guide",
+      description: "A guide for Gauteng government suppliers: register with existing vendor details, submit invoices and understand the invoice management process."
+    },
+    "what-is-cidb": {
+      title: "What Is CIDB? Registration, Grading & Contractor Requirements",
+      description: "Learn what CIDB stands for, who needs registration, how contractor grading works and how CIDB differs from the CSD in South Africa."
+    }
+  };
+  const search = searchMetadata[post.slug];
+  const title = search?.title || fallbackTitle;
+  const description = search?.description || post.seoDescription || post.description;
   const section = post.section || "insights";
   const url = `${siteConfig.url}/${section}/${post.slug}`;
 

@@ -11,12 +11,12 @@ import { breadcrumbSchema, faqSchema, webApplicationSchema } from "@/lib/schema"
 const PAGE_URL = `${siteConfig.url}/calculators/vat-calculator`;
 
 export const metadata: Metadata = {
-  title: "South African VAT Calculator — Add or Remove 15% VAT",
+  title: "VAT Calculator South Africa — Add or Reverse 15% VAT",
   description:
     "Free South African VAT calculator. Add or remove 15% VAT from any amount instantly, with the working shown. No signup, nothing uploaded — runs entirely in your browser.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "South African VAT Calculator — Add or Remove 15% VAT",
+    title: "VAT Calculator South Africa — Add or Reverse 15% VAT",
     description: "Add or remove 15% VAT from any amount instantly, with the working shown.",
     url: PAGE_URL,
     type: "website"
