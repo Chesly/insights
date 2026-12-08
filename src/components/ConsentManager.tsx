@@ -16,7 +16,14 @@ function injectScript(id: string, src: string, extraAttrs?: Record<string, strin
   document.head.appendChild(s);
 }
 
-function injectTracking(gtmId?: string, clarityId?: string, metaPixelId?: string) {
+function injectTracking(gtmId?: string, clarityId?: string, metaPixelId?: string, gaId?: string) {
+  if (gaId && /^G-[A-Z0-9]+$/.test(gaId) && !document.getElementById("ga4-consent-init")) {
+    const s = document.createElement("script");
+    s.id = "ga4-consent-init";
+    s.text = `window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};gtag('js',new Date());gtag('config','${gaId}',{page_location:location.origin+location.pathname});`;
+    document.head.appendChild(s);
+    injectScript("ga4-consent-loader","https://www.googletagmanager.com/gtag/js?id="+gaId);
+  }
   if (gtmId && !document.getElementById("gtm-script")) {
     const s = document.createElement("script");
     s.id = "gtm-script";
@@ -45,10 +52,12 @@ export default function ConsentManager({
   gtmId,
   clarityId,
   metaPixelId,
+  gaId,
 }: {
   gtmId?: string;
   clarityId?: string;
   metaPixelId?: string;
+  gaId?: string;
 }) {
   const [consent, setConsent] = useState<Consent>(null);
   const [checked, setChecked] = useState(false);
@@ -59,19 +68,23 @@ export default function ConsentManager({
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored === "granted" || stored === "rejected") {
       setConsent(stored);
-      if (stored === "granted") injectTracking(gtmId, clarityId, metaPixelId);
+      if (stored === "granted") {
+        injectTracking(gtmId, clarityId, metaPixelId, gaId);
+        window.dispatchEvent(new Event("ct-consent-granted"));
+      }
     }
     setChecked(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (!checked || consent) return null;
-  if (!gtmId && !clarityId && !metaPixelId) return null; // nothing to ask consent for
+  if (!gtmId && !clarityId && !metaPixelId && !gaId) return null; // nothing to ask consent for
 
   const acceptAll = () => {
     localStorage.setItem(STORAGE_KEY, "granted");
     setConsent("granted");
-    injectTracking(gtmId, clarityId, metaPixelId);
+    injectTracking(gtmId, clarityId, metaPixelId, gaId);
+    window.dispatchEvent(new Event("ct-consent-granted"));
   };
 
   const rejectNonEssential = () => {

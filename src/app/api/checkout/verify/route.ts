@@ -16,7 +16,7 @@ export async function GET(req: NextRequest) {
   }
 
   const supabase = createServiceClient();
-  const { data: order } = await supabase.from("orders").select("status").eq("paystack_reference", reference).single();
+  const { data: order } = await supabase.from("orders").select("status,id,amount,items").eq("paystack_reference", reference).single();
   if (!order) return NextResponse.json({ error: "Order not found." }, { status: 404 });
 
   if (order.status !== "paid") {
@@ -36,5 +36,9 @@ export async function GET(req: NextRequest) {
   if (result.status === "not_found") {
     return NextResponse.json({ error: "Order not found." }, { status: 404 });
   }
-  return NextResponse.json(result);
+  const analytics = order.amount > 0 ? {
+    transaction_id: order.id, value: Number(order.amount), currency: "ZAR",
+    items: (Array.isArray(order.items) ? order.items : []).map((item: {productId:string;name:string;price:number}) => ({item_id:item.productId,item_name:item.name,price:item.price,quantity:1})),
+  } : undefined;
+  return NextResponse.json({...result, analytics});
 }

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSiteSetting } from "@/lib/settings";
 import { siteConfig } from "@/lib/siteConfig";
+import { COMMERCIAL_RESOURCES } from "@/lib/commercialResources";
 import { getAllPosts } from "@/lib/posts";
 
 export const revalidate = 3600;
@@ -9,8 +10,9 @@ export const revalidate = 3600;
 // site summary and links to recent articles for readers and automated tools.
 export async function GET() {
   const custom = await getSiteSetting("llms_txt_content");
+  const directory = ["## Commercial resource guides", ...COMMERCIAL_RESOURCES.map(r => `- [${r.title}](${siteConfig.url}/business-resources/${r.slug}): ${r.description}`), `- [Business loan repayment calculator](${siteConfig.url}/calculators/business-loan-calculator)`].join("\n");
   if (custom?.trim()) {
-    return new NextResponse(custom, { headers: { "Content-Type": "text/plain" } });
+    return new NextResponse(custom + "\n\n" + directory, { headers: { "Content-Type": "text/plain" } });
   }
 
   const posts = await getAllPosts(false, ["insights", "coffee"]);
@@ -43,5 +45,5 @@ export async function GET() {
     ),
   ];
 
-  return new NextResponse(lines.join("\n"), { headers: { "Content-Type": "text/plain" } });
+  return new NextResponse(lines.join("\n") + "\n\n" + directory, { headers: { "Content-Type": "text/plain" } });
 }

@@ -18,6 +18,19 @@ Disallow: /invoice/
 Disallow: /download/
 
 # AI / LLM crawlers — public content is welcome; private routes stay excluded
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /search
+Disallow: /admin/
+Disallow: /private/
+Disallow: /ct-login
+Disallow: /register
+Disallow: /cart
+Disallow: /checkout/
+Disallow: /invoice/
+Disallow: /download/
+
 User-agent: GPTBot
 Allow: /
 Disallow: /api/

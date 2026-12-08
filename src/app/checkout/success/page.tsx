@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { trackAnalytics } from "@/lib/analytics-events";
 import PageHero from "@/components/PageHero";
 
 interface DownloadLink {
@@ -58,7 +59,15 @@ function CheckoutSuccessContent() {
         const json = await res.json();
         if (!res.ok) throw new Error(json.error || "Something went wrong.");
         if (json.status === "failed") setState({ status: "failed" });
-        else setState({ status: "paid", downloads: json.downloads || [] });
+        else {
+          setState({ status: "paid", downloads: json.downloads || [] });
+          if (json.status === "paid" && json.analytics?.transaction_id) {
+            try {
+              const key = "ct_purchase_" + json.analytics.transaction_id;
+              if (!sessionStorage.getItem(key) && trackAnalytics("purchase", {...json.analytics, page_location:location.origin+location.pathname})) sessionStorage.setItem(key,"1");
+            } catch { /* tracking cannot affect checkout */ }
+          }
+        }
       })
       .catch((err) => setState({ status: "error", message: err.message || "Something went wrong." }));
   }, [reference]);

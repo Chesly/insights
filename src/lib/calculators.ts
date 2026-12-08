@@ -14,6 +14,7 @@ export interface CalculatorMeta {
 }
 
 export const CALCULATORS: CalculatorMeta[] = [
+  {slug:"business-loan-calculator",icon:"💳",title:"Business Loan Repayment Calculator South Africa",cardTitle:"Business Loan Repayment Calculator",description:"Estimate monthly repayments, total interest and total repayment in rand using your own loan terms."},
   {
     slug: "tender-bid-no-bid",
     icon: "📋",

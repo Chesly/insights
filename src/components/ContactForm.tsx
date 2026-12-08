@@ -1,5 +1,6 @@
 "use client";
 
+import { trackAnalytics } from "@/lib/analytics-events";
 import { useState } from "react";
 
 export default function ContactForm() {
@@ -30,6 +31,7 @@ export default function ContactForm() {
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "Something went wrong. Please try again.");
       setStatus("success");
+      trackAnalytics("generate_lead",{lead_type:"contact"});
       form.reset();
     } catch (err) {
       setStatus("error");

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import SiteChrome from "@/components/SiteChrome";
-import Analytics from "@/components/Analytics";
 import TrackingScripts from "@/components/TrackingScripts";
 import MetaPixelRouteTracker from "@/components/MetaPixelRouteTracker";
 import HeadTags from "@/components/HeadTags";
@@ -87,7 +86,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           Skip to main content
         </a>
         <SiteChrome settings={settings}>{children}</SiteChrome>
-        <Analytics />
         <CustomFooterCode />
       </body>
     </html>

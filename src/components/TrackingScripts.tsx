@@ -12,7 +12,8 @@ export default async function TrackingScripts() {
   return (
     <ConsentManager
       gtmId={s.google_tag_manager}
-      clarityId={s.microsoft_clarity}
+      clarityId={s.microsoft_clarity || process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID}
+      gaId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID}
       metaPixelId={process.env.NEXT_PUBLIC_META_PIXEL_ID}
     />
   );

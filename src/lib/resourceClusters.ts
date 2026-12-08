@@ -22,7 +22,7 @@ export const RESOURCE_CLUSTERS: ResourceCluster[] = [
   {
     title: "Purchase orders, funding & cash flow",
     description: "Prepare for funding, assess cash-flow exposure and manage government supplier payments.",
-    calculators: ["funding-readiness-assessment", "retention-calculator", "tender-bid-no-bid"],
+    calculators: ["funding-readiness-assessment", "business-loan-calculator", "retention-calculator", "tender-bid-no-bid"],
     products: ["purchase-order-funding-toolkit-south-african-edition", "income-expense-tracker-south-african-edition"],
     articles: ["selling-to-gauteng-government-what-vendors-need-to-know-about-the-new-invoice-system", "why-government-suppliers-need-to-understand-their-invoice-status", "what-is-the-gauteng-pcard-system", "what-is-the-gauteng-pcard-system-a-guide-for-small-businesses", "ultimate-guide-purchase-order-funding", "what-is-purchase-order-funding", "purchase-order-funding-vs-business-loans", "purchase-order-funding-providers-south-africa", "purchase-order-funding-cost-south-africa", "how-to-qualify-purchase-order-funding-south-africa", "how-to-prepare-business-purchase-order-funding", "how-to-improve-your-chances-getting-purchase-order-funding", "documents-required-purchase-order-funding", "can-startups-purchase-order-funding", "how-long-does-purchase-order-funding-take-south-africa", "how-much-does-purchase-order-funding-cost", "purchase-order-funding-rejected", "fake-government-purchase-order"],
     facts: ["po-funding-alternative-financing", "payment-terms-30-days-invoice-clock", "small-business-failure-cash-flow", "assets-vs-solvency-cash-flow-distinction", "invoice-is-a-business-record"]

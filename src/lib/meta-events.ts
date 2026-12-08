@@ -1,3 +1,4 @@
+import { trackAnalytics } from "./analytics-events";
 // Single source of truth for every Meta event fired on insights.chesly.tech.
 // Fires the browser Pixel AND the server CAPI with the same event_id so Meta
 // deduplicates them. Browser-only events lose signal to ad blockers and ITP;
@@ -173,6 +174,17 @@ export async function track(
   if (typeof window === "undefined") return;
   if (!hasMarketingConsent()) return;
 
+  const gaEvents: Record<string,string> = { [EV.ADD_TO_CART]:"add_to_cart", [EV.INITIATE_CHECKOUT]:"begin_checkout", [EV.CALC_STARTED]:"calculator_started", [EV.CALC_COMPLETED]:"calculator_completed", [EV.TOOLKIT_CTA_CLICK]:"toolkit_cta_click" };
+  const gaEvent = gaEvents[eventName];
+  if (gaEvent) {
+    const ids = Array.isArray(params.content_ids) ? params.content_ids : [];
+    trackAnalytics(gaEvent, {
+      ...(typeof params.value === "number" ? {value:params.value,currency:"ZAR"} : {}),
+      ...(ids.length ? {items:ids.map(id => ({item_id:id,item_name:params.content_name,price:params.value,quantity:1}))} : {}),
+      ...(eventName === EV.CALC_STARTED || eventName === EV.CALC_COMPLETED ? {calculator:window.location.pathname.split("/").pop()} : {}),
+      ...(typeof params.placement === "string" ? {placement:params.placement} : {}),
+    });
+  }
   const eventId = newEventId();
   const attribution = readAttribution();
 

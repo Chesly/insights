@@ -1,3 +1,4 @@
+import ProductAnalytics from "@/components/ProductAnalytics";
 import ResourceEcosystem from "@/components/ResourceEcosystem";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -31,7 +32,7 @@ export async function generateMetadata({
   const item = await getDownloadBySlug(slug);
   if (!item) return {};
   return {
-    title: item.seoTitle || `${item.name} | ${siteConfig.pages.downloads.title}`,
+    title: item.slug === "income-expense-tracker-south-african-edition" ? `Income & Expense Tracker ${item.bundleFiles.some(f=>f.fileType==="xlsx") ? "Excel Template " : ""}South Africa` : item.seoTitle || `${item.name} | ${siteConfig.pages.downloads.title}`,
     description: item.metaDescription || item.description,
     alternates: { canonical: `${siteConfig.url}/tools/${item.slug}` },
   };
@@ -68,6 +69,7 @@ export default async function DownloadDetailPage({
 
   return (
     <div>
+      <ProductAnalytics id={item.id} name={item.name} price={p.price ?? 0} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema(item, reviews)) }}

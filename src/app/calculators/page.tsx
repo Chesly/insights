@@ -12,12 +12,12 @@ const PAGE_URL = `${siteConfig.url}/calculators`;
 export const metadata: Metadata = {
   title: "Free Business Calculators for South African SMEs",
   description:
-    "Free South African business calculators: tender bids, 80/20 and 90/10 points, funding readiness, import costs, VAT and retention. No signup.",
+    "Free South African business calculators: tender bids, 80/20 and 90/10 points, funding readiness, business loan repayments, import costs, VAT and retention. No signup.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "Free Business Calculators for South African SMEs",
     description:
-      "Free calculators for South African tender decisions and preference points, funding, imports, VAT, and progress payments.",
+      "Free calculators for South African tender decisions and preference points, funding, loan repayments, imports, VAT, and progress payments.",
     url: PAGE_URL,
     type: "website"
   },

@@ -5,6 +5,7 @@ import { getAllAuthors } from "@/lib/authors";
 import { getAllDownloads } from "@/lib/downloads";
 import { getAllFacts } from "@/lib/facts";
 import { slugify } from "@/lib/types";
+import { COMMERCIAL_RESOURCES } from "@/lib/commercialResources";
 import { CALCULATORS } from "@/lib/calculators";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -80,5 +81,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.5
   }));
 
-  return [...staticRoutes, ...categoryRoutes, ...tagRoutes, ...authorRoutes, ...postRoutes, ...toolRoutes, ...calculatorRoutes, ...factRoutes];
+  return [...staticRoutes, ...categoryRoutes, ...tagRoutes, ...authorRoutes, ...postRoutes, ...toolRoutes, ...calculatorRoutes, ...COMMERCIAL_RESOURCES.map(r => ({url: siteConfig.url+"/business-resources/"+r.slug,changeFrequency:"monthly" as const})), ...factRoutes];
 }
