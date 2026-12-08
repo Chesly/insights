@@ -28,12 +28,16 @@ export async function generateMetadata({
   if (!post) return {};
 
   const seoTitle = post.seoTitle?.trim();
-  const title = seoTitle && !/^[a-z0-9]+(?:-[a-z0-9]+){3,}$/.test(seoTitle) ? seoTitle : post.title;
+  const conciseTitles: Record<string, string> = {
+    "how-to-register-on-csd": "How to Register on the CSD in South Africa",
+    "transnet-tender-portal": "How to Register on the Transnet Tender Portal",
+  };
+  const title = conciseTitles[post.slug] || (seoTitle && !/^[a-z0-9]+(?:-[a-z0-9]+){3,}$/.test(seoTitle) ? seoTitle : post.title);
   const description = post.seoDescription || post.description;
   const url = `${siteConfig.url}/how-to/${post.slug}`;
 
   return {
-    title,
+    title: conciseTitles[post.slug] ? { absolute: `${title} | Chesly.Tech` } : title,
     description,
     keywords: [...(post.keywords || []), ...(post.semanticKeywords || [])],
     authors: [{ name: post.author || siteConfig.owner.name }],

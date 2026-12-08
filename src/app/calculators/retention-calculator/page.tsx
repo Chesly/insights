@@ -11,7 +11,7 @@ import { breadcrumbSchema, faqSchema, webApplicationSchema } from "@/lib/schema"
 const PAGE_URL = `${siteConfig.url}/calculators/retention-calculator`;
 
 export const metadata: Metadata = {
-  title: "Retention & Progress Payment Calculator for SA Contractors",
+  title: { absolute: "Retention & Progress Payment Calculator | South Africa" },
   description:
     "Work out retention withheld, net payment due and VAT on any progress claim, and track when your retention gets released. Free, no signup — built for South African construction and government contracts.",
   alternates: { canonical: PAGE_URL },

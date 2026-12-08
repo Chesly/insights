@@ -53,13 +53,21 @@ export async function generateMetadata({
     }
   };
   const search = searchMetadata[post.slug];
-  const title = search?.title || fallbackTitle;
+  const conciseTitles: Record<string, string> = {
+    "are-shopping-malls-taking-over-south-african-townships": "Are Shopping Malls Taking Over SA Townships?",
+    "copyright-trademark-patent-trade-secret-four-types-of-intellectual-property": "4 Types of Intellectual Property Explained",
+    "fake-government-rfq": "How to Spot a Fake Government RFQ in South Africa",
+    "selling-to-gauteng-government-what-vendors-need-to-know-about-the-new-invoice-system": "Gauteng Invoice Portal: Vendor Registration & Submission",
+    "tender-rfq-po-guide": "Government Tenders, RFQs and Purchase Orders",
+    "what-is-the-gauteng-pcard-system": "Gauteng PCard System: How It Works for Suppliers",
+  };
+  const title = conciseTitles[post.slug] || search?.title || fallbackTitle;
   const description = search?.description || post.seoDescription || post.description;
   const section = post.section || "insights";
   const url = `${siteConfig.url}/${section}/${post.slug}`;
 
   return {
-    title,
+    title: conciseTitles[post.slug] || search ? { absolute: title.length <= 46 ? `${title} | Chesly.Tech` : title } : title,
     description,
     keywords: [...(post.keywords || []), ...(post.semanticKeywords || [])],
     authors: [{ name: post.author || siteConfig.owner.name }],

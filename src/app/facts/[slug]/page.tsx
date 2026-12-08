@@ -35,11 +35,17 @@ export async function generateMetadata({
     }
   };
   const search = searchMetadata[fact.slug];
+  const conciseTitles: Record<string, string> = {
+    "donations-tax-exemption-r150000-per-year": "Donations Tax Exemption in South Africa",
+    "iso-8601-date-format-explained": "ISO 8601 Date Format Explained",
+    "sarb-private-shareholders-no-interest-rate-control": "SARB Shareholders and Interest Rates Explained",
+  };
+  const title = search?.title || conciseTitles[fact.slug] || fact.headline;
   return {
-    title: search?.title || `${fact.headline} | Did You Know? | ${siteConfig.shortName}`,
+    title: { absolute: title.length <= 46 ? `${title} | Chesly.Tech` : title },
     description: search?.description || fact.fact_text,
     alternates: { canonical: url },
-    openGraph: { type: "article", url, title: search?.title || fact.headline, description: search?.description || fact.fact_text },
+    openGraph: { type: "article", url, title, description: search?.description || fact.fact_text },
   };
 }
 
