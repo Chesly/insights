@@ -31,8 +31,9 @@ export async function generateMetadata({
   const { slug } = await params;
   const item = await getDownloadBySlug(slug);
   if (!item) return {};
+  const title = item.slug === "income-expense-tracker-south-african-edition" ? `Income & Expense Tracker ${item.bundleFiles.some(f=>f.fileType==="xlsx") ? "Excel Template " : ""}South Africa` : item.seoTitle || `${item.name} | ${siteConfig.pages.downloads.title}`;
   return {
-    title: item.slug === "income-expense-tracker-south-african-edition" ? `Income & Expense Tracker ${item.bundleFiles.some(f=>f.fileType==="xlsx") ? "Excel Template " : ""}South Africa` : item.seoTitle || `${item.name} | ${siteConfig.pages.downloads.title}`,
+    title: title.length + " | Chesly.Tech Insights".length > 70 ? { absolute: title } : title,
     description: item.metaDescription || item.description,
     alternates: { canonical: `${siteConfig.url}/tools/${item.slug}` },
   };
