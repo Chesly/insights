@@ -61,13 +61,14 @@ export async function generateMetadata({
     "tender-rfq-po-guide": "Government Tenders, RFQs and Purchase Orders",
     "what-is-the-gauteng-pcard-system": "Gauteng PCard System: How It Works for Suppliers",
   };
-  const title = conciseTitles[post.slug] || search?.title || fallbackTitle;
-  const description = search?.description || post.seoDescription || post.description;
+  const cmsTitle = seoTitle && !/^[a-z0-9]+(?:-[a-z0-9]+){3,}$/.test(seoTitle) && seoTitle.length <= 70 ? seoTitle : undefined;
+  const title = cmsTitle || conciseTitles[post.slug] || search?.title || fallbackTitle;
+  const description = post.seoDescription || search?.description || post.description;
   const section = post.section || "insights";
   const url = `${siteConfig.url}/${section}/${post.slug}`;
 
   return {
-    title: conciseTitles[post.slug] || search ? { absolute: title.length <= 46 ? `${title} | Chesly.Tech` : title } : title,
+    title: conciseTitles[post.slug] || search || title.length + " | Chesly.Tech Insights".length > 70 ? { absolute: title.length <= 46 ? `${title} | Chesly.Tech` : title } : title,
     description,
     keywords: [...(post.keywords || []), ...(post.semanticKeywords || [])],
     authors: [{ name: post.author || siteConfig.owner.name }],
