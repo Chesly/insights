@@ -30,8 +30,16 @@ export async function generateMetadata({
       description: "Compare a sole proprietorship and a registered private company (Pty Ltd), including personal liability, business debts and protection of personal assets."
     },
     "tax-number-vs-vat-number-different": {
-      title: "Tax Number vs VAT Number in South Africa: What Is the Difference?",
-      description: "Understand the difference between a SARS income tax number and a VAT registration number, and why they are not interchangeable."
+      title: "Is a Tax Number the Same as a VAT Number? | South Africa",
+      description: "No. An income tax reference number and a VAT registration number are different. Learn which number a South African supplier may need and why they differ."
+    },
+    "why-south-africa-country-code-za": {
+      title: "Why Is South Africa’s Country Code ZA and Not SA?",
+      description: "Find out why South Africa uses the ZA country code, where the name Zuid-Afrika comes from, and when the code matters for business and shipping."
+    },
+    "iso-8601-date-format-explained": {
+      title: "ISO 8601 Date Format: YYYY-MM-DD Explained",
+      description: "Understand the ISO 8601 date format (YYYY-MM-DD), why it avoids day and month confusion, and how it is used in South African forms and digital systems."
     }
   };
   const search = searchMetadata[fact.slug];
