@@ -53,8 +53,8 @@ export default function Header({ settings }: { settings?: Record<string, string>
           </Link>
 
           {/* Desktop nav + search */}
-          <div className="ml-auto hidden items-center gap-5 md:flex">
-            <nav aria-label="Primary" className="flex items-center gap-5">
+          <div className="ml-auto hidden items-center gap-1 md:flex">
+            <nav aria-label="Primary" className="mr-3 flex items-center gap-4">
               {siteConfig.nav.map((item) => {
                 const isActive =
                   item.href === "/" ? pathname === "/" : pathname?.startsWith(item.href);
@@ -113,7 +113,7 @@ export default function Header({ settings }: { settings?: Record<string, string>
           </div>
 
           {/* Mobile: cart + search icon + hamburger */}
-          <div className="flex items-center gap-1 md:hidden">
+          <div className="flex items-center gap-0 md:hidden">
             <Link
               href="/cart"
               aria-label={`Cart, ${count} item${count === 1 ? "" : "s"}`}

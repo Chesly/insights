@@ -111,12 +111,11 @@ export const siteConfig = {
   // Room is intentionally left for future pages — just add another entry.
   nav: [
     { label: "Home", href: "/" },
-    { label: "About Us", href: "/about" },
     { label: "Insights", href: "/insights" },
     { label: "Let's Have ☕", href: "/coffee" },
+    { label: "How To", href: "/how-to" },
     { label: "Business Tools", href: "/tools" },
     { label: "Calculators", href: "/calculators" },
-    { label: "How To", href: "/how-to" },
     { label: "Did You Know?", href: "/facts" },
     { label: "Contact", href: "/contact" }
   ] as NavLink[],
@@ -136,6 +135,7 @@ export const siteConfig = {
       { label: "Brand Strategy", href: "https://chesly.tech/#services" }
     ] satisfies FooterLink[],
     resources: [
+      { label: "About Us", href: "/about" },
       { label: "Insights", href: "/insights" },
       { label: "Business Tools", href: "/tools" },
       { label: "Calculators", href: "/calculators" },

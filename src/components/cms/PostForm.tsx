@@ -89,6 +89,8 @@ export default function PostForm({ post, categories }: Props) {
       : legacySeries?.series_id ? [{ seriesId:legacySeries.series_id, order:legacySeries.series_order == null ? '' : String(legacySeries.series_order) }] : []
   )
   const [newSeriesName, setNewSeriesName] = useState('')
+  const [seriesSearch, setSeriesSearch] = useState('')
+  const visibleSeries = seriesList.filter(item => item.name.toLowerCase().includes(seriesSearch.trim().toLowerCase()))
   const [tags, setTags] = useState<string[]>(post?.tags?.map(t => t.name) || [])
   const [status, setStatus] = useState<Post['status']>(post?.status || 'draft')
   const [featured, setFeatured] = useState(post?.featured || false)
@@ -264,27 +266,33 @@ export default function PostForm({ post, categories }: Props) {
 
             <Field>
               <Label sub="Select every series this post belongs to. Set its part number separately in each series.">Series</Label>
-              <div style={{ display:'grid', gap:8, marginBottom:10 }}>
-                {seriesList.map(series => {
+              <div style={{ display:'flex', alignItems:'center', gap:8, flexWrap:'wrap', marginBottom:8 }}>
+                <input className="cms-input" type="search" aria-label="Search series" placeholder="Search series…" value={seriesSearch} onChange={e=>setSeriesSearch(e.target.value)} style={{ flex:'1 1 180px', minWidth:0 }}/>
+                <span style={{ fontSize:12, color:'#64748b' }}>{seriesAssignments.length} selected</span>
+              </div>
+              <div style={{ display:'flex', flexWrap:'wrap', alignContent:'flex-start', alignItems:'center', gap:8, marginBottom:10, maxHeight:280, overflowY:'auto', padding:2 }}>
+                {visibleSeries.map(series => {
                   const assignment = seriesAssignments.find(item => item.seriesId === series.id)
                   return (
-                    <div key={series.id} style={{ display:'flex', alignItems:'center', gap:10, padding:'9px 11px', border:'1px solid #e2e8f0', borderRadius:8, background:assignment ? '#8B691408' : '#fff' }}>
+                    <div key={series.id} style={{ display:'flex', flexWrap:'wrap', alignItems:'center', gap:6, padding:'6px 12px', maxWidth:'100%', border:`1px solid ${assignment?'#8B6914':'#e2e8f0'}`, borderRadius:8, background:assignment?'#8B691412':'#fff' }}>
+                      <label style={{ display:'flex', alignItems:'center', gap:6, cursor:'pointer', maxWidth:'100%', minWidth:0 }}>
                       <input type="checkbox" checked={!!assignment} aria-label={`Add ${series.name} series`}
                         onChange={e=>setSeriesAssignments(prev=>e.target.checked
                           ? [...prev, { seriesId:series.id, order:String(prev.reduce((max, item) => Math.max(max, Number(item.order) || 0), 0) + 1) }]
                           : prev.filter(item=>item.seriesId!==series.id))}
-                        style={{ accentColor:'#8B6914', width:16, height:16 }}/>
-                      <span style={{ flex:1, fontSize:13, fontWeight:600, color:'#374151' }}>{series.name}</span>
+                        style={{ accentColor:'#8B6914', width:16, height:16, margin:0, flexShrink:0 }}/>
+                      <span style={{ fontSize:13, color:'#374151', overflowWrap:'anywhere' }}>{series.name}</span>
+                      </label>
                       {assignment && <>
                         <label htmlFor={`series-order-${series.id}`} style={{ fontSize:12, color:'#64748b' }}>Part #</label>
                         <input id={`series-order-${series.id}`} className="cms-input" type="number" min={1} value={assignment.order}
                           onChange={e=>setSeriesAssignments(prev=>prev.map(item=>item.seriesId===series.id ? { ...item, order:e.target.value } : item))}
-                          style={{ width:82, padding:'6px 8px' }}/>
+                          style={{ width:64, padding:'4px 6px' }}/>
                       </>}
                     </div>
                   )
                 })}
-                {!seriesList.length && <div style={{ fontSize:12, color:'#94a3b8' }}>No series created yet.</div>}
+                {!visibleSeries.length && <div style={{ fontSize:12, color:'#64748b' }}>{seriesList.length ? 'No matching series.' : 'No series created yet.'}</div>}
               </div>
               <div style={{ display:'flex', gap:8 }}>
                 <input className="cms-input" placeholder="Create a new series…" value={newSeriesName} onChange={e=>setNewSeriesName(e.target.value)} style={{ flex:2 }}/>
@@ -295,6 +303,7 @@ export default function PostForm({ post, categories }: Props) {
                     setSeriesList(prev=>[...prev, json.data])
                     setSeriesAssignments(prev=>[...prev, { seriesId:json.data.id, order:String(prev.reduce((max, item) => Math.max(max, Number(item.order) || 0), 0) + 1) }])
                     setNewSeriesName('')
+                    setSeriesSearch('')
                   } else {
                     setError(json.error || 'Could not create series')
                   }

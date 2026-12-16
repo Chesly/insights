@@ -104,25 +104,20 @@ export default function Footer({ settings }: { settings?: Record<string, string>
       </div>
 
       <div className="bg-footer-copyright">
-        <div className="container-page flex flex-col items-center justify-between gap-2 py-5 text-xs text-white/50 sm:flex-row">
+        <div className="container-page flex flex-wrap items-center justify-center gap-x-5 gap-y-2 py-5 text-center text-xs text-white/60 lg:justify-between lg:text-left">
           <p>{siteConfig.copyright}</p>
-          <p className="text-center sm:text-right">
-            Chesly.Tech Insights is a Chesly.Tech product operated by{" "}
-            <a
-              href="https://www.digitalizedart.tech/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gold hover:underline"
-            >
+          <p>
+            Operated by{" "}
+            <a href="https://www.digitalizedart.tech/" target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">
               Digitalized Art (Pty) Ltd
             </a>
+            {" · Designed and developed by "}{siteConfig.owner.name}
           </p>
-          <p>
-            Designed and Developed by {siteConfig.owner.name} under{" "}
-            <a href={siteConfig.owner.url} className="text-gold hover:underline">
-              chesly.tech
-            </a>
-          </p>
+          <nav aria-label="Footer quick links" className="flex items-center gap-3">
+            <Link href="/about" className="hover:text-gold">About Us</Link>
+            <span aria-hidden="true">·</span>
+            <Link href="/contact" className="hover:text-gold">Contact Us</Link>
+          </nav>
         </div>
       </div>
     </footer>
