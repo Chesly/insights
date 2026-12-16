@@ -2,7 +2,7 @@ export interface ResellerInputs {
   units:number; orders:number; cost:number; price:number; sourcing:number;
   packaging:number; courier:number; shippingCharged:number; platform:number;
   payment:number; fixedFee:number; returns:number; overhead:number; target:number;
-  platformOnShipping:boolean;
+  platformOnShipping:boolean; paymentOnShipping?:boolean;
 }
 export function resellerProfit(x:ResellerInputs) {
   const values=[x.units,x.orders,x.cost,x.price,x.sourcing,x.packaging,x.courier,x.shippingCharged,x.platform,x.payment,x.fixedFee,x.returns,x.overhead,x.target];
@@ -10,7 +10,7 @@ export function resellerProfit(x:ResellerInputs) {
   const merchandise=x.units*x.price;
   const revenue=merchandise+x.shippingCharged;
   const feeRate=(x.platform+x.payment)/100;
-  const shippingFeeRate=(x.payment+(x.platformOnShipping?x.platform:0))/100;
+  const shippingFeeRate=((x.paymentOnShipping!==false?x.payment:0)+(x.platformOnShipping?x.platform:0))/100;
   const stock=x.units*(x.cost+x.sourcing);
   const other=x.packaging+x.courier+x.fixedFee+x.returns;
   const fees=merchandise*feeRate+x.shippingCharged*shippingFeeRate;

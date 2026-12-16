@@ -55,7 +55,7 @@ export default async function HomePage() {
   // page-view tracking exists, swap this one line for an ORDER BY
   // view_count query — nothing else on the page needs to change.
   const trendingFlagged = remaining.filter((p) => p.trending);
-  const mostRead = (trendingFlagged.length > 0 ? trendingFlagged : remaining).slice(0, 5);
+  const mostRead = [...newest.filter(p => !featuredSlugs.has(p.slug) && p.section !== "how-to").slice(0, 2), ...trendingFlagged, ...remaining].filter((p,i,all)=>all.findIndex(x=>x.slug===p.slug)===i).slice(0, 5);
 
   const latest = remaining.slice(0, 4);
   const editorsPickFlagged = remaining.filter((p) => p.editorsPick);

@@ -13,9 +13,9 @@ export const RESOURCE_CLUSTERS: ResourceCluster[] = [
   {
     title: "Social commerce & reselling",
     description: "Evaluate personal shopping, compare runner fees, source stock responsibly and build a sales process that does not depend on unsupported platform features.",
-    calculators: ["import-landed-cost-profit", "vat-calculator"],
+    calculators: ["reseller-profit-calculator","reseller-monthly-profit-calculator","marketplace-seller-calculator","import-landed-cost-profit", "vat-calculator"],
     products: ["income-expense-tracker-south-african-edition"],
-    articles: ["what-is-a-shopping-runner-south-africa", "how-to-start-shopping-runner-business-south-africa", "shopping-runner-fees-profit-south-africa", "how-to-spot-fake-shopping-runner-south-africa", "shopping-runner-vs-facebook-marketplace-seller", "start-facebook-marketplace-business-south-africa", "facebook-instagram-shops-south-africa-southern-africa", "free-invoices-zoho-books-south-africa", "free-quotations-zoho-books-south-africa"],
+    articles: ["best-online-marketplaces-sell-products-south-africa","takealot-vs-bob-shop-vs-facebook-marketplace","how-to-calculate-reseller-profit-south-africa","how-much-should-i-mark-up-a-product","how-to-start-a-reselling-business-south-africa","cheapest-courier-south-africa-paxi-pudo-postnet-aramex","what-is-a-shopping-runner-south-africa", "how-to-start-shopping-runner-business-south-africa", "shopping-runner-fees-profit-south-africa", "how-to-spot-fake-shopping-runner-south-africa", "shopping-runner-vs-facebook-marketplace-seller", "start-facebook-marketplace-business-south-africa", "facebook-instagram-shops-south-africa-southern-africa", "free-invoices-zoho-books-south-africa", "free-quotations-zoho-books-south-africa"],
     facts: [],
     guides: [{href: "/category/social-commerce-reselling", title: "Social Commerce & Reselling guides"}]
   },

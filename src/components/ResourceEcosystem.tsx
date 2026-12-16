@@ -28,7 +28,7 @@ export default async function ResourceEcosystem({
     if (directory) seen.clear();
     const links: Resource[] = [
       ...COMMERCIAL_RESOURCES.filter(r => (r.topics as readonly string[]).includes(c.title) && !topic).map(r => ({href: "/business-resources/"+r.slug,title:r.title,label:"Buying guide"})),
-      ...c.calculators.filter(s => !(kind === "calculators" && s === slug)).slice(0, 2).flatMap(s => {
+      ...c.calculators.filter(s => !(kind === "calculators" && s === slug)).slice(0, 3).flatMap(s => {
         const item = CALCULATORS.find(x => x.slug === s);
         return item ? [{href: "/calculators/" + s, title: item.cardTitle, label: "Free calculator"}] : [];
       }),

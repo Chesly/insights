@@ -10,7 +10,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test:calculators": "node --test tests/seller-calculators.test.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.0",

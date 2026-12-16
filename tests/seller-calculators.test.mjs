@@ -1,0 +1,13 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {resellerProfit} from "../src/lib/reseller-profit.ts";
+import {monthlySeller,marketplaceSeller} from "../src/lib/seller-math.ts";
+const input={units:1,orders:1,cost:150,price:300,sourcing:15,packaging:10,courier:60,shippingCharged:0,platform:5,payment:0,fixedFee:0,returns:0,overhead:0,target:20,platformOnShipping:false};
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,`${a} != ${b}`);
+test("reseller worked example and target price",()=>{const r=resellerProfit(input);near(r.net,50);near(r.breakEvenPrice,235/.95);near(r.targetPrice,235/.75);});
+test("fee bases and shipping income",()=>{const x={...input,shippingCharged:60,payment:2};near(resellerProfit({...x,paymentOnShipping:true}).fees,22.2);near(resellerProfit({...x,paymentOnShipping:false}).fees,21);near(resellerProfit({...x,platformOnShipping:true,paymentOnShipping:true}).fees,25.2);});
+test("invalid units and impossible target",()=>{assert.equal(resellerProfit({...input,units:0}),null);assert.equal(resellerProfit({...input,target:95}).targetPrice,null);});
+test("monthly costs, break-even and goal",()=>{const r=monthlySeller([30,300,150,25,60,0,5,0,0,1000,500,0],false,true);near(r.profit,500);assert.equal(r.needed,20);assert.equal(r.goal,30);});
+test("monthly loss has no break-even",()=>{assert.equal(monthlySeller([10,100,200,0,0,0,0,0,0,100,100,0],false,true).needed,null);});
+test("marketplace costs, shipping and minimum price",()=>{const r=marketplaceSeller(150,10,[250,60,10,2,60,0,0,0,0,0,0,0],false,true);near(r.fees,31.2);near(r.profit,58.8);near(r.min,(220-58.8)/.88);});
+test("marketplace fee rate at least 100 percent",()=>assert.equal(marketplaceSeller(100,0,[100,0,60,40],false,true).min,null));
