@@ -35,16 +35,9 @@ export default async function HomePage() {
   );
   const howToSlugs = new Set(howToPosts.map((post) => post.slug));
   const editorialPosts = posts.filter((post) => !howToSlugs.has(post.slug));
-  const featuredEditorialPosts = featuredPosts.filter((post) => !howToSlugs.has(post.slug));
-  // Editorial lead stories, in order; only published posts from the blended fetch.
-  // Fill the rest from the existing organic featured selection without duplicates.
-  const carouselLeadSlugs = ["cheapest-courier-south-africa-paxi-pudo-postnet-aramex"];
-  const pinned = carouselLeadSlugs.flatMap((slug) =>
-    posts.filter((post) => post.slug === slug)
-  );
-  const pinnedSlugs = new Set(pinned.map((post) => post.slug));
-  const organic = featuredEditorialPosts.length > 0 ? featuredEditorialPosts : editorialPosts;
-  const carouselSource = [...pinned, ...organic.filter((post) => !pinnedSlugs.has(post.slug))];
+  const newest = [...posts].sort((a,b)=>Date.parse(b.publishedDate)-Date.parse(a.publishedDate));
+  const candidates = [newest[0], ...["insights","coffee","how-to"].map(section=>newest.find(p=>p.section===section)), newest.find(p=>p.slug==="free-invoices-zoho-books-south-africa"), ...newest, ...featuredPosts];
+  const carouselSource = candidates.filter((p): p is NonNullable<typeof p> => Boolean(p)).filter((p,i,all)=>all.findIndex(x=>x.slug===p.slug)===i);
   const carouselSlides = carouselSource.slice(0, 5).map((p) => ({
     slug: p.slug,
     title: p.title,
