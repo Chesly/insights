@@ -205,7 +205,7 @@ export const siteConfig = {
     about: {
       title: "About Insights",
       intro:
-        "Why we created Insights — and what we want it to do for you."
+        "Practical business growth for South Africa: research, step-by-step guides, calculators and tools for real decisions."
     },
     contact: {
       title: "Contact Us",
@@ -269,7 +269,8 @@ export const siteConfig = {
     "Reviews",
     "Tutorials",
     "South Africa",
-    "Finance"
+    "Finance",
+    "Social Commerce & Reselling"
   ],
   /** Curated subset shown as the slim category row on the homepage hero */
   topCategories: ["Business", "Finance", "South Africa", "Technology", "Startups"],

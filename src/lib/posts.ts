@@ -99,7 +99,7 @@ const fetchPostsRaw = unstable_cache(async (
   const { data, error } = await query;
   if (error || !data) return [];
   return data.map(rowToPost);
-}, ["public-posts-v2"], { revalidate: 900, tags: ["posts"] });
+}, ["public-posts-v3"], { revalidate: 900, tags: ["posts"] });
 
 export async function getAllPosts(
   includeDrafts = false,
@@ -129,7 +129,7 @@ const fetchPostBySlug = unstable_cache(async (slug: string): Promise<Post | null
     .maybeSingle();
   if (fallbackError || !caseInsensitivePost) return null;
   return rowToPost(caseInsensitivePost);
-}, ["public-post-by-slug-v2"], { revalidate: 900, tags: ["posts"] });
+}, ["public-post-by-slug-v3"], { revalidate: 900, tags: ["posts"] });
 
 export async function getPostBySlug(slug: string): Promise<Post | null> {
   return fetchPostBySlug(slug);

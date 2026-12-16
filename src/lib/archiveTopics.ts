@@ -14,6 +14,18 @@ const BASE_ARCHIVE_TOPICS: Record<string, { title: string; description: string; 
 };
 
 export const ARCHIVE_TOPICS = { ...BASE_ARCHIVE_TOPICS, ...{
+  "social-commerce-reselling": {
+    title: "Shopping Runners & Social Commerce in South Africa",
+    description: "Learn how shopping runners, personal shoppers and Facebook Marketplace resellers operate in South Africa. Compare fees, delivery, safety and Meta regional restrictions.",
+    topic: "Social commerce & reselling",
+    intro: "Start with the runner business model, compare your actual costs and decide whether sourcing on request or buying stock suits you. Understand Meta's separate commerce features before choosing a sales channel. These guides connect practical business steps with payment, delivery and customer protection.",
+    links: [
+      { title: "Start a shopping runner business", href: "/how-to/how-to-start-shopping-runner-business-south-africa" },
+      { title: "Calculate runner fees and profit", href: "/insights/shopping-runner-fees-profit-south-africa" },
+      { title: "Meta Shops regional restrictions", href: "/insights/facebook-instagram-shops-south-africa-southern-africa" },
+      { title: "Start selling on Facebook Marketplace", href: "/how-to/start-facebook-marketplace-business-south-africa" }
+    ]
+  },
   "business": {
     "title": "South African Small Business Guides & Tools",
     "description": "Practical guidance on business funding, tenders, bookkeeping, stock management and delivery for South African SMEs.",

@@ -183,6 +183,11 @@ export default async function AboutPage() {
         </div>
       </section>
 
+      <section className="container-page py-12">
+        <h2 className="text-2xl font-bold text-navy dark:text-white">How we research and update guides</h2>
+        <p className="mt-4 max-w-3xl leading-relaxed text-navy/75 dark:text-white/75">Our aim is to answer practical business questions with South African context, useful examples and actionable next steps. Where information depends on software features, pricing or regulation, we aim to reference the relevant provider or official source, note the date checked and distinguish worked examples from observed facts. Features, fees and rules can change, so check the current source before acting. We review time-sensitive content as new information becomes available and welcome corrections from readers.</p>
+      </section>
+
       {/* ── Newsletter (replaces the old plain Contact block) ────────── */}
       <Newsletter />
     </div>

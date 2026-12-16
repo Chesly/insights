@@ -11,6 +11,15 @@ export type ResourceCluster = {
 };
 export const RESOURCE_CLUSTERS: ResourceCluster[] = [
   {
+    title: "Social commerce & reselling",
+    description: "Evaluate personal shopping, compare runner fees, source stock responsibly and build a sales process that does not depend on unsupported platform features.",
+    calculators: ["import-landed-cost-profit", "vat-calculator"],
+    products: ["income-expense-tracker-south-african-edition"],
+    articles: ["what-is-a-shopping-runner-south-africa", "how-to-start-shopping-runner-business-south-africa", "shopping-runner-fees-profit-south-africa", "how-to-spot-fake-shopping-runner-south-africa", "shopping-runner-vs-facebook-marketplace-seller", "start-facebook-marketplace-business-south-africa", "facebook-instagram-shops-south-africa-southern-africa", "free-invoices-zoho-books-south-africa", "free-quotations-zoho-books-south-africa"],
+    facts: [],
+    guides: [{href: "/category/social-commerce-reselling", title: "Social Commerce & Reselling guides"}]
+  },
+  {
     title: "Government tenders & procurement",
     description: "Assess a bid, compare preference points and prepare your tender submission.",
     calculators: ["tender-bid-no-bid", "tender-preference-points", "retention-calculator"],
