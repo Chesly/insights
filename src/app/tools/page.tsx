@@ -1,3 +1,4 @@
+import DirectoryIntro from "@/components/DirectoryIntro";
 import ResourceEcosystem from "@/components/ResourceEcosystem";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -24,16 +25,13 @@ export default async function DownloadsPage() {
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Business Tools" }]}
         backgroundImage="https://ik.imagekit.io/mkvu8hdr5/downloads_page.jpg"
       />
-      <div className="container-page py-12">
-        <section className="mb-8 max-w-3xl">
-          <h2 className="text-xl font-semibold text-navy dark:text-white">Find the right business tool</h2>
-          <p className="mt-2 leading-relaxed text-navy/70 dark:text-white/70">Prepare quotations, organise financial records, manage stock and track business running costs with practical South African templates. Compare free and paid products below. For quick figures, use the free calculators before downloading a toolkit.</p>
-          <div className="mt-4 flex flex-wrap gap-3">
+      <div className="container-page py-4 sm:py-5">
+        <DirectoryIntro title="Find the right business tool">Prepare quotations, organise financial records, manage stock and track business running costs with practical South African templates. Compare free and paid products below. For quick figures, use the free calculators before downloading a toolkit.</DirectoryIntro>
+          <div className="mb-4 flex flex-wrap gap-3">
             <Link href="/calculators" className="border border-gold/30 px-3 py-2 text-sm font-semibold text-gold">Free business calculators</Link>
             <Link href="/business-resources/tender-preparation-tools-south-africa" className="border border-gold/30 px-3 py-2 text-sm font-semibold text-gold">Tender preparation tools</Link>
             <Link href="/business-resources/small-business-bookkeeping-tools-south-africa" className="border border-gold/30 px-3 py-2 text-sm font-semibold text-gold">Bookkeeping and payroll tools</Link>
           </div>
-        </section>
         {downloads.length === 0 ? (
           <p className="text-center text-navy/50 dark:text-white/50">
             No tools published yet — check back soon.
@@ -47,7 +45,7 @@ export default async function DownloadsPage() {
           // grid stays uncluttered instead of degrading into a ragged
           // masonry look — see PRODUCT_CARD in ProductsTeaser too if this
           // ever needs to be shared.
-          <div className="grid items-stretch gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid items-stretch gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
             {downloads.map((item) => {
               const p = pricing(item);
               return (
