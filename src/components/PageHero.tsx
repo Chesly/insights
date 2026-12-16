@@ -12,7 +12,7 @@ export default function PageHero({
   breadcrumbs,
   backgroundImage,
   heightPx,
-  fullWidthSubtitle = false
+  fullWidthSubtitle = true
 }: {
   title: string;
   subtitle?: string;
