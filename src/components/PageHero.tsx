@@ -11,7 +11,8 @@ export default function PageHero({
   subtitle,
   breadcrumbs,
   backgroundImage,
-  heightPx
+  heightPx,
+  fullWidthSubtitle = false
 }: {
   title: string;
   subtitle?: string;
@@ -23,6 +24,7 @@ export default function PageHero({
       own, so the site can't drift out of sync page by page again. Only
       pass this if a page has a real, deliberate reason to differ. */
   heightPx?: number;
+  fullWidthSubtitle?: boolean;
 }) {
   return (
     <div
@@ -65,7 +67,7 @@ export default function PageHero({
           </ol>
         </nav>
         <h1 className="text-2xl font-bold text-white sm:text-3xl">{title}</h1>
-        {subtitle && <p className="mt-2 max-w-2xl text-sm text-white/70">{subtitle}</p>}
+        {subtitle && <p className={`mt-2 text-sm text-white/70 ${fullWidthSubtitle ? "w-full" : "max-w-2xl"}`}>{subtitle}</p>}
       </div>
     </div>
   );
