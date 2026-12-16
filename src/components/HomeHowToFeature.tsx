@@ -1,20 +1,27 @@
 import Link from "next/link";
 import type { Post } from "@/lib/types";
+import { siteConfig } from "@/lib/siteConfig";
 
 export default function HomeHowToFeature({ posts }: { posts: Post[] }) {
   const guides = posts.slice(0, 4);
 
   return (
     <section className="mt-10" aria-labelledby="home-how-to-heading">
-      <div className="relative isolate overflow-hidden bg-navy">
-        <img
-          src="/how-to-home-feature.jpg"
-          alt=""
+      <div className="relative isolate overflow-hidden bg-utility-bg">
+        <div
           aria-hidden="true"
-          className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage: "url(/how-to-breadcrumb.jpg)",
+            opacity: 1 - siteConfig.pageHero.overlayOpacity,
+          }}
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/95 via-navy/75 to-navy/35" />
-        <div className="max-w-3xl px-6 py-9 sm:px-9 sm:py-12">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-utility-bg"
+          style={{ opacity: siteConfig.pageHero.overlayOpacity }}
+        />
+        <div className="relative max-w-3xl px-6 py-9 sm:px-9 sm:py-12">
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold">
             Practical step-by-step guides
           </p>
