@@ -38,11 +38,7 @@ export default async function HomePage() {
   const featuredEditorialPosts = featuredPosts.filter((post) => !howToSlugs.has(post.slug));
   // Editorial lead stories, in order; only published posts from the blended fetch.
   // Fill the rest from the existing organic featured selection without duplicates.
-  const carouselLeadSlugs = [
-    "n1-n3-festive-season-delivery-logistics-south-africa",
-    "free-invoices-zoho-books-south-africa",
-    "free-quotations-zoho-books-south-africa",
-  ];
+  const carouselLeadSlugs = ["cheapest-courier-south-africa-paxi-pudo-postnet-aramex"];
   const pinned = carouselLeadSlugs.flatMap((slug) =>
     posts.filter((post) => post.slug === slug)
   );
@@ -114,7 +110,7 @@ export default async function HomePage() {
                 aria-label="Most read"
               >
                 <h2 className="bg-navy px-5 py-3 text-xs font-bold uppercase tracking-wide text-white dark:bg-white/10">
-                  Most Read
+                  Trending Articles
                 </h2>
                 <ol className="flex flex-1 flex-col divide-y divide-navy/10 dark:divide-white/10">
                   {mostRead.map((post, i) => (
@@ -140,7 +136,7 @@ export default async function HomePage() {
               above (rather than a second wrapper with its own top padding)
               so the grid below sits close enough to peek above the fold —
               a visual cue that there's more to scroll to. */}
-          <ArticleRow posts={latest} />
+          <ArticleRow heading="Recently Published" posts={latest} />
 
           {/* Did You Know — its own full-width banner, not squeezed into
               a post grid cell (broke on mobile — see DidYouKnowCard).
@@ -153,9 +149,9 @@ export default async function HomePage() {
         </div>
       </div>
 
-      <ProductsTeaser />
-
       <CalculatorsTeaser />
+
+      <ProductsTeaser />
 
       <Newsletter />
     </div>
