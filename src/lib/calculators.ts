@@ -14,6 +14,7 @@ export interface CalculatorMeta {
 }
 
 export const CALCULATORS: CalculatorMeta[] = [
+  {slug:"reseller-profit-calculator",icon:"📦",title:"Reseller Profit Calculator South Africa",cardTitle:"Reseller Profit Calculator",description:"Calculate profit after product sourcing, shipping, marketplace fees, packaging, returns and monthly overhead. Find your break-even selling price."},
   {slug:"business-loan-calculator",icon:"💳",title:"Business Loan Repayment Calculator South Africa",cardTitle:"Business Loan Repayment Calculator",description:"Estimate monthly repayments, total interest and total repayment in rand using your own loan terms."},
   {
     slug: "tender-bid-no-bid",
