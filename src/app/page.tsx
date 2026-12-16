@@ -36,8 +36,19 @@ export default async function HomePage() {
   const howToSlugs = new Set(howToPosts.map((post) => post.slug));
   const editorialPosts = posts.filter((post) => !howToSlugs.has(post.slug));
   const featuredEditorialPosts = featuredPosts.filter((post) => !howToSlugs.has(post.slug));
-  const carouselSource =
-    featuredEditorialPosts.length > 0 ? featuredEditorialPosts : editorialPosts;
+  // Editorial lead stories, in order; only published posts from the blended fetch.
+  // Fill the rest from the existing organic featured selection without duplicates.
+  const carouselLeadSlugs = [
+    "n1-n3-festive-season-delivery-logistics-south-africa",
+    "free-invoices-zoho-books-south-africa",
+    "free-quotations-zoho-books-south-africa",
+  ];
+  const pinned = carouselLeadSlugs.flatMap((slug) =>
+    posts.filter((post) => post.slug === slug)
+  );
+  const pinnedSlugs = new Set(pinned.map((post) => post.slug));
+  const organic = featuredEditorialPosts.length > 0 ? featuredEditorialPosts : editorialPosts;
+  const carouselSource = [...pinned, ...organic.filter((post) => !pinnedSlugs.has(post.slug))];
   const carouselSlides = carouselSource.slice(0, 5).map((p) => ({
     slug: p.slug,
     title: p.title,
