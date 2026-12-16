@@ -52,7 +52,7 @@ export default async function CategoryPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
-            collectionPageSchema(`${name} Articles`, url, `All ${name} articles from ${siteConfig.shortName}.`)
+            collectionPageSchema(ARCHIVE_TOPICS[slug]?.title || `${name} Articles`, url, ARCHIVE_TOPICS[slug]?.description || `All ${name} articles from ${siteConfig.shortName}.`)
           )
         }}
       />
@@ -88,6 +88,17 @@ export default async function CategoryPage({
       />
 
       <div className="container-page py-12">
+        {ARCHIVE_TOPICS[slug]?.intro && (
+          <section className="mb-8 max-w-3xl">
+            <h2 className="text-xl font-bold text-navy dark:text-white">Start here</h2>
+            <p className="mt-3 leading-relaxed text-navy/75 dark:text-white/75">{ARCHIVE_TOPICS[slug].intro}</p>
+            <ul className="mt-4 flex flex-wrap gap-3">
+              {ARCHIVE_TOPICS[slug].links?.map(link => (
+                <li key={link.href}><Link href={link.href} className="inline-block border border-gold/30 px-3 py-2 text-sm font-semibold text-gold hover:border-gold">{link.title}</Link></li>
+              ))}
+            </ul>
+          </section>
+        )}
         <div className="mb-6 flex justify-end">
           <Link
             href={`/category/${slug}/rss.xml`}

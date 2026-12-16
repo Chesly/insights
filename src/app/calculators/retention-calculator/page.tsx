@@ -13,7 +13,7 @@ const PAGE_URL = `${siteConfig.url}/calculators/retention-calculator`;
 export const metadata: Metadata = {
   title: { absolute: "Retention & Progress Payment Calculator | South Africa" },
   description:
-    "Work out retention withheld, net payment due and VAT on any progress claim, and track when your retention gets released. Free, no signup — built for South African construction and government contracts.",
+    "Estimate retention withheld and net progress payments, model VAT and retention releases, and plan cash flow on South African construction contracts.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "Retention & Progress Payment Calculator for SA Contractors",
@@ -98,6 +98,10 @@ export default function RetentionCalculatorPage() {
       <div className="container-page py-4">
         <div className="mx-auto max-w-3xl">
           <RetentionCalculator />
+          <section className="mt-6 border border-navy/10 p-5 dark:border-white/10">
+            <h2 className="text-lg font-bold text-navy dark:text-white">Worked retention example</h2>
+            <p className="mt-2 leading-relaxed text-navy/70 dark:text-white/70">A hypothetical R100,000 progress claim before VAT with 5% retention means R5,000 is withheld and R95,000 remains before applicable tax or other deductions. If your contract releases retention in two equal stages, each release is R2,500. Enter your actual claim, retention rate, cap and terms above; tax treatment and release conditions depend on the contract and applicable rules.</p>
+          </section>
 
           {/* Upsell */}
           <section className="mt-4 border border-gold/20 bg-gold/5 p-6">

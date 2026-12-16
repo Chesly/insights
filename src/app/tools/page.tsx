@@ -6,8 +6,8 @@ import PageHero from "@/components/PageHero";
 import { getAllDownloads, pricing } from "@/lib/downloads";
 
 export const metadata: Metadata = {
-  title: "South African Business Tools, Excel Templates & Toolkits",
-  description: "Business toolkits and templates for South African SMEs: tenders, funding, VAT, bookkeeping, payroll, fleet and stock management.",
+  title: "Business Tools & Excel Templates for South African SMEs",
+  description: "Explore practical South African business tools and Excel templates for tenders, invoices, VAT, funding, payroll, stock and fleet costs.",
   alternates: { canonical: `${siteConfig.url}/tools` }
 };
 
@@ -25,6 +25,15 @@ export default async function DownloadsPage() {
         backgroundImage="https://ik.imagekit.io/mkvu8hdr5/downloads_page.jpg"
       />
       <div className="container-page py-12">
+        <section className="mb-8 max-w-3xl">
+          <h2 className="text-xl font-semibold text-navy dark:text-white">Find the right business tool</h2>
+          <p className="mt-2 leading-relaxed text-navy/70 dark:text-white/70">Prepare quotations, organise financial records, manage stock and track business running costs with practical South African templates. Compare free and paid products below. For quick figures, use the free calculators before downloading a toolkit.</p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Link href="/calculators" className="border border-gold/30 px-3 py-2 text-sm font-semibold text-gold">Free business calculators</Link>
+            <Link href="/business-resources/tender-preparation-tools-south-africa" className="border border-gold/30 px-3 py-2 text-sm font-semibold text-gold">Tender preparation tools</Link>
+            <Link href="/business-resources/small-business-bookkeeping-tools-south-africa" className="border border-gold/30 px-3 py-2 text-sm font-semibold text-gold">Bookkeeping and payroll tools</Link>
+          </div>
+        </section>
         {downloads.length === 0 ? (
           <p className="text-center text-navy/50 dark:text-white/50">
             No tools published yet — check back soon.

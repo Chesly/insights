@@ -10,8 +10,8 @@ import { breadcrumbSchema, faqSchema, webApplicationSchema } from "@/lib/schema"
 const PAGE_URL = `${siteConfig.url}/calculators/funding-readiness-assessment`;
 
 export const metadata: Metadata = {
- title: "Free South African Business Funding Readiness Calculator",
- description: "Check how prepared your South African business is to approach a funder. Get a readiness score, identify document, compliance, financial and commercial gaps, and see what to fix first.",
+ title: { absolute: "Business Funding Readiness Calculator South Africa | Free" },
+ description: "Assess your business funding readiness in South Africa. Check documents, compliance, cash flow and your funding case before applying. Free, no signup.",
  alternates:{canonical:PAGE_URL},
  openGraph:{title:"South African Business Funding Readiness Calculator",description:"Check your business funding preparation and get a practical action plan before you apply.",url:PAGE_URL,type:"website"},
  twitter:{card:"summary_large_image"}

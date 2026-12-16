@@ -11,9 +11,9 @@ import { breadcrumbSchema, faqSchema, webApplicationSchema } from "@/lib/schema"
 const PAGE_URL = `${siteConfig.url}/calculators/vat-calculator`;
 
 export const metadata: Metadata = {
-  title: "VAT Calculator South Africa — Add or Reverse 15% VAT",
+  title: { absolute: "VAT Calculator South Africa: Add or Remove 15% VAT" },
   description:
-    "Free VAT calculator for South Africa. Add or reverse 15% VAT, calculate inclusive and exclusive prices in rand, and see the working instantly.",
+    "Calculate VAT-inclusive and VAT-exclusive prices in South African rand. Add or reverse 15% VAT instantly with a free calculator and worked examples.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "VAT Calculator South Africa — Add or Reverse 15% VAT",

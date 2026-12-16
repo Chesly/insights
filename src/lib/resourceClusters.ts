@@ -32,7 +32,7 @@ export const RESOURCE_CLUSTERS: ResourceCluster[] = [
     description: "Calculate VAT, organise your income and expenses, and explore practical business records.",
     calculators: ["vat-calculator", "retention-calculator"],
     products: ["vat-toolkit-premium-2027", "income-expense-tracker-south-african-edition", "south-african-tax-return-toolkit-2027-edition"],
-    articles: ["selling-to-gauteng-government-what-vendors-need-to-know-about-the-new-invoice-system", "why-government-suppliers-need-to-understand-their-invoice-status"],
+    articles: ["how-to-set-up-zoho-invoice-south-africa", "zoho-books-free-accounting-software-south-africa", "free-invoices-zoho-books-south-africa", "free-quotations-zoho-books-south-africa", "how-to-create-delivery-notes-packing-slips-zoho-invoice", "selling-to-gauteng-government-what-vendors-need-to-know-about-the-new-invoice-system", "why-government-suppliers-need-to-understand-their-invoice-status"],
     facts: ["tax-number-vs-vat-number-different", "vat-invoice-legal-requirements", "vat-registration-threshold-raised-r2-3-million", "invoice-is-a-business-record"]
   },
   {
@@ -48,16 +48,16 @@ export const RESOURCE_CLUSTERS: ResourceCluster[] = [
     description: "Track business running costs and vehicle expenditure alongside your business accounts.",
     calculators: [],
     products: ["business-fleet-cost-tracker-south-african-edition", "income-expense-tracker-south-african-edition"],
-    articles: [],
-    facts: ["fleet-hidden-costs-depreciation-downtime"]
+    articles: ["n1-n3-festive-season-delivery-logistics-south-africa"],
+    facts: ["fleet-hidden-costs-depreciation-downtime", "n1-highway-cape-town-to-zimbabwe"]
   },
   {
     title: "Importing, landed cost & profit",
     description: "Plan overseas purchases and estimate the total landed cost and profit before ordering stock.",
     calculators: ["import-landed-cost-profit", "vat-calculator"],
     products: ["income-expense-tracker-south-african-edition"],
-    articles: ["common-import-export-mistakes-south-africa", "how-get-import-export-code-south-africa", "what-can-you-import-and-export-south-africa"],
-    facts: ["container-shipping-rates-import-prices"]
+    articles: ["n1-n3-festive-season-delivery-logistics-south-africa", "common-import-export-mistakes-south-africa", "how-get-import-export-code-south-africa", "what-can-you-import-and-export-south-africa"],
+    facts: ["container-shipping-rates-import-prices", "n1-highway-cape-town-to-zimbabwe"]
   },
   {
     title: "Spaza shops & informal retail",

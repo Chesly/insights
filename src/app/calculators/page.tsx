@@ -10,12 +10,12 @@ import { breadcrumbSchema, collectionPageSchema, itemListSchema } from "@/lib/sc
 const PAGE_URL = `${siteConfig.url}/calculators`;
 
 export const metadata: Metadata = {
-  title: "Free Business Calculators for South African SMEs",
+  title: "Free South African Business Calculators | VAT & Funding",
   description:
-    "Free South African business calculators for VAT, tender points, funding readiness, loan repayments, import costs and retention. No signup.",
+    "Calculate VAT, tender preference points, business loan repayments, funding readiness, import costs and retention with free South African business calculators.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "Free Business Calculators for South African SMEs",
+    title: "Free South African Business Calculators | VAT & Funding",
     description:
       "Free calculators for South African tender decisions and preference points, funding, loan repayments, imports, VAT, and progress payments.",
     url: PAGE_URL,
@@ -37,7 +37,7 @@ export default function CalculatorsHubPage() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
             collectionPageSchema(
-              "Free Business Calculators for South African SMEs",
+              "Free South African Business Calculators | VAT & Funding",
               PAGE_URL,
               "Free, no-signup calculators built for South African small businesses."
             )

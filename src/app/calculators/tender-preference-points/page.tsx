@@ -9,8 +9,8 @@ import { breadcrumbSchema, faqSchema, webApplicationSchema } from "@/lib/schema"
 const PAGE_URL = siteConfig.url + "/calculators/tender-preference-points";
 
 export const metadata: Metadata = {
-  title: "Tender Preference Points Calculator South Africa | 80/20 & 90/10",
-  description: "Free South African tender points calculator. Compare acceptable bids using 80/20 or 90/10 price and specific-goal scoring.",
+  title: { absolute: "Tender Points Calculator South Africa | 80/20 & 90/10" },
+  description: "Calculate 80/20 or 90/10 tender preference points in South Africa. Compare bid prices and specific-goal points with a free score calculator.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "South African Tender Preference Points Calculator",
