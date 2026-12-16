@@ -13,8 +13,8 @@ export const getAllFacts = unstable_cache(
     if (error || !data) return [];
     return data as Fact[];
   },
-  ["public-facts"],
-  { revalidate: 21600, tags: ["facts"] }
+  ["public-facts-v2"],
+  { revalidate: 300, tags: ["facts"] }
 );
 
 export const getFactBySlug = unstable_cache(
@@ -29,8 +29,8 @@ export const getFactBySlug = unstable_cache(
     if (error || !data) return null;
     return data as Fact;
   },
-  ["public-fact-by-slug"],
-  { revalidate: 21600, tags: ["facts"] }
+  ["public-fact-by-slug-v2"],
+  { revalidate: 300, tags: ["facts"] }
 );
 
 const ROTATION_MINUTES = 6 * 60;

@@ -8,6 +8,8 @@ import { slugify } from "@/lib/types";
 import { COMMERCIAL_RESOURCES } from "@/lib/commercialResources";
 import { CALCULATORS } from "@/lib/calculators";
 
+export const revalidate = 300;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [posts, categories, tags, authors, downloads, facts] = await Promise.all([
     getAllPosts(false, ["insights", "coffee", "how-to"]),
@@ -20,6 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: siteConfig.url, changeFrequency: "daily", priority: 1 },
+    { url: `${siteConfig.url}/coffee`, changeFrequency: "daily", priority: 0.8 },
     { url: `${siteConfig.url}/insights`, changeFrequency: "daily", priority: 0.9 },
     { url: `${siteConfig.url}/how-to`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteConfig.url}/tools`, changeFrequency: "monthly", priority: 0.6 },
