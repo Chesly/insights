@@ -58,16 +58,17 @@ export default function CalculatorsHubPage() {
 
       <PageHero
         title="Free Business Calculators"
+        fullWidthSubtitle
         subtitle="Quick, practical tools for real South African business decisions. No signup, no upload — everything runs right here in your browser."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Calculators" }]}
       />
 
-      <div className="container-page py-12">
-        <section className="mb-8 max-w-3xl">
+      <div className="container-page py-4 sm:py-5">
+        <section className="mb-4">
           <h2 className="text-xl font-bold">Choose the right calculator for your business</h2>
-          <p className="mt-3 leading-relaxed">Preparing a government tender? Start with the tender bid and preference points calculators. Planning cash flow? Use the VAT, loan repayment or retention calculators. If you are applying for business funding, start with funding readiness. Results are planning estimates; check the applicable tender documents, tax rules and lender terms before making decisions.</p>
+          <p className="mt-1 leading-relaxed">Preparing a government tender? Start with the tender bid and preference points calculators. Planning cash flow? Use the VAT, loan repayment or retention calculators. If you are applying for business funding, start with funding readiness. Results are planning estimates; check the applicable tender documents, tax rules and lender terms before making decisions.</p>
         </section>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {CALCULATORS.map((c) => (
             <Link
               key={c.slug}
