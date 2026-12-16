@@ -1,3 +1,4 @@
+import DirectoryIntro from "@/components/DirectoryIntro";
 import ResourceEcosystem from "@/components/ResourceEcosystem";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -64,10 +65,7 @@ export default function CalculatorsHubPage() {
       />
 
       <div className="container-page py-4 sm:py-5">
-        <section className="mb-4">
-          <h2 className="text-xl font-bold">Choose the right calculator for your business</h2>
-          <p className="mt-1 leading-relaxed">Preparing a government tender? Start with the tender bid and preference points calculators. Planning cash flow? Use the VAT, loan repayment or retention calculators. If you are applying for business funding, start with funding readiness. Results are planning estimates; check the applicable tender documents, tax rules and lender terms before making decisions.</p>
-        </section>
+        <DirectoryIntro title="Choose the right calculator for your business">Preparing a government tender? Start with the tender bid and preference points calculators. Planning cash flow? Use the VAT, loan repayment or retention calculators. If you are applying for business funding, start with funding readiness. Results are planning estimates; check the applicable tender documents, tax rules and lender terms before making decisions.</DirectoryIntro>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {CALCULATORS.map((c) => (
             <Link
@@ -83,7 +81,7 @@ export default function CalculatorsHubPage() {
                   c.icon
                 )}
               </div>
-              <h2 className="mt-4 text-lg font-bold text-navy group-hover:text-gold dark:text-white">
+              <h2 className="mt-4 font-semibold leading-snug text-navy group-hover:text-gold dark:text-white">
                 {c.cardTitle}
               </h2>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-navy/60 dark:text-white/60">
