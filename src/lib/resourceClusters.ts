@@ -11,6 +11,54 @@ export type ResourceCluster = {
 };
 export const RESOURCE_CLUSTERS: ResourceCluster[] = [
   {
+    title: "Company structure & business tax",
+    description: "Understand the business structure, personal liability and how company income tax differs from VAT.",
+    calculators: ["business-tax-calculator", "vat-calculator"],
+    products: ["income-expense-tracker-south-african-edition"],
+    articles: [],
+    facts: ["sole-proprietor-vs-company-personal-liability", "tax-number-vs-vat-number-different", "directors-vs-shareholders-different-roles", "company-continuity-despite-shareholder-change", "company-registration-without-name-reservation"]
+  },
+  {
+    title: "Rental income & deposits",
+    description: "Keep rental income, allowable expenses and refundable deposits distinct.",
+    calculators: [],
+    products: [],
+    articles: [],
+    facts: ["refundable-rental-deposit-not-automatic-income", "rental-income-taxable-deductible-expenses", "sectional-title-ownership-body-corporate"]
+  },
+  {
+    title: "Supplier compliance & tender preparation",
+    description: "Check supplier registration, bank verification and proof of good standing before bidding.",
+    calculators: ["tender-bid-no-bid", "funding-readiness-assessment"],
+    products: ["south-african-tender-toolkit"],
+    articles: ["why-register-on-csd", "national-etender-portal-registration"],
+    facts: ["csd-banking-details-verification", "coida-letter-of-good-standing-vs-registration"]
+  },
+  {
+    title: "Spaza shop stock & funding preparation",
+    description: "Choose stock, prepare funding paperwork and assess an additional income stream.",
+    calculators: ["funding-readiness-assessment"],
+    products: ["spaza-shop-informal-trader-stock-cash-up-toolkit"],
+    articles: ["50-products-every-south-african-spaza-shop-should-stock", "everything-you-need-before-applying-for-spaza-shop-funding", "10-small-businesses-you-can-start-alongside-spaza-shop"],
+    facts: []
+  },
+  {
+    title: "Borrowing & funding decisions",
+    description: "Compare loan repayments with purchase order funding and check your cash flow.",
+    calculators: ["business-loan-calculator", "funding-readiness-assessment"],
+    products: ["purchase-order-funding-toolkit-south-african-edition"],
+    articles: ["purchase-order-funding-vs-business-loans", "purchase-order-funding-cost-south-africa"],
+    facts: ["simple-vs-compound-interest-loan-difference"]
+  },
+  {
+    title: "Practical AI & business automation",
+    description: "Build useful AI skills and choose automation tools around real business problems.",
+    calculators: [],
+    products: ["ai-business-starter-kit-50-ai-prompts-for-south-african-entrepreneurs"],
+    articles: ["5-ai-automation-tools-every-south-african-business-should-know-about", "7-ai-skills-that-will-make-you-more-valuable-in-the-next-five-years"],
+    facts: []
+  },
+  {
     title: "Social commerce & reselling",
     description: "Evaluate personal shopping, compare runner fees, source stock responsibly and build a sales process that does not depend on unsupported platform features.",
     calculators: ["reseller-profit-calculator","reseller-monthly-profit-calculator","marketplace-seller-calculator","import-landed-cost-profit", "vat-calculator"],
@@ -25,7 +73,7 @@ export const RESOURCE_CLUSTERS: ResourceCluster[] = [
     calculators: ["tender-bid-no-bid", "tender-preference-points", "retention-calculator"],
     products: ["south-african-tender-toolkit"],
     articles: ["tender-rfq-po-guide", "national-etender-portal-registration", "what-is-the-gauteng-pcard-system", "what-is-the-gauteng-pcard-system-a-guide-for-small-businesses", "how-to-register-on-csd", "transnet-tender-portal", "what-is-cidb", "how-to-register-on-the-cidb-and-start-winning-construction-tender", "why-register-on-csd"],
-    facts: ["tender-scoring-80-20-90-10-system", "tender-price-evaluation-taxes-included", "cheapest-supplier-does-not-guarantee-tender-win", "tender-too-big-operational-capacity", "csd-registration-no-guarantee-government-work", "cidb-classes-of-construction-work", "cidb-gb-ce-dominate-register"],
+    facts: ["csd-banking-details-verification", "coida-letter-of-good-standing-vs-registration", "tender-scoring-80-20-90-10-system", "tender-price-evaluation-taxes-included", "cheapest-supplier-does-not-guarantee-tender-win", "tender-too-big-operational-capacity", "csd-registration-no-guarantee-government-work", "cidb-classes-of-construction-work", "cidb-gb-ce-dominate-register"],
     guides: [{href: "/guides/south-africa-tender-preference-points", title: "South African tender preference points guide"}]
   },
   {
@@ -39,7 +87,7 @@ export const RESOURCE_CLUSTERS: ResourceCluster[] = [
   {
     title: "VAT & bookkeeping",
     description: "Calculate VAT, organise your income and expenses, and explore practical business records.",
-    calculators: ["vat-calculator", "retention-calculator"],
+    calculators: ["vat-calculator", "business-tax-calculator", "retention-calculator"],
     products: ["vat-toolkit-premium-2027", "income-expense-tracker-south-african-edition", "south-african-tax-return-toolkit-2027-edition"],
     articles: ["how-to-set-up-zoho-invoice-south-africa", "zoho-books-free-accounting-software-south-africa", "free-invoices-zoho-books-south-africa", "free-quotations-zoho-books-south-africa", "how-to-create-delivery-notes-packing-slips-zoho-invoice", "selling-to-gauteng-government-what-vendors-need-to-know-about-the-new-invoice-system", "why-government-suppliers-need-to-understand-their-invoice-status"],
     facts: ["tax-number-vs-vat-number-different", "vat-invoice-legal-requirements", "vat-registration-threshold-raised-r2-3-million", "invoice-is-a-business-record"]
@@ -73,7 +121,7 @@ export const RESOURCE_CLUSTERS: ResourceCluster[] = [
     description: "Manage everyday trading, stock, cash-up and prepare your business for funding.",
     calculators: ["funding-readiness-assessment", "import-landed-cost-profit"],
     products: ["spaza-shop-informal-trader-stock-cash-up-toolkit", "income-expense-tracker-south-african-edition"],
-    articles: ["how-to-apply-for-spaza-shop-funding-in-south-africa", "50-products-every-south-african-spaza-shop-should-stock"],
+    articles: ["how-to-apply-for-spaza-shop-funding-in-south-africa", "50-products-every-south-african-spaza-shop-should-stock", "everything-you-need-before-applying-for-spaza-shop-funding", "10-small-businesses-you-can-start-alongside-spaza-shop"],
     facts: ["small-business-failure-cash-flow"],
     guides: [{href: "/spaza-support", title: "Spaza shop support and practical guides"}]
   }

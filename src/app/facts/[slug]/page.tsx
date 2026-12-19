@@ -26,8 +26,8 @@ export async function generateMetadata({
   const url = `${siteConfig.url}/facts/${fact.slug}`;
   const searchMetadata: Record<string, { title: string; description: string }> = {
     "sole-proprietor-vs-company-personal-liability": {
-      title: "Sole Proprietor vs Pty Ltd Company in South Africa",
-      description: "Compare a sole proprietorship and a registered private company (Pty Ltd), including personal liability, business debts and protection of personal assets."
+      title: "Sole Proprietor vs Proprietary Company in South Africa",
+      description: "Compare a sole proprietor, private company (Pty) Ltd and personal liability company (Inc.) in South Africa. Understand business debt and personal risk."
     },
     "tax-number-vs-vat-number-different": {
       title: "Is a Tax Number the Same as a VAT Number? | South Africa",

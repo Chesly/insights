@@ -14,6 +14,7 @@ export interface CalculatorMeta {
 }
 
 export const CALCULATORS: CalculatorMeta[] = [
+  {slug:"business-tax-calculator",icon:"🧾",title:"South African Business Tax Calculator 2026/27",cardTitle:"Business Tax Calculator (Company & SBC)",description:"Estimate company income tax on taxable income using standard corporate or qualifying Small Business Corporation rates for 2026/27."},
   {slug:"reseller-profit-calculator",icon:"📦",title:"Reseller Profit Calculator South Africa",cardTitle:"SA Reseller, Runner & Online Seller Calculator",description:"Calculate profit after product sourcing, shipping, marketplace fees, packaging, returns and monthly overhead. Find your break-even selling price."},
   {slug:"reseller-monthly-profit-calculator",icon:"📈",title:"Reseller, Runner & Dropshipper Monthly Profit Calculator",cardTitle:"Monthly Reseller Profit Calculator",description:"Estimate monthly revenue, costs, overhead and net profit."},
   {slug:"marketplace-seller-calculator",icon:"🛒",title:"Online Marketplace Seller Calculator South Africa",cardTitle:"Marketplace Seller Calculator",description:"Model Takealot, Amazon SA, Makro and Bob Shop fees and profit."},
