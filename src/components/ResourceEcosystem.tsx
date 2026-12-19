@@ -28,6 +28,27 @@ const RELATED_SERVICES: Record<string, { href: string; before: string; label: st
   "calculators:marketplace-seller-calculator": { href: "https://chesly.tech/services/ecommerce-website-design/", before: "For a comparison against selling directly, explore", label: "e-commerce website development", after: " and model your own store's payment, delivery and operating costs too." },
 };
 
+// On pages without an existing practical resource, recommend a useful free
+// Insights tool before mentioning a commercial service. Other pages keep
+// their already-curated calculators, downloads and related guides.
+const READER_RESOURCES: Record<string, { href: string; before: string; label: string; after: string }> = {
+  "facts:ai-small-business-bigger-team-effect": {
+    href: "/tools/50-ai-prompts-for-south-african-entrepreneurs",
+    before: "Start by identifying repetitive tasks and trying the",
+    label: "free AI prompts for South African entrepreneurs", after: "."
+  },
+  "facts:agentic-ai-explained-plain-terms": {
+    href: "/tools/50-ai-prompts-for-south-african-entrepreneurs",
+    before: "If you are still getting comfortable with AI assistants before automating tasks, try the",
+    label: "free business AI prompt guide", after: "."
+  },
+  "facts:website-more-than-online-business-card": {
+    href: "/calculators/reseller-profit-calculator",
+    before: "If your website will sell physical products, use the",
+    label: "reseller profit calculator", after: " to estimate per-order profitability before committing to stock."
+  }
+};
+
 type Resource = { href: string; title: string; label: string };
 
 // Server-rendered contextual links. No client-side fetch, tracking dependency,
@@ -37,7 +58,15 @@ export default async function ResourceEcosystem({
 }: { kind?: ResourceKind; slug?: string; directory?: boolean; topic?: string }) {
   const clusters = directory ? RESOURCE_CLUSTERS : topic ? RESOURCE_CLUSTERS.filter(c => c.title === topic) : kind && slug ? clustersFor(kind, slug) : [];
   const service = !directory && !topic && kind && slug ? RELATED_SERVICES[kind + ":" + slug] : undefined;
-  const serviceLink = service ? <RelatedServiceLink {...service} /> : null;
+  const resource = !directory && !topic && kind && slug ? READER_RESOURCES[kind + ":" + slug] : undefined;
+  const serviceLink = service ? (
+    <>
+      {resource && <p className="mt-6 text-sm leading-relaxed text-navy/80 dark:text-white/80">
+        {resource.before}{" "}<Link href={resource.href} className="font-semibold text-gold underline underline-offset-2">{resource.label}</Link>{resource.after}
+      </p>}
+      <RelatedServiceLink {...service} />
+    </>
+  ) : null;
   if (!clusters.length) return serviceLink;
   const [posts, products, facts] = await Promise.all([
     getAllPosts(false, ["insights", "how-to", "coffee"]),
