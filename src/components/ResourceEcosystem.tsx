@@ -1,10 +1,32 @@
 import Link from "next/link";
+import RelatedServiceLink from "./RelatedServiceLink";
 import { COMMERCIAL_RESOURCES } from "@/lib/commercialResources";
 import { CALCULATORS } from "@/lib/calculators";
 import { getAllDownloads } from "@/lib/downloads";
 import { getAllFacts } from "@/lib/facts";
 import { getAllPosts } from "@/lib/posts";
 import { RESOURCE_CLUSTERS, clustersFor, type ResourceKind } from "@/lib/resourceClusters";
+
+// Hand-reviewed source-to-service matches; no keyword replacement or sitewide promotion.
+const RELATED_SERVICES: Record<string, { href: string; before: string; label: string; after: string }> = {
+  "articles:ai-is-becoming-a-practical-business-tool-for-south-african-entrepreneurs": { href: "https://chesly.tech/services/ai-business/", before: "If you want to turn repetitive customer follow-ups into a working system, explore", label: "WhatsApp and workflow automation", after: "." },
+  "articles:why-your-website-should-exist-before-business-ready": { href: "https://chesly.tech/services/starter-website/", before: "If you are preparing to launch, Chesly.tech offers", label: "starter websites for small businesses", after: " with contact forms and search-friendly foundations." },
+  "articles:what-if-kfc-rebranded-2026": { href: "https://chesly.tech/services/brand-identity/", before: "If you are considering a visual refresh for your own business, explore", label: "logo and brand identity design", after: "." },
+  "articles:copyright-trademark-patent-trade-secret-four-types-of-intellectual-property": { href: "https://chesly.tech/services/brand-identity/", before: "When you are ready to develop your own visual assets, explore", label: "professional logo and brand identity design", after: ". Design is separate from legal IP registration." },
+  "articles:how-to-register-on-the-cidb-and-start-winning-construction-tender": { href: "https://chesly.tech/services/company-profile-design/", before: "To present your real capabilities and completed projects to prospective clients, consider", label: "company profile and capability statement design", after: ". This does not replace CIDB registration or compulsory tender documents." },
+  "articles:best-online-marketplaces-sell-products-south-africa": { href: "https://chesly.tech/services/ecommerce-website-design/", before: "If you are comparing marketplaces with an independent sales channel, explore", label: "building your own online store", after: " and budget for its operating costs." },
+  "articles:takealot-vs-bob-shop-vs-facebook-marketplace": { href: "https://chesly.tech/services/ecommerce-website-design/", before: "If you want to compare these platforms with a store you manage independently, explore", label: "e-commerce website design", after: "." },
+  "articles:start-facebook-marketplace-business-south-africa": { href: "https://chesly.tech/services/ecommerce-website-design/", before: "Once you have tested demand and are ready to operate your own catalogue and checkout, explore", label: "online store development", after: "." },
+  "facts:company-name-vs-brand-name-different": { href: "https://chesly.tech/services/brand-identity/", before: "If you have chosen a trading name and need a consistent visual identity, explore", label: "logo and branding packages", after: "." },
+  "facts:trademark-protects-brand-identity": { href: "https://chesly.tech/services/brand-identity/", before: "If you need original visual assets for your business, explore", label: "brand identity design", after: ". Trademark registration is a separate legal process." },
+  "facts:google-doesnt-automatically-know-your-website": { href: "https://chesly.tech/services/starter-website/", before: "If you are building a new business site, explore", label: "website design with SEO foundations", after: ". No website package guarantees rankings or indexing." },
+  "facts:ai-small-business-bigger-team-effect": { href: "https://chesly.tech/services/ai-business/", before: "For repetitive customer enquiries and lead capture, explore", label: "business workflow automation", after: "." },
+  "facts:agentic-ai-explained-plain-terms": { href: "https://chesly.tech/services/ai-business/", before: "If your business is evaluating practical automated workflows, explore", label: "AI-assisted customer enquiry and workflow solutions", after: "." },
+  "facts:website-more-than-online-business-card": { href: "https://chesly.tech/services/starter-website/", before: "If you need a site that can collect customer enquiries, explore", label: "small business website design", after: "." },
+  "calculators:reseller-profit-calculator": { href: "https://chesly.tech/services/ecommerce-website-design/", before: "If you are considering selling through your own site, get a quote for", label: "an e-commerce website", after: " and include the costs in your profit estimates." },
+  "calculators:reseller-monthly-profit-calculator": { href: "https://chesly.tech/services/ecommerce-website-design/", before: "When your monthly sales justify assessing a dedicated store, explore", label: "online store design", after: " and factor hosting, support and marketing into your budget." },
+  "calculators:marketplace-seller-calculator": { href: "https://chesly.tech/services/ecommerce-website-design/", before: "For a comparison against selling directly, explore", label: "e-commerce website development", after: " and model your own store's payment, delivery and operating costs too." },
+};
 
 type Resource = { href: string; title: string; label: string };
 
@@ -14,7 +36,9 @@ export default async function ResourceEcosystem({
   kind, slug, directory = false, topic,
 }: { kind?: ResourceKind; slug?: string; directory?: boolean; topic?: string }) {
   const clusters = directory ? RESOURCE_CLUSTERS : topic ? RESOURCE_CLUSTERS.filter(c => c.title === topic) : kind && slug ? clustersFor(kind, slug) : [];
-  if (!clusters.length) return null;
+  const service = !directory && !topic && kind && slug ? RELATED_SERVICES[kind + ":" + slug] : undefined;
+  const serviceLink = service ? <RelatedServiceLink {...service} /> : null;
+  if (!clusters.length) return serviceLink;
   const [posts, products, facts] = await Promise.all([
     getAllPosts(false, ["insights", "how-to", "coffee"]),
     getAllDownloads(),
@@ -52,8 +76,10 @@ export default async function ResourceEcosystem({
     });
     return { ...c, links };
   }).filter(c => c.links.length);
-  if (!groups.length) return null;
+  if (!groups.length) return serviceLink;
   return (
+    <>
+    {serviceLink}
     <section className="my-8 border border-gold/20 bg-gold/5 p-5 sm:p-7">
       <h2 className="text-xl font-bold text-navy dark:text-white">
         {directory ? "Explore practical South African business resources" : "Put this into practice"}
@@ -78,5 +104,6 @@ export default async function ResourceEcosystem({
         </div>
       ))}
     </section>
+    </>
   );
 }
