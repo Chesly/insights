@@ -6,7 +6,7 @@ import { DIRECTORY_PATH, DIRECTORY_ENTRIES, directoryUrl } from "@/lib/businessD
 import { siteConfig } from "@/lib/siteConfig";
 
 const title = "South African Business Directory: Terms, Forms & Documents";
-const description = "Find the meaning, purpose and practical use of South African business abbreviations, institutions and documents, from CIDB and CIPC to purchase orders, POP and SBD forms.";
+const description = "Find meanings, practical uses and examples of South African business terms, registration, tenders, funding, accounting, payroll, logistics and trade documents.";
 const url = siteConfig.url + DIRECTORY_PATH;
 export const metadata: Metadata = { title, description, alternates:{canonical:url}, openGraph:{title,description,url,type:"website"} };
 
@@ -16,7 +16,7 @@ export default function BusinessDirectoryPage() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}} />
     <PageHero title="Business Directory" subtitle="South African business terms, documents and institutions explained." breadcrumbs={[{label:"Home",href:"/"},{label:"Business Tools",href:"/tools"},{label:"Business Directory"}]}/>
     <div className="container-page py-6 sm:py-8">
-      <p className="mb-5 text-base leading-relaxed">Not sure what CIDB stands for, who issues a purchase order, or when a proof of payment is needed? Search our practical reference to understand what each term means, when it applies and how to obtain the relevant document or registration.</p>
+      <p className="mb-5 text-base leading-relaxed">Not sure what a business abbreviation means, who issues a purchase order, or when a tax return is needed? Search our practical South African reference, covering registration, procurement, funding, bookkeeping, tax, payroll and logistics.</p>
       <BusinessDirectorySearch/>
       <section className="mt-10 border-t border-navy/15 pt-6 dark:border-white/20">
         <h2 className="text-xl font-bold">Need more practical help?</h2>
