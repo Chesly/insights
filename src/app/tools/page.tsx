@@ -28,6 +28,7 @@ export default async function DownloadsPage() {
       <div className="container-page py-4 sm:py-5">
         <DirectoryIntro title="Find the right business tool">Prepare quotations, organise financial records, manage stock and track business running costs with practical South African templates. Compare free and paid products below. For quick figures, use the free calculators before downloading a toolkit.</DirectoryIntro>
           <div className="mb-4 flex flex-wrap gap-3">
+            <Link href="/business-directory" className="border border-gold/30 px-3 py-2 text-sm font-semibold text-gold">Business Directory — terms and documents</Link>
             <Link href="/calculators" className="border border-gold/30 px-3 py-2 text-sm font-semibold text-gold">Free business calculators</Link>
             <Link href="/business-resources/tender-preparation-tools-south-africa" className="border border-gold/30 px-3 py-2 text-sm font-semibold text-gold">Tender preparation tools</Link>
             <Link href="/business-resources/small-business-bookkeeping-tools-south-africa" className="border border-gold/30 px-3 py-2 text-sm font-semibold text-gold">Bookkeeping and payroll tools</Link>

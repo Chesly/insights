@@ -7,6 +7,7 @@ import { getAllFacts } from "@/lib/facts";
 import { slugify } from "@/lib/types";
 import { COMMERCIAL_RESOURCES } from "@/lib/commercialResources";
 import { CALCULATORS } from "@/lib/calculators";
+import { DIRECTORY_ENTRIES, DIRECTORY_PATH, directoryUrl } from "@/lib/businessDirectory";
 
 export const revalidate = 300;
 
@@ -25,6 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteConfig.url}/coffee`, changeFrequency: "daily", priority: 0.8 },
     { url: `${siteConfig.url}/insights`, changeFrequency: "daily", priority: 0.9 },
     { url: `${siteConfig.url}/how-to`, changeFrequency: "weekly", priority: 0.8 },
+    { url: siteConfig.url + DIRECTORY_PATH, changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteConfig.url}/tools`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${siteConfig.url}/calculators`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${siteConfig.url}/guides/south-africa-tender-preference-points`, changeFrequency: "yearly", priority: 0.7 },
@@ -84,5 +86,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.5
   }));
 
-  return [...staticRoutes, ...categoryRoutes, ...tagRoutes, ...authorRoutes, ...postRoutes, ...toolRoutes, ...calculatorRoutes, ...COMMERCIAL_RESOURCES.map(r => ({url: siteConfig.url+"/business-resources/"+r.slug,changeFrequency:"monthly" as const})), ...factRoutes];
+  const directoryRoutes: MetadataRoute.Sitemap = DIRECTORY_ENTRIES.map(e => ({url:siteConfig.url+directoryUrl(e.slug),lastModified:e.reviewed,changeFrequency:"monthly",priority:0.6}));
+  return [...staticRoutes, ...directoryRoutes, ...categoryRoutes, ...tagRoutes, ...authorRoutes, ...postRoutes, ...toolRoutes, ...calculatorRoutes, ...COMMERCIAL_RESOURCES.map(r => ({url: siteConfig.url+"/business-resources/"+r.slug,changeFrequency:"monthly" as const})), ...factRoutes];
 }

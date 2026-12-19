@@ -142,6 +142,7 @@ export default async function HomePage() {
         </div>
       </div>
 
+      <div className="container-page pb-5"><Link href="/business-directory" className="group flex flex-col justify-between gap-3 border border-navy/15 p-4 hover:border-gold dark:border-white/20 sm:flex-row sm:items-center"><div><h2 className="text-lg font-bold text-navy group-hover:text-gold dark:text-white">Business Directory</h2><p className="mt-1 text-sm text-navy/70 dark:text-white/70">Look up business terms, institutions and essential documents — from CIDB to purchase orders and proof of payment.</p></div><span className="shrink-0 text-sm font-semibold text-gold">Explore the directory →</span></Link></div>
       <CalculatorsTeaser />
 
       <ProductsTeaser />

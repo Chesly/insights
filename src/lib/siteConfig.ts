@@ -135,6 +135,7 @@ export const siteConfig = {
       { label: "Brand Strategy", href: "https://chesly.tech/#services" }
     ] satisfies FooterLink[],
     resources: [
+      { label: "Business Directory", href: "/business-directory" },
       { label: "About Us", href: "/about" },
       { label: "Insights", href: "/insights" },
       { label: "Business Tools", href: "/tools" },

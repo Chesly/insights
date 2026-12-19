@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/lib/siteConfig";
 import { searchPosts } from "@/lib/search";
 import SearchBar from "@/components/SearchBar";
+import { searchDirectory, directoryUrl, DIRECTORY_PATH } from "@/lib/businessDirectory";
 
 export const metadata: Metadata = {
   title: "Search",
@@ -18,6 +19,7 @@ export default async function SearchPage({
 }) {
   const { q = "" } = await searchParams;
   const results = q ? await searchPosts(q, 30) : [];
+  const directory = typeof q === "string" && q.trim() ? searchDirectory(q).slice(0,6) : [];
 
   return (
     <div className="container-page py-12">
@@ -28,11 +30,12 @@ export default async function SearchPage({
 
       {q && (
         <p className="mt-6 text-sm text-navy/60 dark:text-white/60">
-          {results.length} result{results.length === 1 ? "" : "s"} for{" "}
+          {results.length + directory.length} result{results.length + directory.length === 1 ? "" : "s"} for{" "}
           <span className="font-semibold text-navy dark:text-white">&ldquo;{q}&rdquo;</span>
         </p>
       )}
 
+      {directory.length > 0 && <section className="mt-6"><div className="flex items-center justify-between gap-3"><h2 className="text-lg font-bold">Business Directory</h2><Link href={DIRECTORY_PATH} className="text-sm font-semibold text-gold hover:underline">Browse all terms</Link></div><div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{directory.map(e=><Link key={e.slug} href={directoryUrl(e.slug)} className="border border-navy/15 p-4 hover:border-gold dark:border-white/20"><span className="font-bold text-gold">{e.term}</span><p className="mt-1 text-sm font-semibold">{e.fullName}</p><p className="mt-2 text-sm text-navy/70 dark:text-white/70">{e.definition}</p></Link>)}</div></section>}
       <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {results.map((post) => (
           <Link
@@ -58,9 +61,9 @@ export default async function SearchPage({
         ))}
       </div>
 
-      {q && results.length === 0 && (
+      {q && results.length === 0 && directory.length === 0 && (
         <p className="mt-8 text-navy/50 dark:text-white/50">
-          No articles matched &ldquo;{q}&rdquo;. Try a different term or browse{" "}
+          No articles or business terms matched &ldquo;{q}&rdquo;. Try a different term or browse{" "}
           <Link href="/category" className="text-gold hover:underline">
             categories
           </Link>
