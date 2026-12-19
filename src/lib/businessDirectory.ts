@@ -15,7 +15,7 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "when": "When establishing a registered company, updating its records or when a client, lender or tender requires proof of registration.",
     "how": "Use BizPortal or CIPC eServices; the company can retrieve its registration documents and maintain its records there.",
     "example": "A new private company registers with CIPC and supplies its registration certificate when a buyer onboards it.",
-    "caution": "Registration is not the same as SARS tax compliance or CIDB registration.",
+    "caution": "Registration is not the same as SARS tax compliance or CIDB registration. A CIPC name or company registration also does not replace trade mark registration or applicable municipal licences.",
     "aliases": [
       "bizportal",
       "company registration",
@@ -28,7 +28,11 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
       "moi",
       "beneficial-ownership",
       "annual-returns",
-      "npc"
+      "npc",
+      "cor14-3",
+      "bizportal",
+      "trade-mark",
+      "business-licence"
     ],
     "sources": [
       {
@@ -58,7 +62,10 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
       "csd",
       "rfq",
       "boq",
-      "gcc"
+      "gcc",
+      "nhbrc",
+      "joint-venture",
+      "ohsa"
     ],
     "sources": [
       {
@@ -89,7 +96,11 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
       "tcs-pin",
       "rfq",
       "bank-confirmation",
-      "scm"
+      "scm",
+      "etender",
+      "restricted-suppliers",
+      "cor14-3",
+      "psira"
     ],
     "sources": [
       {
@@ -120,7 +131,11 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
       "paye",
       "itr14",
       "vat201",
-      "irp6"
+      "irp6",
+      "efiling",
+      "tax-number",
+      "cit",
+      "itr12"
     ],
     "sources": [
       {
@@ -139,19 +154,25 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "when": "When a government buyer, lender or other organisation needs to check tax compliance. It may be requested with a tender or before an award.",
     "how": "Request Good Standing through SARS eFiling or the SARS Online Query Service and share the PIN only with an authorised party.",
     "example": "A supplier provides its tax reference and TCS PIN to the legitimate procurement officer.",
-    "caution": "It is not a permanent guarantee of compliance; the result reflects the status at the time of checking.",
+    "caution": "It is not a permanent guarantee of compliance; the result reflects the status at the time of checking. Older tax clearance certificates are historical proof; use SARS's current TCS verification route when current compliance is required.",
     "aliases": [
       "tax clearance",
       "tax pin",
       "SBD 2",
-      "good standing"
+      "good standing",
+      "TCC",
+      "tax clearance certificate"
     ],
     "related": [
       "sars",
       "csd",
       "sbd-2",
       "itr14",
-      "vat201"
+      "vat201",
+      "efiling",
+      "tax-number",
+      "cor14-3",
+      "tax-practitioner"
     ],
     "sources": [
       {
@@ -182,7 +203,11 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
       "cipc",
       "sbd-6-1",
       "rfq",
-      "nef"
+      "nef",
+      "eme",
+      "qse",
+      "bbbee-affidavit",
+      "preference-points"
     ],
     "sources": [
       {
@@ -211,7 +236,11 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
       "logs",
       "uif",
       "cidb",
-      "ui19"
+      "ui19",
+      "roe",
+      "ohsa",
+      "iso-45001",
+      "was2"
     ],
     "sources": [
       {
@@ -239,7 +268,12 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "related": [
       "coida",
       "tcs-pin",
-      "cidb"
+      "cidb",
+      "roe",
+      "ohsa",
+      "nhbrc",
+      "psira",
+      "was2"
     ],
     "sources": [
       {
@@ -272,7 +306,8 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
       "pop",
       "po-funding",
       "grn",
-      "letter-of-award"
+      "letter-of-award",
+      "terms-and-conditions"
     ],
     "sources": [
       {
@@ -303,7 +338,10 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
       "invoice",
       "delivery-note",
       "bank-reconciliation",
-      "bank-confirmation"
+      "bank-confirmation",
+      "eft",
+      "payshap",
+      "debicheck"
     ],
     "sources": [
       {
@@ -333,9 +371,16 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
       "po",
       "invoice",
       "pro-forma-invoice",
-      "bid-validity"
+      "bid-validity",
+      "cpa",
+      "terms-and-conditions"
     ],
-    "sources": [],
+    "sources": [
+      {
+        "label": "National Treasury — opportunities and quotation documents",
+        "url": "https://www.etenders.gov.za/Home/Opportunities"
+      }
+    ],
     "guide": "/insights/tender-rfq-po-guide",
     "reviewed": "2026-12-19"
   },
@@ -348,7 +393,7 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "when": "When billing after the agreed order, milestone or delivery, according to contract terms and applicable tax-invoice rules.",
     "how": "Create an invoice in bookkeeping software. If VAT-registered, ensure tax invoices meet SARS requirements; otherwise do not charge VAT.",
     "example": "A supplier bills for delivered goods, includes the PO reference and attaches the signed delivery note.",
-    "caution": "An invoice requests payment; it is not evidence that payment has cleared.",
+    "caution": "An invoice requests payment; it is not evidence that payment has cleared. If an input VAT deduction is sought, check the document meets the applicable SARS evidence and tax invoice requirements.",
     "aliases": [
       "tax invoice",
       "bill",
@@ -361,7 +406,9 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
       "vat",
       "credit-note",
       "debit-note",
-      "invoice-discounting"
+      "invoice-discounting",
+      "input-tax",
+      "output-tax"
     ],
     "sources": [
       {
@@ -425,7 +472,9 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
       "csd",
       "mbd",
       "scm",
-      "bid-validity"
+      "bid-validity",
+      "etender",
+      "preference-points"
     ],
     "sources": [
       {
@@ -515,7 +564,8 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
       "sbd-1",
       "sbd-4",
       "letter-of-award",
-      "bid-validity"
+      "bid-validity",
+      "etender"
     ],
     "sources": [
       {
@@ -546,7 +596,8 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
       "tcs-pin",
       "sbd-4",
       "mbd",
-      "spd"
+      "spd",
+      "sbd"
     ],
     "sources": [
       {
@@ -569,7 +620,7 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "caution": "Do not assume obsolete forms are mandatory in every current tender.",
     "aliases": [
       "SBD2",
-      "tax clearance certificate"
+      "historical tax clearance certificate"
     ],
     "related": [
       "tcs-pin",
@@ -644,7 +695,10 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
       "sbd-1",
       "sbd-6-1",
       "rfb",
-      "spd"
+      "spd",
+      "sbd",
+      "commissioner-of-oaths",
+      "restricted-suppliers"
     ],
     "sources": [
       {
@@ -703,15 +757,16 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "caution": "Do not assume a goal or B-BBEE document is automatically accepted for every tender.",
     "aliases": [
       "SBD6.1",
-      "preference points",
-      "80/20",
-      "90/10",
-      "specific goals"
+      "preference points"
     ],
     "related": [
       "b-bbee",
       "sbd-4",
-      "sbd-6-2"
+      "sbd-6-2",
+      "preference-points",
+      "pppfa",
+      "sbd",
+      "bbbee-affidavit"
     ],
     "sources": [
       {
@@ -735,18 +790,22 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "when": "Relevant when interpreting older documents or when a buyer expressly requests local-content information under an applicable procurement condition.",
     "how": "Treasury's 2022 implementation guide withdrew SBD 6.2 as an active standard form. Confirm the buyer's legal basis and instructions if an older form is included.",
     "example": "A supplier checks an old SBD 6.2 reference against the actual current tender requirements before calculating local content.",
-    "caution": "It is not a universal mandatory form under the 2022 regulations; do not invent a local-content percentage.",
+    "caution": "It is not a universal mandatory form under the 2022 regulations; do not invent a local-content percentage. The 2017 regulations were repealed by the 2022 regulations. Check the current tender's stated legal and contractual basis rather than presuming the old blanket designations apply.",
     "aliases": [
       "SBD6.2",
       "local content",
-      "local production"
+      "local production",
+      "local content designation",
+      "PPR 2017 local content"
     ],
     "related": [
       "annexure-c",
       "annexure-d",
       "annexure-e",
       "sbd-6-1",
-      "sbd-5"
+      "sbd-5",
+      "pppfa",
+      "public-procurement-act"
     ],
     "sources": [
       {
@@ -898,7 +957,8 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     ],
     "related": [
       "sbd-4",
-      "sbd-9"
+      "sbd-9",
+      "restricted-suppliers"
     ],
     "sources": [
       {
@@ -965,7 +1025,12 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
       "invoice",
       "quotation",
       "vat201",
-      "credit-note"
+      "credit-note",
+      "input-tax",
+      "output-tax",
+      "zero-rated",
+      "exempt-supply",
+      "import-vat"
     ],
     "sources": [
       {
@@ -1001,7 +1066,10 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
       "sdl",
       "emp201",
       "emp501",
-      "irp5"
+      "irp5",
+      "bcea",
+      "nmw",
+      "seta"
     ],
     "sources": [
       {
@@ -1029,7 +1097,11 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
       "paye",
       "sdl",
       "coida",
-      "ui19"
+      "ui19",
+      "ufiling",
+      "bcea",
+      "nmw",
+      "ui8"
     ],
     "sources": [
       {
@@ -1058,7 +1130,8 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
       "paye",
       "uif",
       "sars",
-      "emp201"
+      "emp201",
+      "seta"
     ],
     "sources": [
       {
@@ -1090,7 +1163,9 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "related": [
       "sbd-1",
       "sbd-6-1",
-      "scm"
+      "scm",
+      "sbd",
+      "mfma"
     ],
     "sources": [
       {
@@ -1119,7 +1194,8 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "related": [
       "sbd-4",
       "sbd-1",
-      "mbd"
+      "mbd",
+      "sbd"
     ],
     "sources": [
       {
@@ -1152,7 +1228,10 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "related": [
       "rfq",
       "po",
-      "mbd"
+      "mbd",
+      "pfma",
+      "mfma",
+      "pppfa"
     ],
     "sources": [
       {
@@ -1267,7 +1346,10 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "related": [
       "gcc",
       "scc",
-      "rfp"
+      "rfp",
+      "terms-and-conditions",
+      "nda",
+      "joint-venture"
     ],
     "sources": [
       {
@@ -1381,7 +1463,10 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "related": [
       "invoice",
       "debit-note",
-      "statement-of-account"
+      "statement-of-account",
+      "nca",
+      "output-tax",
+      "business-rescue"
     ],
     "sources": [
       {
@@ -1512,7 +1597,7 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "when": "After evaluation, when the buyer communicates an award and the next contracting steps.",
     "how": "Obtain it from the issuing authority, independently verify it and review all conditions before mobilising.",
     "example": "A supplier receives an award letter and waits for the required contract and purchase order before buying stock.",
-    "caution": "An award letter may be conditional, forged or incomplete; it is not proof of available funds, a signed contract or a PO.",
+    "caution": "An award letter may be conditional, forged or incomplete; it is not proof of available funds, a signed contract or a PO. LOA can also mean an NRCS Letter of Authority; the context determines which document is requested.",
     "aliases": [
       "award letter",
       "appointment letter",
@@ -1521,7 +1606,8 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "related": [
       "po",
       "sbd-7",
-      "bid-validity"
+      "bid-validity",
+      "nrcs-loa"
     ],
     "sources": [
       {
@@ -1550,7 +1636,9 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "related": [
       "csd",
       "pop",
-      "cdd"
+      "cdd",
+      "debicheck",
+      "eft"
     ],
     "sources": [
       {
@@ -1567,18 +1655,27 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "category": "Registration & compliance",
     "definition": "A company's foundational governance document setting out rules and rights under the Companies Act and the company's chosen structure.",
     "when": "When registering a company, changing governance arrangements, or supplying company constitutional documents to a verifier.",
-    "how": "Obtain the registered MOI from incorporation records or CIPC and use the applicable process for amendments.",
+    "how": "Obtain the registered MOI from incorporation records or CIPC and use the applicable process for amendments. CoR15.1A is the standard private-company short-form MOI used in relevant incorporation processes; check which registered MOI applies to yours.",
     "example": "An investor requests an SME's MOI to understand share rights and governance before a transaction.",
     "caution": "An MOI is not the company's registration certificate or a shareholders' agreement. Obtain legal advice for changes with material consequences.",
     "aliases": [
       "memorandum",
       "company constitution",
-      "CoR forms"
+      "CoR forms",
+      "CoR15.1A",
+      "CoR 15.1A",
+      "standard MOI"
     ],
     "related": [
       "cipc",
       "pty-ltd",
-      "beneficial-ownership"
+      "beneficial-ownership",
+      "shareholders-agreement",
+      "cor14-3",
+      "npo",
+      "trust",
+      "cor39",
+      "pis"
     ],
     "sources": [
       {
@@ -1606,7 +1703,10 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "related": [
       "cipc",
       "annual-returns",
-      "cdd"
+      "cdd",
+      "trust",
+      "cor39",
+      "shareholders-agreement"
     ],
     "sources": [
       {
@@ -1633,12 +1733,18 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "aliases": [
       "annual return",
       "CIPC AR",
-      "company renewal"
+      "company renewal",
+      "AR annual return",
+      "AR"
     ],
     "related": [
       "cipc",
       "beneficial-ownership",
-      "itr14"
+      "itr14",
+      "cor14-3",
+      "pis",
+      "close-corporation",
+      "bizportal"
     ],
     "sources": [
       {
@@ -1666,7 +1772,13 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "related": [
       "cipc",
       "moi",
-      "annual-returns"
+      "annual-returns",
+      "sole-proprietor",
+      "shareholders-agreement",
+      "cor14-3",
+      "suretyship",
+      "close-corporation",
+      "sbc"
     ],
     "sources": [
       {
@@ -1694,12 +1806,18 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "related": [
       "cipc",
       "moi",
-      "sars"
+      "sars",
+      "npo",
+      "pbo"
     ],
     "sources": [
       {
         "label": "CIPC — Non-profit company",
         "url": "https://www.cipc.co.za/?page_id=2132"
+      },
+      {
+        "label": "SARS — NPO, NPC and PBO distinctions",
+        "url": "https://www.sars.gov.za/faq/faq-what-is-the-difference-between-an-npo-an-npc-and-a-pbo/"
       }
     ],
     "reviewed": "2026-12-19"
@@ -1722,7 +1840,9 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "related": [
       "paia",
       "cdd",
-      "fica"
+      "fica",
+      "information-officer",
+      "nda"
     ],
     "sources": [
       {
@@ -1749,7 +1869,8 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "related": [
       "popia",
       "cipc",
-      "cdd"
+      "cdd",
+      "information-officer"
     ],
     "sources": [
       {
@@ -1810,7 +1931,10 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "related": [
       "fica",
       "beneficial-ownership",
-      "bank-confirmation"
+      "bank-confirmation",
+      "trust",
+      "information-officer",
+      "debicheck"
     ],
     "sources": [
       {
@@ -1837,7 +1961,8 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "related": [
       "paye",
       "emp501",
-      "eti"
+      "eti",
+      "ufiling"
     ],
     "sources": [
       {
@@ -1865,7 +1990,8 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "related": [
       "emp201",
       "irp5",
-      "paye"
+      "paye",
+      "roe"
     ],
     "sources": [
       {
@@ -1929,7 +2055,13 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "related": [
       "sars",
       "afs",
-      "irp6"
+      "irp6",
+      "efiling",
+      "itr12",
+      "cit",
+      "sbc",
+      "dividends-tax",
+      "cgt"
     ],
     "sources": [
       {
@@ -1958,7 +2090,9 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "related": [
       "itr14",
       "sars",
-      "cash-flow"
+      "cash-flow",
+      "itr12",
+      "cit"
     ],
     "sources": [
       {
@@ -1986,7 +2120,9 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "related": [
       "vat",
       "invoice",
-      "credit-note"
+      "credit-note",
+      "input-tax",
+      "output-tax"
     ],
     "sources": [
       {
@@ -2018,7 +2154,9 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "related": [
       "uif",
       "paye",
-      "irp5"
+      "irp5",
+      "ufiling",
+      "ui8"
     ],
     "sources": [
       {
@@ -2045,7 +2183,8 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "related": [
       "emp201",
       "emp501",
-      "paye"
+      "paye",
+      "seta"
     ],
     "sources": [
       {
@@ -2074,7 +2213,9 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
       "profit-and-loss",
       "balance-sheet",
       "itr14",
-      "management-accounts"
+      "management-accounts",
+      "business-plan",
+      "pis"
     ],
     "sources": [
       {
@@ -2150,7 +2291,7 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "category": "Accounting & bookkeeping",
     "definition": "The movement of cash receipts and payments over time. Cash-flow forecasts estimate when cash will actually arrive or leave.",
     "when": "When managing bills, payroll and stock purchases, assessing the timing impact of a PO, or forecasting a funding gap.",
-    "how": "Forecast expected payment dates, supplier terms, costs and opening cash. Compare projections against actual bank records.",
+    "how": "Forecast expected payment dates, supplier terms, costs and opening cash. Compare projections against actual bank records. For a forecast, list dated inflows and outflows by week or month, including expected invoice collection and tax or payroll dates; flag any period where closing cash becomes negative.",
     "example": "A company bills R20,000 this month but receives cash next month; it still needs money to pay suppliers today.",
     "caution": "A sale or accounting profit is not the same as cash received. Use realistic payment timing and stress-test delays.",
     "aliases": [
@@ -2161,7 +2302,10 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "related": [
       "working-capital",
       "po-funding",
-      "profit-and-loss"
+      "profit-and-loss",
+      "business-plan",
+      "business-rescue",
+      "land-bank"
     ],
     "sources": [
       {
@@ -2282,7 +2426,12 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
       "markup",
       "cogs"
     ],
-    "sources": [],
+    "sources": [
+      {
+        "label": "Xero South Africa — margin and markup",
+        "url": "https://www.xero.com/za/glossary/margin-vs-markup/"
+      }
+    ],
     "reviewed": "2026-12-19"
   },
   {
@@ -2304,7 +2453,12 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
       "gross-profit",
       "break-even"
     ],
-    "sources": [],
+    "sources": [
+      {
+        "label": "Xero South Africa — margin and markup",
+        "url": "https://www.xero.com/za/glossary/margin-vs-markup/"
+      }
+    ],
     "reviewed": "2026-12-19"
   },
   {
@@ -2385,7 +2539,9 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "related": [
       "pop",
       "cash-flow",
-      "statement-of-account"
+      "statement-of-account",
+      "eft",
+      "payshap"
     ],
     "sources": [
       {
@@ -2473,7 +2629,13 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "related": [
       "po-funding",
       "afs",
-      "working-capital"
+      "working-capital",
+      "nyda",
+      "gep",
+      "dsbd",
+      "business-plan",
+      "smme",
+      "co-operative"
     ],
     "sources": [
       {
@@ -2559,7 +2721,8 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "related": [
       "po-funding",
       "collateral",
-      "fica"
+      "fica",
+      "nca"
     ],
     "sources": [
       {
@@ -2587,7 +2750,8 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "related": [
       "po",
       "working-capital",
-      "invoice-discounting"
+      "invoice-discounting",
+      "suretyship"
     ],
     "sources": [
       {
@@ -2648,7 +2812,10 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
       "cash-flow",
       "balance-sheet",
       "po-funding",
-      "accounts-payable"
+      "accounts-payable",
+      "business-plan",
+      "business-rescue",
+      "sasria"
     ],
     "sources": [
       {
@@ -2680,7 +2847,9 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "related": [
       "working-capital",
       "ncr",
-      "idc"
+      "idc",
+      "suretyship",
+      "land-bank"
     ],
     "sources": [
       {
@@ -2797,7 +2966,12 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "related": [
       "customs-code",
       "commercial-invoice",
-      "ddp"
+      "ddp",
+      "emia",
+      "customs-duty",
+      "import-vat",
+      "customs-agent",
+      "itac"
     ],
     "sources": [
       {
@@ -2825,7 +2999,9 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "related": [
       "hs-code",
       "sars",
-      "commercial-invoice"
+      "commercial-invoice",
+      "customs-duty",
+      "customs-agent"
     ],
     "sources": [
       {
@@ -2857,7 +3033,10 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
     "related": [
       "pro-forma-invoice",
       "hs-code",
-      "bill-of-lading"
+      "bill-of-lading",
+      "emia",
+      "customs-duty",
+      "customs-agent"
     ],
     "sources": [
       {
@@ -2979,9 +3158,2814 @@ export const DIRECTORY_ENTRIES: DirectoryEntry[] = [
       }
     ],
     "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "npo",
+    "term": "NPO",
+    "fullName": "Non-Profit Organisation",
+    "category": "Registration & compliance",
+    "definition": "A non-profit entity registered with the Department of Social Development. An NPO can be a trust, association or non-profit company; NPO status is not itself a company structure.",
+    "when": "When an organisation needs formal NPO recognition for donor due diligence, funding applications or applicable reporting obligations.",
+    "how": "Apply to the NPO Directorate with the founding document and required information; maintain required reports after registration.",
+    "example": "A Benoni youth association applies for NPO registration before pursuing community-project funding.",
+    "caution": "An NPO number does not automatically make donations tax deductible or give the organisation tax exemption.",
+    "aliases": [
+      "nonprofit organisation",
+      "NPO certificate"
+    ],
+    "related": [
+      "npc",
+      "pbo",
+      "moi"
+    ],
+    "sources": [
+      {
+        "label": "South African Government — register a nonprofit organisation",
+        "url": "https://www.gov.za/services/register-nonprofit-organisation"
+      },
+      {
+        "label": "SARS — NPO, NPC and PBO distinctions",
+        "url": "https://www.sars.gov.za/faq/faq-what-is-the-difference-between-an-npo-an-npc-and-a-pbo/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "pbo",
+    "term": "PBO",
+    "fullName": "Public Benefit Organisation",
+    "category": "Registration & compliance",
+    "definition": "An organisation approved by SARS under the Income Tax Act for qualifying public benefit activities and subject to applicable exemption conditions.",
+    "when": "When a charity or another qualifying body seeks income tax exemption; a separate Section 18A approval is needed where it wants to issue eligible tax-deductible donation receipts.",
+    "how": "Apply to SARS for exemption and, if applicable, Section 18A approval; retain its approval letter and follow reporting requirements.",
+    "example": "A registered school-feeding NPC applies to SARS and checks whether its activities qualify for Section 18A.",
+    "caution": "Do not issue Section 18A receipts simply because an organisation is registered as an NPO or has PBO status.",
+    "aliases": [
+      "public benefit organisation",
+      "tax exemption",
+      "section 18A"
+    ],
+    "related": [
+      "npc",
+      "npo",
+      "sars"
+    ],
+    "sources": [
+      {
+        "label": "SARS — NPO, NPC and PBO distinctions",
+        "url": "https://www.sars.gov.za/faq/faq-what-is-the-difference-between-an-npo-an-npc-and-a-pbo/"
+      },
+      {
+        "label": "SARS — application for income tax exemption",
+        "url": "https://www.sars.gov.za/businesses-and-employers/tax-exempt-institutions/application-for-income-tax-exemption/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "close-corporation",
+    "term": "CC / CK1",
+    "fullName": "Close Corporation / Founding Statement",
+    "category": "Registration & compliance",
+    "definition": "A legacy registered business entity with members rather than shareholders. CK1 is the founding statement commonly used as evidence of an existing CC's registration.",
+    "when": "When reviewing the credentials of an older business, onboarding a supplier or updating an existing CC's records.",
+    "how": "Use CIPC services to obtain or verify the existing CC's records and file required changes.",
+    "example": "A supplier established as a CC in 2008 provides its founding statement instead of a private-company CoR14.3.",
+    "caution": "New CCs are no longer registered under the current company-registration system. Existing CCs may continue; do not confuse CK1 with a private company's registration certificate.",
+    "aliases": [
+      "CC",
+      "CK1",
+      "founding statement",
+      "close corporation"
+    ],
+    "related": [
+      "cipc",
+      "pty-ltd",
+      "annual-returns",
+      "cor14-3"
+    ],
+    "sources": [
+      {
+        "label": "CIPC — close corporation FAQs",
+        "url": "https://www.cipc.co.za/?page_id=4160"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "cor14-3",
+    "term": "CoR14.3",
+    "fullName": "Company Registration Certificate",
+    "category": "Business documents",
+    "definition": "A CIPC document recording the registration of a company, including its registered name and registration number.",
+    "when": "When a buyer, bank, tender issuer or finance provider needs evidence that the company has been incorporated.",
+    "how": "Retrieve the certificate through CIPC or the original registration records; verify the details against the current enterprise record.",
+    "example": "A catering company supplies its CoR14.3 with its CSD report when opening a supplier account.",
+    "caution": "A registration certificate does not prove current tax compliance, B-BBEE status or share ownership.",
+    "aliases": [
+      "CoR 14.3",
+      "registration certificate",
+      "company certificate",
+      "CIPC certificate"
+    ],
+    "related": [
+      "cipc",
+      "moi",
+      "csd",
+      "tcs-pin",
+      "close-corporation",
+      "bizportal",
+      "cor39",
+      "cor9-1",
+      "liquor-licence"
+    ],
+    "sources": [
+      {
+        "label": "CIPC — registration certificate CoR14.3",
+        "url": "https://www.cipc.co.za/wp-content/uploads/2022/06/Notice_27_REGISTRATION_CERTIFICATE_FORM_COR14.3_ISSUED_VIA_NEW_E-SERVICES_PLATFORM_version_1.0.pdf"
+      },
+      {
+        "label": "CIPC — BizPortal",
+        "url": "https://www.bizportal.gov.za/about_bizportal.aspx"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "bizportal",
+    "term": "BizPortal",
+    "fullName": "CIPC online business registration platform",
+    "category": "Registration & compliance",
+    "definition": "A CIPC online service for registering private companies and accessing linked business services.",
+    "when": "When establishing a company or checking which associated registration and business services can be completed online.",
+    "how": "Use the official BizPortal website; follow the identity, company details and supporting requirements for the selected service.",
+    "example": "A designer registers a private company online and retrieves its incorporation documents.",
+    "caution": "Completing incorporation is not the same as completing every tax, payroll, licence and annual filing obligation.",
+    "aliases": [
+      "biz portal",
+      "CIPC online"
+    ],
+    "related": [
+      "cipc",
+      "cor14-3",
+      "sars",
+      "annual-returns",
+      "cor9-1"
+    ],
+    "sources": [
+      {
+        "label": "CIPC — BizPortal",
+        "url": "https://www.bizportal.gov.za/about_bizportal.aspx"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "sole-proprietor",
+    "term": "Sole Proprietor",
+    "fullName": "Sole Proprietorship",
+    "category": "Registration & compliance",
+    "definition": "A business operated by an individual rather than a separately incorporated legal entity. The owner is responsible for the business's debts and reports its taxable income personally.",
+    "when": "When an individual sells services or products in their own capacity without forming a company.",
+    "how": "Keep business records, register for applicable taxes and check sector and local permissions; use an individual income tax return for the trade.",
+    "example": "A freelance photographer invoices clients in her own name and records eligible business income and expenses.",
+    "caution": "A trading name does not provide the limited liability of a registered company.",
+    "aliases": [
+      "sole trader",
+      "sole proprietorship"
+    ],
+    "related": [
+      "pty-ltd",
+      "itr12",
+      "tax-number",
+      "invoice",
+      "partnership"
+    ],
+    "sources": [
+      {
+        "label": "SARS — sole proprietorship",
+        "url": "https://www.sars.gov.za/businesses-and-employers/small-businesses-taxpayers/starting-a-business-and-tax/sole-proprietorship/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "trust",
+    "term": "Trust",
+    "fullName": "Trust registered with the Master of the High Court",
+    "category": "Registration & compliance",
+    "definition": "A legal arrangement in which authorised trustees administer assets in accordance with a trust instrument for its stated purpose or beneficiaries.",
+    "when": "When assets or business interests are held through a trust and a bank, buyer or regulator needs evidence of trustee authority.",
+    "how": "File the necessary documents with the relevant Master's office; check the trust deed and obtain written authority to act.",
+    "example": "A family trust holding business shares provides its trust deed and current letters of authority during due diligence.",
+    "caution": "Being named as a trustee in a deed is not permission to act before the Master's required written authority has been issued.",
+    "aliases": [
+      "trust deed",
+      "trustee",
+      "letters of authority"
+    ],
+    "related": [
+      "beneficial-ownership",
+      "cdd",
+      "moi"
+    ],
+    "sources": [
+      {
+        "label": "Master of the High Court — trusts",
+        "url": "https://www.justice.gov.za/master/trust.html"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "efiling",
+    "term": "eFiling",
+    "fullName": "SARS eFiling",
+    "category": "Tax & payroll",
+    "definition": "SARS's online platform for managing tax registrations, filing returns, viewing statements and carrying out other supported tax services.",
+    "when": "When handling a company's or individual's applicable tax affairs online.",
+    "how": "Register or sign in through the official SARS website; link the right taxpayer profile and use properly authorised representative access for a business.",
+    "example": "A director uses the company's linked profile to submit an ITR14 and check the tax account.",
+    "caution": "Do not share login credentials or confuse a filing confirmation with a current tax compliance status.",
+    "aliases": [
+      "SARS eFiling",
+      "tax portal"
+    ],
+    "related": [
+      "sars",
+      "tax-number",
+      "itr14",
+      "tcs-pin",
+      "itr12",
+      "tax-practitioner",
+      "notice-of-assessment"
+    ],
+    "sources": [
+      {
+        "label": "SARS — access the ITR12",
+        "url": "https://www.sars.gov.za/faq/how-to-access-my-itr12-on-efiling/"
+      },
+      {
+        "label": "SARS — how to register for tax",
+        "url": "https://www.sars.gov.za/individuals/how-do-i-register-for-tax/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "tax-number",
+    "term": "Tax Number",
+    "fullName": "Income tax reference number",
+    "category": "Tax & payroll",
+    "definition": "A taxpayer identifier issued by SARS for income tax administration. Companies and individuals have separate taxpayer identities.",
+    "when": "When filing income tax returns, completing supplier registration or supplying the tax reference requested in a tender.",
+    "how": "Obtain or confirm the number via SARS eFiling or the available official channels; check a SARS notice of registration (IT150) for an individual.",
+    "example": "A director uses the company's tax reference, not her personal tax number, on a tender form.",
+    "caution": "A tax number is not the same as a VAT number, CSD supplier number or TCS PIN.",
+    "aliases": [
+      "income tax number",
+      "tax reference number",
+      "IT150"
+    ],
+    "related": [
+      "sars",
+      "efiling",
+      "tcs-pin",
+      "vat",
+      "sole-proprietor",
+      "notice-of-assessment"
+    ],
+    "sources": [
+      {
+        "label": "SARS — how to register for tax",
+        "url": "https://www.sars.gov.za/individuals/how-do-i-register-for-tax/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "itr12",
+    "term": "ITR12",
+    "fullName": "Individual Income Tax Return",
+    "category": "Tax & payroll",
+    "definition": "The SARS return used by individuals to report income and eligible deductions, including business trade income for a sole proprietor where applicable.",
+    "when": "When an individual has a filing obligation for the relevant year of assessment.",
+    "how": "Access the personal income tax return in eFiling or use another official filing channel; reconcile income, expenses and supporting records.",
+    "example": "A self-employed designer reports freelance earnings and substantiated business expenses on her ITR12.",
+    "caution": "Do not file a private company's trade income on a director's personal ITR12 simply because she owns the company.",
+    "aliases": [
+      "personal income tax return",
+      "individual tax return"
+    ],
+    "related": [
+      "sole-proprietor",
+      "itr14",
+      "efiling",
+      "irp6",
+      "cgt",
+      "notice-of-assessment"
+    ],
+    "sources": [
+      {
+        "label": "SARS — access the ITR12",
+        "url": "https://www.sars.gov.za/faq/how-to-access-my-itr12-on-efiling/"
+      },
+      {
+        "label": "SARS — sole proprietorship",
+        "url": "https://www.sars.gov.za/businesses-and-employers/small-businesses-taxpayers/starting-a-business-and-tax/sole-proprietorship/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "cit",
+    "term": "CIT",
+    "fullName": "Corporate Income Tax",
+    "category": "Tax & payroll",
+    "definition": "Income tax on a company's taxable income, calculated using the relevant tax law and applicable company rate.",
+    "when": "When a taxable company determines its liability, prepares provisional payments and files its annual company return.",
+    "how": "Use the accounting records and tax adjustments to prepare the ITR14; confirm the relevant year and whether special company rates apply.",
+    "example": "A trading company reconciles accounting profit to taxable income before calculating its company tax liability.",
+    "caution": "Corporate income tax is not a tax on every rand of turnover. Accounting profit, taxable income and cash available are different.",
+    "aliases": [
+      "company income tax",
+      "corporate tax"
+    ],
+    "related": [
+      "itr14",
+      "irp6",
+      "sbc",
+      "turnover-tax",
+      "dividends-tax",
+      "cgt"
+    ],
+    "sources": [
+      {
+        "label": "SARS — companies, trusts and SBC tax rates",
+        "url": "https://www.sars.gov.za/tax-rates/income-tax/companies-trusts-and-small-business-corporations-sbc/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "sbc",
+    "term": "SBC",
+    "fullName": "Small Business Corporation",
+    "category": "Tax & payroll",
+    "definition": "A company or qualifying entity meeting specific Income Tax Act requirements for preferential small business corporation tax treatment.",
+    "when": "When assessing whether a company qualifies for the applicable graduated corporate income tax rates.",
+    "how": "Check SARS's current qualifying criteria and rates for the year of assessment, including ownership and activity restrictions; obtain advice where needed.",
+    "example": "An owner-managed manufacturing company checks the criteria before using SBC tax rates on its forecast.",
+    "caution": "SBC treatment is not automatic based on turnover or the label SME, and it is not turnover tax.",
+    "aliases": [
+      "small business corporation",
+      "SBC tax"
+    ],
+    "related": [
+      "cit",
+      "itr14",
+      "turnover-tax",
+      "pty-ltd",
+      "smme"
+    ],
+    "sources": [
+      {
+        "label": "SARS — companies, trusts and SBC tax rates",
+        "url": "https://www.sars.gov.za/tax-rates/income-tax/companies-trusts-and-small-business-corporations-sbc/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "turnover-tax",
+    "term": "Turnover Tax",
+    "fullName": "Turnover Tax / TOT (TT01 registration)",
+    "category": "Tax & payroll",
+    "definition": "An optional simplified SARS tax system for qualifying micro businesses, calculated using taxable turnover rather than the ordinary taxable-income calculation.",
+    "when": "When an eligible micro business evaluates an alternative to the normal income tax system.",
+    "how": "Check the latest SARS threshold, qualification rules and registration window; use the prescribed TT01 process if eligible and review any separate VAT obligations.",
+    "example": "A small retail shop compares the normal tax regime with turnover tax before applying.",
+    "caution": "Do not assume every small enterprise qualifies or that switching always saves tax; VAT registration must be considered separately.",
+    "aliases": [
+      "TOT",
+      "TT01",
+      "micro business tax",
+      "turnover tax registration"
+    ],
+    "related": [
+      "sbc",
+      "cit",
+      "sars",
+      "vat"
+    ],
+    "sources": [
+      {
+        "label": "SARS — turnover tax",
+        "url": "https://www.sars.gov.za/types-of-tax/turnover-tax/"
+      },
+      {
+        "label": "SARS — turnover tax registration",
+        "url": "https://www.sars.gov.za/types-of-tax/turnover-tax/how-to-register/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "bcea",
+    "term": "BCEA",
+    "fullName": "Basic Conditions of Employment Act",
+    "category": "Employment & labour",
+    "definition": "The law setting minimum employment conditions such as working hours, leave and notice where its provisions apply.",
+    "when": "When hiring staff, preparing employment contracts, scheduling shifts or reviewing payroll and leave arrangements.",
+    "how": "Use the current Act and any applicable sector or collective agreement; document employment particulars and review exceptions.",
+    "example": "A small print shop sets written working hours and leave conditions for its staff.",
+    "caution": "A signed employment contract cannot waive applicable minimum statutory protections.",
+    "aliases": [
+      "basic conditions of employment",
+      "employment conditions"
+    ],
+    "related": [
+      "nmw",
+      "lra",
+      "uif",
+      "paye",
+      "ccma",
+      "eea"
+    ],
+    "sources": [
+      {
+        "label": "Department of Employment and Labour — legislative mandates",
+        "url": "https://www.labour.gov.za/DocumentCenter/Publications/Operations/Service%20Delivery%2020245_JULY.pdf"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "nmw",
+    "term": "NMW",
+    "fullName": "National Minimum Wage",
+    "category": "Employment & labour",
+    "definition": "South Africa's statutory minimum hourly pay floor for covered workers. Applicable rates and exceptions are reviewed over time.",
+    "when": "When hiring workers, pricing a labour-based quotation or checking payroll against the wage requirement.",
+    "how": "Check the official rate for the relevant effective date and any special rules. The Department announced R30.23 per ordinary hour effective 1 March 2026 for the general rate.",
+    "example": "A retailer budgets wages at or above the applicable minimum for its cashiers and checks any later annual adjustment.",
+    "caution": "Do not treat a dated rate as permanent or assume every programme, worker or collective agreement follows the identical rate.",
+    "aliases": [
+      "national minimum wage",
+      "NMW 2026",
+      "minimum wage 2026",
+      "minimum hourly rate"
+    ],
+    "related": [
+      "bcea",
+      "lra",
+      "paye",
+      "uif"
+    ],
+    "sources": [
+      {
+        "label": "Department of Employment and Labour — 2026 wage announcement",
+        "url": "https://www.labour.gov.za/Media-Desk/Media-Statements/Pages/Minister-of-Employment-and-Labour%2C-Meth-increases-the-statutory-national-minimum-wage-to-R30%2C23-per-hour.aspx"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "lra",
+    "term": "LRA",
+    "fullName": "Labour Relations Act",
+    "category": "Employment & labour",
+    "definition": "The South African legal framework governing labour relations, collective bargaining, unfair dismissals and unfair labour practices.",
+    "when": "When employing staff, engaging with unions, addressing disciplinary issues or dealing with workplace disputes.",
+    "how": "Consult the applicable Act, codes, bargaining arrangements and competent labour advice; keep fair-process records.",
+    "example": "An employer consults the applicable procedure before deciding on disciplinary action against an employee.",
+    "caution": "An employer's contractual wording alone does not remove statutory labour rights or the need for fair procedure.",
+    "aliases": [
+      "labour relations act",
+      "labour law"
+    ],
+    "related": [
+      "bcea",
+      "ccma",
+      "nmw",
+      "eea"
+    ],
+    "sources": [
+      {
+        "label": "CCMA — Labour Relations Act",
+        "url": "https://www.ccma.org.za/wp-content/uploads/2022/01/LABOUR_RELATIONS_ACT_NO._66_OF_1995.pdf"
+      },
+      {
+        "label": "Department of Employment and Labour — legislative mandates",
+        "url": "https://www.labour.gov.za/DocumentCenter/Publications/Operations/Service%20Delivery%2020245_JULY.pdf"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "ccma",
+    "term": "CCMA",
+    "fullName": "Commission for Conciliation, Mediation and Arbitration",
+    "category": "Employment & labour",
+    "definition": "An independent labour dispute resolution institution handling matters within its jurisdiction using conciliation, arbitration and related processes.",
+    "when": "When an employer or employee has a qualifying workplace dispute, such as alleged unfair dismissal, that belongs before the CCMA.",
+    "how": "Check jurisdiction and the applicable referral form and deadline; refer through the appropriate CCMA or bargaining council channel.",
+    "example": "An employee disputes a dismissal and checks whether the usual 30-day dismissal referral deadline applies.",
+    "caution": "Do not assume every employment dispute uses the same deadline or belongs before the CCMA instead of a bargaining council.",
+    "aliases": [
+      "conciliation",
+      "arbitration",
+      "unfair dismissal"
+    ],
+    "related": [
+      "lra",
+      "bcea"
+    ],
+    "sources": [
+      {
+        "label": "CCMA — Labour Relations Act",
+        "url": "https://www.ccma.org.za/wp-content/uploads/2022/01/LABOUR_RELATIONS_ACT_NO._66_OF_1995.pdf"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "ohsa",
+    "term": "OHSA",
+    "fullName": "Occupational Health and Safety Act",
+    "category": "Employment & labour",
+    "definition": "The legal framework for workplace health and safety, establishing obligations to manage hazards and protect workers and other affected people.",
+    "when": "When managing workplace activities, contractor operations, equipment, installations or site access.",
+    "how": "Identify applicable regulations and hazards, implement suitable controls and retain the relevant training and inspection records.",
+    "example": "A signage installer plans working-at-height controls and site safety documentation before an installation.",
+    "caution": "A COIDA registration, insurance policy or ISO certificate alone does not demonstrate compliance with workplace safety obligations.",
+    "aliases": [
+      "OHS Act",
+      "occupational health and safety"
+    ],
+    "related": [
+      "coida",
+      "logs",
+      "iso-45001",
+      "coc-electrical",
+      "prdp"
+    ],
+    "sources": [
+      {
+        "label": "Department of Employment and Labour — legislative mandates",
+        "url": "https://www.labour.gov.za/DocumentCenter/Publications/Operations/Service%20Delivery%2020245_JULY.pdf"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "seta",
+    "term": "SETA",
+    "fullName": "Sector Education and Training Authority",
+    "category": "Employment & labour",
+    "definition": "A sector-based body supporting skills development through sector planning, training, learnerships and applicable grant arrangements.",
+    "when": "When an employer plans training, submits workplace skills information or explores qualifying skills-development support.",
+    "how": "Identify the SETA for the employer's sector and follow its current grant, workplace skills plan and reporting processes.",
+    "example": "A manufacturing business asks its relevant SETA about approved training and grant application requirements.",
+    "caution": "Payment of SDL does not automatically qualify every training expense for reimbursement.",
+    "aliases": [
+      "SETAs",
+      "skills development",
+      "WSP",
+      "workplace skills plan"
+    ],
+    "related": [
+      "sdl",
+      "eti",
+      "paye",
+      "eea"
+    ],
+    "sources": [
+      {
+        "label": "Department of Employment and Labour — SETA guide",
+        "url": "https://www.labour.gov.za/DocumentCenter/Pages/Basic-Guide-to-Sector-Education-and-Training-Authorities-%28SETAs%29.aspx"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "information-officer",
+    "term": "Information Officer",
+    "fullName": "POPIA and PAIA Information Officer",
+    "category": "Registration & compliance",
+    "definition": "The person responsible for specified data protection and access-to-information duties within a public or private body; the head is generally the designated officer by virtue of position.",
+    "when": "When a business processes personal information and meets its duties under POPIA and PAIA.",
+    "how": "Determine who is the Information Officer, arrange any lawful designation or delegation and register using the Information Regulator eServices portal.",
+    "example": "An online retailer registers its officer and assigns responsibility for handling privacy requests and security incidents.",
+    "caution": "Registering the officer is not a substitute for implementing appropriate data protection procedures.",
+    "aliases": [
+      "IO",
+      "POPIA officer",
+      "information officer registration"
+    ],
+    "related": [
+      "popia",
+      "paia",
+      "cdd"
+    ],
+    "sources": [
+      {
+        "label": "Information Regulator — information officers",
+        "url": "https://inforegulator.org.za/information-officers/"
+      },
+      {
+        "label": "Information Regulator — eServices",
+        "url": "https://eservices.inforegulator.org.za/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "cpa",
+    "term": "CPA",
+    "fullName": "Consumer Protection Act",
+    "category": "Contracts & legal",
+    "definition": "South African consumer protection legislation covering applicable consumer transactions, fair marketing, product quality and agreement terms.",
+    "when": "When selling goods or services to consumers, advertising prices or designing refund, cancellation and complaint procedures.",
+    "how": "Review applicable CPA rules and National Consumer Commission guidance; use clear, fair customer-facing terms.",
+    "example": "An online shop reviews its returns policy to distinguish a defective product from an ordinary change of mind.",
+    "caution": "A blanket no-refunds notice cannot override applicable consumer rights. Not every business-to-business transaction falls within the CPA.",
+    "aliases": [
+      "consumer law",
+      "consumer protection",
+      "refund rights"
+    ],
+    "related": [
+      "terms-and-conditions",
+      "invoice",
+      "quotation"
+    ],
+    "sources": [
+      {
+        "label": "National Consumer Commission — Consumer Protection Act",
+        "url": "https://thencc.org.za/consumer-protection-act/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "nca",
+    "term": "NCA",
+    "fullName": "National Credit Act",
+    "category": "Contracts & legal",
+    "definition": "South Africa's framework regulating credit agreements that fall within the Act, including relevant disclosures, credit-provider obligations and consumer protections.",
+    "when": "When offering or entering into an arrangement that may constitute regulated credit.",
+    "how": "Check whether the particular transaction is covered and whether provider registration or other requirements apply; consult the NCR for guidance.",
+    "example": "A retailer considering instalment sales checks what credit rules apply before launching its offer.",
+    "caution": "Do not assume that every invoice payable later is a regulated credit agreement or that every business loan is exempt.",
+    "aliases": [
+      "national credit act",
+      "credit law"
+    ],
+    "related": [
+      "ncr",
+      "suretyship",
+      "credit-note"
+    ],
+    "sources": [
+      {
+        "label": "NCR — National Credit Act",
+        "url": "https://ncr.org.za/documents/pages/download_act/NATIONAL_CREDIT_ACT.pdf"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "debicheck",
+    "term": "DebiCheck",
+    "fullName": "Authenticated debit order mandate",
+    "category": "Funding & finance",
+    "definition": "A payment mechanism in which a customer's qualifying debit order mandate is authenticated through the customer's bank.",
+    "when": "When a provider sets up recurring collections using the DebiCheck payment stream.",
+    "how": "Use the bank or payment service provider's supported process and confirm the mandate details with the customer.",
+    "example": "A subscription business sends an authentication request for the agreed recurring amount and date.",
+    "caution": "DebiCheck is not the only debit order type and a mandate does not guarantee available funds.",
+    "aliases": [
+      "authenticated debit order",
+      "debit order mandate"
+    ],
+    "related": [
+      "bank-confirmation",
+      "pop",
+      "cdd"
+    ],
+    "sources": [
+      {
+        "label": "PASA — debit orders",
+        "url": "https://pasa.org.za/pasa-resources/pasa-debit-orders/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "suretyship",
+    "term": "Suretyship",
+    "fullName": "Personal or third-party guarantee of another person's debt",
+    "category": "Contracts & legal",
+    "definition": "A contractual commitment by a surety to answer for another party's obligation under the agreed terms. Directors may be asked to sign personally for company debt.",
+    "when": "When a lender, landlord or supplier requests security in addition to the company's own commitment.",
+    "how": "Read the scope, maximum amount, duration and release terms; seek independent advice before signing.",
+    "example": "A director considering a business loan checks whether the bank can pursue her personally if the company defaults.",
+    "caution": "Limited liability does not protect a director from a properly enforceable personal surety; do not treat it as routine paperwork.",
+    "aliases": [
+      "personal surety",
+      "surety agreement",
+      "personal guarantee"
+    ],
+    "related": [
+      "pty-ltd",
+      "collateral",
+      "nca",
+      "po-funding"
+    ],
+    "sources": [
+      {
+        "label": "NCR — National Credit Act",
+        "url": "https://ncr.org.za/documents/pages/download_act/NATIONAL_CREDIT_ACT.pdf"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "dsbd",
+    "term": "DSBD",
+    "fullName": "Department of Small Business Development",
+    "category": "Funding & finance",
+    "definition": "The national department responsible for policy and programmes supporting South African small enterprises and co-operatives.",
+    "when": "When researching public small-business policy, support initiatives or the government agency responsible for a programme.",
+    "how": "Use current departmental and linked agency information; apply through the channel identified by the relevant programme.",
+    "example": "An SME checks DSBD notices and follows the relevant SEDFA funding or development programme.",
+    "caution": "DSBD is not itself the same entity as SEDFA; an announcement does not guarantee an individual applicant funding.",
+    "aliases": [
+      "small business development department"
+    ],
+    "related": [
+      "sedfa",
+      "nyda",
+      "gep",
+      "smme"
+    ],
+    "sources": [
+      {
+        "label": "Department of Small Business Development — SEDFA plan",
+        "url": "https://www.dsbd.gov.za/sites/default/files/2025-04/SEDFA%20-%20Annual%20Performance%20Plan%20for%202025-26%20%28Revised%29_010425.pdf"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "nyda",
+    "term": "NYDA",
+    "fullName": "National Youth Development Agency",
+    "category": "Funding & finance",
+    "definition": "A public agency offering youth development services, including eligible entrepreneurship support and grant programmes.",
+    "when": "When a young entrepreneur seeks business-development assistance or considers applying for a qualifying grant.",
+    "how": "Check current official eligibility, application requirements and support options through NYDA.",
+    "example": "A young township entrepreneur reviews the grant programme and prepares the requested business information.",
+    "caution": "A grant is not automatic because of age; follow the eligibility and assessment process and avoid unofficial application agents.",
+    "aliases": [
+      "NYDA grant",
+      "youth business funding"
+    ],
+    "related": [
+      "sedfa",
+      "dsbd",
+      "gep"
+    ],
+    "sources": [
+      {
+        "label": "NYDA — grant programme",
+        "url": "https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "etender",
+    "term": "eTender",
+    "fullName": "eTender Publication Portal",
+    "category": "Procurement & tenders",
+    "definition": "National Treasury's public portal for finding published government tender opportunities and accessing available notices and bid documents.",
+    "when": "When seeking public procurement opportunities or checking amendments and award information where published.",
+    "how": "Search the official portal, download the actual tender pack and check the institution's instructions for submission, briefings and deadlines.",
+    "example": "A supplier searches by province and downloads a request for quotation before verifying how to submit.",
+    "caution": "Publication on the portal does not mean the portal is always the place to submit a bid; follow the specific notice.",
+    "aliases": [
+      "eTenders",
+      "government tender portal",
+      "e tender"
+    ],
+    "related": [
+      "csd",
+      "rfq",
+      "rfb",
+      "sbd",
+      "public-procurement-act",
+      "restricted-suppliers"
+    ],
+    "sources": [
+      {
+        "label": "National Treasury — eTender portal",
+        "url": "https://www.etenders.gov.za/Home/About"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "sbd",
+    "term": "SBD",
+    "fullName": "Standard Bidding Documents",
+    "category": "Procurement & tenders",
+    "definition": "Standard forms used by applicable public procurement institutions to request bidder information, prices, declarations, preference claims and contractual information.",
+    "when": "When reviewing a public tender or RFQ pack that includes SBD forms.",
+    "how": "Use the forms supplied by the institution and consult National Treasury's current standard forms and instructions.",
+    "example": "A bidder checks SBD 1, SBD 4 and SBD 6.1 against the document checklist in its RFQ.",
+    "caution": "Not every form applies to every bid. Older forms may appear in legacy packs; never replace the buyer's issued forms without checking.",
+    "aliases": [
+      "SBD forms",
+      "standard bid documents",
+      "tender forms"
+    ],
+    "related": [
+      "sbd-1",
+      "sbd-4",
+      "sbd-6-1",
+      "mbd",
+      "spd",
+      "etender",
+      "public-procurement-act",
+      "pfma"
+    ],
+    "sources": [
+      {
+        "label": "National Treasury — implementation guide for 2022 regulations",
+        "url": "https://ocpo.treasury.gov.za/Legislation/guidelines/IMPLEMENTATION%20GUIDE%20PPR%202022%20-%20MARCH%202023%20VERSION%201.pdf"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "pppfa",
+    "term": "PPPFA / PPR",
+    "fullName": "Preferential Procurement Policy Framework Act and regulations",
+    "category": "Procurement & tenders",
+    "definition": "The PPPFA is a procurement preference framework and the Preferential Procurement Regulations, 2022 specify associated scoring rules under that framework.",
+    "when": "When understanding the legal basis for a bid's preference points and supporting evidence requirements.",
+    "how": "Read the legislation, applicable regulations, Treasury guidance and actual tender; verify whether subsequent legislation and commencement provisions apply.",
+    "example": "A supplier checks the stated price and specific-goal points before completing its SBD 6.1.",
+    "caution": "The 2017 and 2022 regulations differ; do not assume a new Act is operative merely because it has been enacted.",
+    "aliases": [
+      "PPPFA",
+      "PPR 2022",
+      "preferential procurement regulations",
+      "preference procurement"
+    ],
+    "related": [
+      "preference-points",
+      "sbd-6-1",
+      "sbd-6-2",
+      "public-procurement-act",
+      "mfma"
+    ],
+    "sources": [
+      {
+        "label": "South African Government — PPPFA",
+        "url": "https://www.gov.za/documents/acts/preferential-procurement-policy-framework-act-5-2000-03-feb-2000"
+      },
+      {
+        "label": "National Treasury — Preferential Procurement Regulations, 2022",
+        "url": "https://www.treasury.gov.za/legislation/regulations/PREFERENTIAL%20PROCUREMENT%20REGULATIONS%2C%202022.pdf"
+      },
+      {
+        "label": "National Treasury — implementation guide for 2022 regulations",
+        "url": "https://ocpo.treasury.gov.za/Legislation/guidelines/IMPLEMENTATION%20GUIDE%20PPR%202022%20-%20MARCH%202023%20VERSION%201.pdf"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "eme",
+    "term": "EME",
+    "fullName": "Exempt Micro Enterprise",
+    "category": "Registration & compliance",
+    "definition": "A B-BBEE enterprise classification for businesses within the relevant code's micro-enterprise criteria. The generic codes use an annual total revenue threshold of R10 million or less, while sector codes can differ.",
+    "when": "When a supplier needs proof of B-BBEE status for a buyer, tender or programme.",
+    "how": "Identify the applicable code and use the evidence it permits, such as an appropriate sworn affidavit or eligible CIPC certificate.",
+    "example": "A micro-enterprise checks its applicable sector code before submitting an affidavit to a client.",
+    "caution": "Exempt from the ordinary scorecard process does not mean exempt from providing valid evidence when requested.",
+    "aliases": [
+      "exempt micro enterprise",
+      "BEE EME"
+    ],
+    "related": [
+      "b-bbee",
+      "qse",
+      "bbbee-affidavit",
+      "smme"
+    ],
+    "sources": [
+      {
+        "label": "B-BBEE Commission — evidence of status",
+        "url": "https://www.bbbeecommission.co.za/frequently-asked-questions/how-can-a-measured-entity-obtain-a-b-bbee-certificate/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "qse",
+    "term": "QSE",
+    "fullName": "Qualifying Small Enterprise",
+    "category": "Registration & compliance",
+    "definition": "A B-BBEE classification for businesses falling within the relevant small-enterprise revenue band under the applicable code.",
+    "when": "When a business needs to establish its B-BBEE measurement and supporting-document route.",
+    "how": "Check the relevant sector or generic code, annual revenue and ownership; only use an affidavit where permitted, otherwise obtain appropriate verification.",
+    "example": "A growing supplier checks whether it now falls within QSE criteria and needs different evidence.",
+    "caution": "Do not assume all QSEs may use a sworn affidavit or that thresholds are identical in every sector.",
+    "aliases": [
+      "qualifying small enterprise",
+      "BEE QSE"
+    ],
+    "related": [
+      "b-bbee",
+      "eme",
+      "bbbee-affidavit",
+      "smme"
+    ],
+    "sources": [
+      {
+        "label": "B-BBEE Commission — evidence of status",
+        "url": "https://www.bbbeecommission.co.za/frequently-asked-questions/how-can-a-measured-entity-obtain-a-b-bbee-certificate/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "bbbee-affidavit",
+    "term": "B-BBEE Affidavit",
+    "fullName": "Broad-Based Black Economic Empowerment sworn affidavit",
+    "category": "Business documents",
+    "definition": "A formal sworn statement of relevant enterprise and ownership information used as evidence of B-BBEE status where the applicable code permits it.",
+    "when": "When an eligible enterprise needs to provide B-BBEE evidence for a tender or supplier onboarding.",
+    "how": "Use the appropriate affidavit template for the applicable code, complete it accurately and have it sworn before a competent Commissioner of Oaths.",
+    "example": "A qualifying small supplier checks the correct affidavit format before submitting the document with a bid.",
+    "caution": "False ownership or turnover declarations and incorrect templates can invalidate evidence and have serious consequences.",
+    "aliases": [
+      "BEE affidavit",
+      "sworn affidavit",
+      "B-BBEE sworn affidavit"
+    ],
+    "related": [
+      "b-bbee",
+      "eme",
+      "qse",
+      "sbd-6-1",
+      "commissioner-of-oaths"
+    ],
+    "sources": [
+      {
+        "label": "B-BBEE Commission — evidence of status",
+        "url": "https://www.bbbeecommission.co.za/frequently-asked-questions/how-can-a-measured-entity-obtain-a-b-bbee-certificate/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "nhbrc",
+    "term": "NHBRC",
+    "fullName": "National Home Builders Registration Council",
+    "category": "Licences & accreditation",
+    "definition": "The body regulating home builder registration and home enrolment under the applicable housing consumer protection framework.",
+    "when": "When a business undertakes home building that falls within the registration or enrolment regime.",
+    "how": "Check the applicable registration and home enrolment processes with NHBRC before construction and retain the required evidence.",
+    "example": "A residential builder verifies both its registration and enrolment requirements for a new housing project.",
+    "caution": "CIDB registration does not replace NHBRC obligations, and registering a builder does not automatically enrol every home.",
+    "aliases": [
+      "home builder registration",
+      "home enrolment"
+    ],
+    "related": [
+      "cidb",
+      "cipc",
+      "logs"
+    ],
+    "sources": [
+      {
+        "label": "NHBRC — home builder registration",
+        "url": "https://nhbrc.org.za/home-builders/home-builders-registration/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "sabs",
+    "term": "SABS",
+    "fullName": "South African Bureau of Standards",
+    "category": "Licences & accreditation",
+    "definition": "South Africa's national standards body, which develops South African National Standards and provides certain testing and certification services.",
+    "when": "When a business needs to identify a national standard or pursue certification required by a customer, contract or applicable rules.",
+    "how": "Find the relevant SANS standard and applicable edition, and confirm which testing or certification evidence is actually required.",
+    "example": "A furniture manufacturer identifies the relevant standard for a tender and checks whether the buyer requires test reports or a certification mark.",
+    "caution": "SABS standards and marks are not automatically mandatory for all products; compulsory specifications are a separate regulatory matter.",
+    "aliases": [
+      "South African standards",
+      "SABS mark"
+    ],
+    "related": [
+      "sans",
+      "nrcs",
+      "sanas",
+      "iso-9001",
+      "compulsory-specification",
+      "nrcs-loa"
+    ],
+    "sources": [
+      {
+        "label": "SABS — standards division",
+        "url": "https://www.sabs.co.za/standards"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "nrcs",
+    "term": "NRCS",
+    "fullName": "National Regulator for Compulsory Specifications",
+    "category": "Licences & accreditation",
+    "definition": "The regulator overseeing applicable compulsory product specifications and legal metrology requirements in South Africa.",
+    "when": "When importing, manufacturing or selling regulated products, or working with measuring instruments covered by its mandate.",
+    "how": "Identify the applicable NRCS business unit, compulsory specification and approval or verification process before placing products on the market.",
+    "example": "An electrical goods importer checks whether the model needs an NRCS Letter of Authority before importing it for sale.",
+    "caution": "Not every item requires the same NRCS approval; an ordinary SABS or ISO certificate is not automatically the required authorisation.",
+    "aliases": [
+      "compulsory product regulation",
+      "legal metrology"
+    ],
+    "related": [
+      "sabs",
+      "sanas",
+      "nrcs-loa",
+      "compulsory-specification",
+      "sans",
+      "itac"
+    ],
+    "sources": [
+      {
+        "label": "NRCS — compulsory specifications",
+        "url": "https://www.nrcs.org.za/compulsory-specifications/about-compulsory-specifications/"
+      },
+      {
+        "label": "NRCS — imports and exports",
+        "url": "https://www.nrcs.org.za/imports-and-exports/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "sanas",
+    "term": "SANAS",
+    "fullName": "South African National Accreditation System",
+    "category": "Licences & accreditation",
+    "definition": "The national accreditation body assessing organisations that carry out conformity assessment, such as laboratories, inspection and certification bodies, against applicable requirements.",
+    "when": "When a buyer requires evidence from an accredited laboratory, verification body or certification body, or an organisation seeks accreditation for its own scope.",
+    "how": "Check SANAS's accredited organisations and verify that the relevant activity is included in the body's accredited scope.",
+    "example": "A fuel equipment business checks that a verification body's accreditation covers the measurement activity it needs.",
+    "caution": "SANAS accreditation is not the same as SANAS directly certifying every business or issuing an ISO certificate to a supplier.",
+    "aliases": [
+      "accredited laboratory",
+      "accreditation",
+      "SANAS accredited"
+    ],
+    "related": [
+      "sabs",
+      "nrcs",
+      "iso-9001",
+      "iso-14001"
+    ],
+    "sources": [
+      {
+        "label": "SANAS — accreditation services",
+        "url": "https://www.sanas.co.za/pages/index.aspx?page=AccreditationServices"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "psira",
+    "term": "PSiRA",
+    "fullName": "Private Security Industry Regulatory Authority",
+    "category": "Licences & accreditation",
+    "definition": "The regulator responsible for registration and oversight of security service providers in South Africa.",
+    "when": "When operating or procuring regulated private security services.",
+    "how": "Use official PSiRA registration and verification services to check the business and relevant personnel before appointing them.",
+    "example": "A building manager verifies a guarding contractor's registration and appropriate personnel credentials.",
+    "caution": "A CIPC certificate by itself does not authorise a regulated security service provider.",
+    "aliases": [
+      "PSIRA",
+      "security company registration",
+      "security provider"
+    ],
+    "related": [
+      "cipc",
+      "csd",
+      "logs"
+    ],
+    "sources": [
+      {
+        "label": "PSiRA — registration and consumer awareness",
+        "url": "https://www.psira.co.za/index.php/publicity/consumer-awareness"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "business-licence",
+    "term": "Business Licence",
+    "fullName": "Municipal business licence",
+    "category": "Licences & accreditation",
+    "definition": "A local licence required for certain prescribed trading activities, such as applicable food businesses. Requirements depend on the activity and municipality.",
+    "when": "When opening or changing premises for a business subject to municipal business licence requirements.",
+    "how": "Contact the municipality's licensing office and establish applicable documents, inspections, land-use approvals and fees before trading.",
+    "example": "A takeaway in Ekurhuleni checks the municipal checklist for a business licence and environmental-health certificate.",
+    "caution": "CIPC registration is not a municipal trading licence; a certificate of acceptability is also not a substitute for every other approval.",
+    "aliases": [
+      "business license",
+      "municipal business licence",
+      "trading licence"
+    ],
+    "related": [
+      "cipc",
+      "certificate-of-acceptability",
+      "spaza-registration",
+      "coc-electrical",
+      "liquor-licence",
+      "prdp"
+    ],
+    "sources": [
+      {
+        "label": "City of Ekurhuleni — business licence application and checklist",
+        "url": "https://www.ekurhuleni.gov.za/wp-content/uploads/2025/02/BUSINESS-LICENCE-Application-form-and-checklist-002-1.pdf"
+      },
+      {
+        "label": "Western Cape Government — food premises compliance",
+        "url": "https://www.westerncape.gov.za/edat/files/wcg-blob-files?file=2024-12%2Fcity-of-cape-town-how-to-apply-for-a-certificate-of-acceptability-002.pdf&type=file"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "certificate-of-acceptability",
+    "term": "COA",
+    "fullName": "Certificate of Acceptability for Food Premises",
+    "category": "Licences & accreditation",
+    "definition": "A certificate confirming food premises meet applicable environmental health and hygiene requirements following the relevant assessment.",
+    "when": "When operating food premises that fall within the applicable food hygiene regulations, such as a takeaway or food preparation business.",
+    "how": "Contact the municipal environmental health service, arrange an inspection and follow corrective instructions if required.",
+    "example": "A Benoni takeaway applies for a COA before operating from its new food premises.",
+    "caution": "A COA is not a blanket business licence or land-use approval; verify separate local trading requirements.",
+    "aliases": [
+      "certificate of acceptability",
+      "food premises certificate",
+      "food hygiene certificate"
+    ],
+    "related": [
+      "business-licence",
+      "spaza-registration"
+    ],
+    "sources": [
+      {
+        "label": "City of Ekurhuleni — COA guidance",
+        "url": "https://www.ekurhuleni.gov.za/press-releases/empd/city-warns-public-about-counterfeit-and-expired-food/"
+      },
+      {
+        "label": "Western Cape Government — food premises compliance",
+        "url": "https://www.westerncape.gov.za/edat/files/wcg-blob-files?file=2024-12%2Fcity-of-cape-town-how-to-apply-for-a-certificate-of-acceptability-002.pdf&type=file"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "cor39",
+    "term": "CoR39",
+    "fullName": "Notice of Change of Directors",
+    "category": "Business documents",
+    "definition": "A CIPC prescribed notice used to record relevant changes to the directors of a company.",
+    "when": "When a company appoints a new director or a director leaves and the company must update its registered records.",
+    "how": "Use CIPC's relevant director-amendment service and submit the required supporting documents or confirmations.",
+    "example": "A company updates its CIPC director details after a resignation and checks the amended enterprise record.",
+    "caution": "An internal resolution alone is not a substitute for the required registration update.",
+    "aliases": [
+      "CoR 39",
+      "director amendment",
+      "change of directors"
+    ],
+    "related": [
+      "cipc",
+      "cor14-3",
+      "moi",
+      "beneficial-ownership"
+    ],
+    "sources": [
+      {
+        "label": "CIPC — CoR39 notice of change of directors",
+        "url": "https://www.cipc.co.za/wp-content/uploads/2022/08/CoR39.pdf"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "cor9-1",
+    "term": "CoR9.1",
+    "fullName": "Application for Name Reservation",
+    "category": "Business documents",
+    "definition": "A CIPC form or associated online process for requesting reservation of a proposed company name.",
+    "when": "When a founder wants to reserve a name before incorporation or an existing company needs an approved new name.",
+    "how": "Use the official CIPC name reservation services and verify approval before relying on the name for branding.",
+    "example": "A new marketing studio reserves a proposed company name before printing business stationery.",
+    "caution": "Name reservation does not itself create a company or give the same legal rights as a registered trade mark.",
+    "aliases": [
+      "CoR 9.1",
+      "name reservation",
+      "company name reservation"
+    ],
+    "related": [
+      "cipc",
+      "bizportal",
+      "trade-mark",
+      "cor14-3"
+    ],
+    "sources": [
+      {
+        "label": "CIPC — CoR9.1 application",
+        "url": "https://www.cipc.co.za/wp-content/uploads/Forms/Companies/CoR9_1.pdf"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "trade-mark",
+    "term": "Trade Mark",
+    "fullName": "Trade mark registration",
+    "category": "Contracts & legal",
+    "definition": "A sign distinguishing goods or services of one business from another, with legal protection available through trade mark registration and other applicable rights.",
+    "when": "When protecting a brand name, logo or other distinctive sign for specified goods or services.",
+    "how": "Search existing trade marks and use CIPC's intellectual property registration channels; obtain advice on classes and conflicts.",
+    "example": "A clothing brand checks available trade marks before filing to protect its brand in relevant classes.",
+    "caution": "Registering a company or domain name does not automatically register a trade mark.",
+    "aliases": [
+      "trademark",
+      "brand registration",
+      "trade mark"
+    ],
+    "related": [
+      "cipc",
+      "cor9-1",
+      "copyright",
+      "patent"
+    ],
+    "sources": [
+      {
+        "label": "CIPC — intellectual property portal",
+        "url": "https://iponline.cipc.co.za/Default.aspx"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "patent",
+    "term": "Patent",
+    "fullName": "Patent protection for an invention",
+    "category": "Contracts & legal",
+    "definition": "A form of intellectual property protection granted for an invention meeting the applicable patent requirements.",
+    "when": "When a business develops a potentially protectable invention and wants to assess the appropriate protection strategy.",
+    "how": "Use CIPC intellectual property resources and seek patent advice before public disclosure or filing.",
+    "example": "A manufacturer develops a novel device and obtains specialist advice about filing before showing it publicly.",
+    "caution": "A patent is not protection for a brand name or any idea regardless of novelty or other requirements.",
+    "aliases": [
+      "invention protection",
+      "patent registration"
+    ],
+    "related": [
+      "trade-mark",
+      "copyright",
+      "cipc"
+    ],
+    "sources": [
+      {
+        "label": "CIPC — intellectual property portal",
+        "url": "https://iponline.cipc.co.za/Default.aspx"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "copyright",
+    "term": "Copyright",
+    "fullName": "Copyright in original works",
+    "category": "Contracts & legal",
+    "definition": "Protection that can arise in qualifying original works, including certain texts, designs, artwork and software, under applicable law.",
+    "when": "When creating, licensing or commissioning content such as logos, photographs, publications and software.",
+    "how": "Identify ownership, permissions and licence terms and record any assignment or agreed usage rights in writing.",
+    "example": "A designer and client specify who may reproduce supplied artwork and whether rights are assigned.",
+    "caution": "Do not assume paying for a design means every copyright transfers automatically; the type of work and applicable law can matter.",
+    "aliases": [
+      "copyright ownership",
+      "intellectual property rights"
+    ],
+    "related": [
+      "trade-mark",
+      "patent",
+      "nda"
+    ],
+    "sources": [
+      {
+        "label": "CIPC — copyright",
+        "url": "https://www.cipc.co.za/?page_id=4586"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "smme",
+    "term": "SMME",
+    "fullName": "Small, Medium and Micro Enterprise",
+    "category": "Funding & finance",
+    "definition": "A collective term for enterprises of different sizes, used in business support, policy and funding. Eligibility definitions may depend on the programme and sector.",
+    "when": "When applying for small business support, grants, supplier-development programmes or financing restricted by enterprise size.",
+    "how": "Check the programme's actual size, ownership, turnover and other requirements using the official agency's guidance.",
+    "example": "A small manufacturing business checks whether its size meets an enterprise development programme's eligibility rules.",
+    "caution": "An SMME classification is not the same as SBC tax status, EME or QSE B-BBEE status.",
+    "aliases": [
+      "SME",
+      "micro enterprise",
+      "small business"
+    ],
+    "related": [
+      "sedfa",
+      "dsbd",
+      "sbc",
+      "eme",
+      "qse",
+      "co-operative"
+    ],
+    "sources": [
+      {
+        "label": "Department of Small Business Development — SEDFA plan",
+        "url": "https://www.dsbd.gov.za/sites/default/files/2025-04/SEDFA%20-%20Annual%20Performance%20Plan%20for%202025-26%20%28Revised%29_010425.pdf"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "business-plan",
+    "term": "Business Plan",
+    "fullName": "Business plan for a company or project",
+    "category": "Funding & finance",
+    "definition": "A document describing a business's proposed operations, market, management, expected financial performance and funding needs.",
+    "when": "When preparing to start or expand a business, requesting finance or assessing whether a project is viable.",
+    "how": "Research the market, identify costs and revenue assumptions, prepare a cash-flow forecast and tailor the document to the lender's actual requirements.",
+    "example": "A catering company planning to buy equipment prepares realistic costs and customer demand estimates for its funding application.",
+    "caution": "A polished document does not replace reliable financial assumptions, evidence of demand or a viable repayment plan.",
+    "aliases": [
+      "funding business plan",
+      "business proposal"
+    ],
+    "related": [
+      "cash-flow",
+      "working-capital",
+      "afs",
+      "sedfa",
+      "gep",
+      "emia",
+      "land-bank",
+      "sasria"
+    ],
+    "sources": [
+      {
+        "label": "Department of Small Business Development — SEDFA plan",
+        "url": "https://www.dsbd.gov.za/sites/default/files/2025-04/SEDFA%20-%20Annual%20Performance%20Plan%20for%202025-26%20%28Revised%29_010425.pdf"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "gep",
+    "term": "GEP",
+    "fullName": "Gauteng Enterprise Propeller",
+    "category": "Funding & finance",
+    "definition": "A Gauteng provincial agency supporting small enterprises through applicable financial and non-financial interventions.",
+    "when": "When a qualifying Gauteng enterprise seeks business development support or finance through a GEP programme.",
+    "how": "Check the official GEP funding and business-support pages, eligibility and documents required for the particular programme.",
+    "example": "An Ekurhuleni township business checks available programmes and assembles the supporting company and financial documents.",
+    "caution": "GEP support is programme-specific and does not mean every Gauteng business qualifies for a grant or loan.",
+    "aliases": [
+      "Gauteng Enterprise Propeller funding",
+      "GEP funding"
+    ],
+    "related": [
+      "sedfa",
+      "dsbd",
+      "nyda",
+      "business-plan"
+    ],
+    "sources": [
+      {
+        "label": "Gauteng Enterprise Propeller — financial support",
+        "url": "https://www.gep.co.za/what-we-do/financial-support/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "emia",
+    "term": "EMIA",
+    "fullName": "Export Marketing and Investment Assistance",
+    "category": "Funding & finance",
+    "definition": "A dtic incentive scheme supporting eligible activities related to developing export markets and investment opportunities.",
+    "when": "When a business plans a qualifying export marketing activity and needs to assess available support.",
+    "how": "Review the official dtic programme requirements and application process before committing to expenditure.",
+    "example": "A South African manufacturer checks whether a planned international trade exhibition meets the programme's conditions.",
+    "caution": "Do not book an activity assuming all expenses will be reimbursed; approval and eligible expenditure rules matter.",
+    "aliases": [
+      "export marketing assistance",
+      "dtic EMIA"
+    ],
+    "related": [
+      "commercial-invoice",
+      "hs-code",
+      "business-plan"
+    ],
+    "sources": [
+      {
+        "label": "dtic — EMIA programme",
+        "url": "https://www.thedtic.gov.za/financial-and-non-financial-support/incentives/export-marketing-and-investment-assistance/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "input-tax",
+    "term": "Input Tax",
+    "fullName": "VAT input tax",
+    "category": "Tax & payroll",
+    "definition": "VAT that an eligible registered vendor may deduct on qualifying acquisitions or imports used for its taxable enterprise, subject to the law.",
+    "when": "When reconciling VAT from purchases for the VAT201 return.",
+    "how": "Check deductibility, permitted apportionment and required evidence, such as a valid tax invoice or import documents; retain those records.",
+    "example": "A VAT-registered shop checks its supplier's tax invoice before claiming qualifying VAT on stock.",
+    "caution": "Not all VAT paid is deductible, especially for restricted expenses or exempt activities; non-vendors cannot simply claim it back.",
+    "aliases": [
+      "input VAT",
+      "VAT paid"
+    ],
+    "related": [
+      "vat",
+      "invoice",
+      "vat201",
+      "output-tax",
+      "import-vat",
+      "zero-rated",
+      "exempt-supply"
+    ],
+    "sources": [
+      {
+        "label": "SARS — VAT guide for vendors",
+        "url": "https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-Guide-VAT404-VAT-404-Guide-for-Vendors.pdf"
+      },
+      {
+        "label": "SARS — tax invoices",
+        "url": "https://www.sars.gov.za/businesses-and-employers/government/tax-invoices/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "output-tax",
+    "term": "Output Tax",
+    "fullName": "VAT output tax",
+    "category": "Tax & payroll",
+    "definition": "VAT a registered vendor is required to account for on its taxable supplies, subject to the applicable rate and accounting basis.",
+    "when": "When issuing taxable sales invoices and calculating the VAT201 declaration.",
+    "how": "Identify the VAT treatment of each supply, account for applicable output VAT and reconcile adjustments and eligible input tax.",
+    "example": "A vendor records the VAT charged on taxable sales and reconciles the liability before submitting its return.",
+    "caution": "Output tax is not the same as profit or turnover; do not treat VAT collected as unrestricted business income.",
+    "aliases": [
+      "output VAT",
+      "VAT charged"
+    ],
+    "related": [
+      "vat",
+      "vat201",
+      "input-tax",
+      "credit-note",
+      "zero-rated",
+      "exempt-supply"
+    ],
+    "sources": [
+      {
+        "label": "SARS — VAT guide for vendors",
+        "url": "https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-Guide-VAT404-VAT-404-Guide-for-Vendors.pdf"
+      },
+      {
+        "label": "SARS — tax invoices",
+        "url": "https://www.sars.gov.za/businesses-and-employers/government/tax-invoices/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "zero-rated",
+    "term": "Zero-rated Supply",
+    "fullName": "Taxable supply at a zero VAT rate",
+    "category": "Tax & payroll",
+    "definition": "A taxable supply to which the VAT Act applies a zero rate when qualifying conditions are met.",
+    "when": "When determining VAT on eligible goods or services, such as qualifying exports or listed food items.",
+    "how": "Verify that the particular supply qualifies and retain evidence needed to support the zero rating.",
+    "example": "A vendor making a qualifying export retains prescribed export evidence to support its zero-rated treatment.",
+    "caution": "Zero-rated supplies are not the same as exempt supplies; zero-rating does not automatically apply to every export or food item.",
+    "aliases": [
+      "zero rated VAT",
+      "0% VAT",
+      "zero rating"
+    ],
+    "related": [
+      "vat",
+      "exempt-supply",
+      "input-tax",
+      "output-tax"
+    ],
+    "sources": [
+      {
+        "label": "SARS — VAT guide for vendors",
+        "url": "https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-Guide-VAT404-VAT-404-Guide-for-Vendors.pdf"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "exempt-supply",
+    "term": "Exempt Supply",
+    "fullName": "VAT-exempt supply",
+    "category": "Tax & payroll",
+    "definition": "A supply exempted under the VAT Act. VAT is generally not charged on it and input tax attributable to it is generally not deductible.",
+    "when": "When a business supplies an exempt service or makes a mixture of taxable and exempt supplies.",
+    "how": "Identify statutory exemptions and apportion related input tax where required; record the treatment in the VAT accounts.",
+    "example": "A property business distinguishes exempt residential letting from other potentially taxable activities.",
+    "caution": "Exempt is not the same as zero-rated, and being below a VAT registration threshold does not mean the product itself is exempt.",
+    "aliases": [
+      "VAT exempt",
+      "exempt sale"
+    ],
+    "related": [
+      "vat",
+      "zero-rated",
+      "input-tax",
+      "output-tax"
+    ],
+    "sources": [
+      {
+        "label": "SARS — VAT guide for vendors",
+        "url": "https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-Guide-VAT404-VAT-404-Guide-for-Vendors.pdf"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "roe",
+    "term": "ROE",
+    "fullName": "Return of Earnings",
+    "category": "Employment & labour",
+    "definition": "The annual earnings declaration used for Compensation Fund assessments, based on relevant employee earnings and the applicable reporting rules.",
+    "when": "When a registered employer must report earnings for the assessment period and keep its compensation account current.",
+    "how": "Follow the Compensation Fund's annual return submission process and retain payroll records and acknowledgement.",
+    "example": "A contractor submits its qualifying earnings return and checks its assessment before requesting good-standing evidence.",
+    "caution": "Submitting a ROE alone does not necessarily confirm a current Letter of Good Standing or payment of the assessment.",
+    "aliases": [
+      "return of earnings",
+      "COIDA ROE",
+      "Compensation Fund return"
+    ],
+    "related": [
+      "coida",
+      "logs",
+      "paye",
+      "emp501",
+      "was2"
+    ],
+    "sources": [
+      {
+        "label": "Compensation Fund — employer obligations",
+        "url": "https://www.labour.gov.za/DocumentCenter/Pages/Compensation-Fund--obligations-of-the-employer-.aspx"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "preference-points",
+    "term": "80/20 & 90/10",
+    "fullName": "Preferential procurement point systems",
+    "category": "Procurement & tenders",
+    "definition": "Price and specified-goal scoring systems under the 2022 Preferential Procurement Regulations. The 80/20 system assigns 80 points to price and 20 to goals; the 90/10 system assigns 90 and 10 respectively.",
+    "when": "When evaluating the applicable preference scoring method specified in a public procurement opportunity.",
+    "how": "For acquisitions under the 2022 regulations, check the prescribed value band (80/20 up to R50 million; 90/10 above it), tender wording and applicable legal framework before claiming points.",
+    "example": "A supplier preparing a R100,000 quotation checks the buyer's listed specific goals and evidence rather than assuming its B-BBEE level decides every point.",
+    "caution": "Points are not a guaranteed award and the tender's actual evaluation conditions and current legislation matter.",
+    "aliases": [
+      "80/20",
+      "90/10",
+      "preference point system",
+      "specific goals",
+      "80 20",
+      "90 10"
+    ],
+    "related": [
+      "sbd-6-1",
+      "pppfa",
+      "b-bbee",
+      "rfq",
+      "public-procurement-act"
+    ],
+    "sources": [
+      {
+        "label": "National Treasury — Preferential Procurement Regulations, 2022",
+        "url": "https://www.treasury.gov.za/legislation/regulations/PREFERENTIAL%20PROCUREMENT%20REGULATIONS%2C%202022.pdf"
+      },
+      {
+        "label": "National Treasury — implementation guide for 2022 regulations",
+        "url": "https://ocpo.treasury.gov.za/Legislation/guidelines/IMPLEMENTATION%20GUIDE%20PPR%202022%20-%20MARCH%202023%20VERSION%201.pdf"
+      }
+    ],
+    "reviewed": "2026-12-19",
+    "guide": "/guides/south-africa-tender-preference-points"
+  },
+  {
+    "slug": "public-procurement-act",
+    "term": "PPA 2024",
+    "fullName": "Public Procurement Act 28 of 2024",
+    "category": "Procurement & tenders",
+    "definition": "Legislation enacted to provide a new statutory public procurement framework, with provisions and transitional arrangements requiring attention to commencement.",
+    "when": "When reviewing updates to South African procurement law or checking the framework applicable to a new tender.",
+    "how": "Read the Act, current proclamations, applicable regulations and Treasury communications for the date and institutions affected; distinguish drafts from final regulations.",
+    "example": "A supplier checks current Treasury instructions before changing the way it completes preference-point forms.",
+    "caution": "Do not treat enactment, draft regulations or an announcement as proof that every provision has commenced.",
+    "aliases": [
+      "public procurement act",
+      "PPA",
+      "Act 28 of 2024"
+    ],
+    "related": [
+      "pppfa",
+      "preference-points",
+      "sbd",
+      "etender",
+      "pfma"
+    ],
+    "sources": [
+      {
+        "label": "National Treasury — Public Procurement Act 28 of 2024",
+        "url": "https://ocpo.treasury.gov.za/legislation/acts/Public%20Procurement%20Act%2028%20of%202024.pdf"
+      },
+      {
+        "label": "National Treasury — April 2026 draft procurement regulations",
+        "url": "https://www.treasury.gov.za/public%20comments/ProcReg/2026041901%20Media%20statement%20-%20Draft%20General%20Public%20Procurement%20Regulations%20for%20public%20comment.pdf"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "terms-and-conditions",
+    "term": "Terms and Conditions",
+    "fullName": "Standard contractual terms",
+    "category": "Contracts & legal",
+    "definition": "The terms setting the rights and obligations attached to a transaction, including delivery, payment, cancellation, warranties or other applicable conditions.",
+    "when": "When issuing quotes, taking orders, selling online or entering an agreement that requires clear transaction rules.",
+    "how": "Prepare clear terms appropriate to the service, disclose them before acceptance and check applicable consumer and other legislation.",
+    "example": "An online store states delivery charges, return conditions and payment requirements before the customer places an order.",
+    "caution": "Hidden or unfair terms may not be enforceable; contractual wording cannot automatically override applicable statutory rights.",
+    "aliases": [
+      "T&Cs",
+      "T and C",
+      "sales terms",
+      "terms of sale"
+    ],
+    "related": [
+      "cpa",
+      "quotation",
+      "po",
+      "sla",
+      "nda"
+    ],
+    "sources": [
+      {
+        "label": "National Consumer Commission — Consumer Protection Act",
+        "url": "https://thencc.org.za/consumer-protection-act/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "customs-duty",
+    "term": "Customs Duty",
+    "fullName": "Import customs duty",
+    "category": "Logistics & trade",
+    "definition": "A duty on certain imported goods based on their tariff classification, origin, value and any applicable relief or tariff treatment.",
+    "when": "When estimating landed cost or clearing imported products into South Africa.",
+    "how": "Check the correct HS code and tariff, customs value, origin and any applicable preference or rebate with SARS or a competent clearing agent.",
+    "example": "A reseller includes applicable duty when estimating the landed cost of imported components before setting a selling price.",
+    "caution": "Customs duty is not the same as import VAT, and duty rates vary by product and circumstances.",
+    "aliases": [
+      "import duty",
+      "tariff duty"
+    ],
+    "related": [
+      "hs-code",
+      "import-vat",
+      "customs-code",
+      "commercial-invoice",
+      "customs-agent",
+      "itac"
+    ],
+    "sources": [
+      {
+        "label": "SARS — duties and taxes for importers",
+        "url": "https://www.sars.gov.za/customs-and-excise/duties-and-taxes/duties-and-taxes-for-importers/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "import-vat",
+    "term": "Import VAT",
+    "fullName": "Value-added tax on imported goods",
+    "category": "Logistics & trade",
+    "definition": "VAT assessed on imported goods under the applicable customs and VAT rules, using the prescribed value and adjustments.",
+    "when": "When estimating import costs, clearing goods or accounting for eligible VAT on imports.",
+    "how": "Check SARS's valuation and import VAT rules; retain the relevant import evidence if claiming eligible input tax as a registered vendor.",
+    "example": "An importer includes both duty and import VAT in the expected landed cost and checks supporting documents before claiming input tax.",
+    "caution": "Import VAT is separate from customs duty; do not calculate every import simply as VAT on the supplier's invoice.",
+    "aliases": [
+      "VAT on imports",
+      "import value added tax"
+    ],
+    "related": [
+      "customs-duty",
+      "input-tax",
+      "vat",
+      "hs-code"
+    ],
+    "sources": [
+      {
+        "label": "SARS — duties and taxes for importers",
+        "url": "https://www.sars.gov.za/customs-and-excise/duties-and-taxes/duties-and-taxes-for-importers/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "iso-9001",
+    "term": "ISO 9001",
+    "fullName": "Quality Management Systems",
+    "category": "Licences & accreditation",
+    "definition": "An international standard specifying requirements for an organisation's quality management system.",
+    "when": "When a customer, tender or the organisation's own quality objectives require a structured quality management system or evidence of certification.",
+    "how": "Identify the applicable standard edition and scope; where certification is needed, use a suitable certification body and check its accreditation.",
+    "example": "A manufacturing supplier checks whether its certified scope covers the product or service offered in a bid.",
+    "caution": "Certification of a quality management system is not a guarantee that every individual product complies with every mandatory specification.",
+    "aliases": [
+      "ISO9001",
+      "quality management system",
+      "QMS"
+    ],
+    "related": [
+      "sabs",
+      "sanas",
+      "sans",
+      "iso-14001",
+      "iso-45001"
+    ],
+    "sources": [
+      {
+        "label": "ISO — standards explained",
+        "url": "https://www.iso.org/home/insights-news/resources/standards-explained.html"
+      },
+      {
+        "label": "SANAS — accreditation services",
+        "url": "https://www.sanas.co.za/pages/index.aspx?page=AccreditationServices"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "iso-14001",
+    "term": "ISO 14001",
+    "fullName": "Environmental Management Systems",
+    "category": "Licences & accreditation",
+    "definition": "An international standard for an organisation's environmental management system, covering the systematic management of environmental responsibilities.",
+    "when": "When a business manages environmental impacts or a procurement process requests environmental management certification.",
+    "how": "Check the applicable edition and scope and implement the management system; seek appropriate accredited certification if required.",
+    "example": "A packaging manufacturer documents its waste management and environmental objectives for an environmental management system.",
+    "caution": "An ISO 14001 certificate is not a replacement for environmental permits or applicable environmental legislation.",
+    "aliases": [
+      "ISO14001",
+      "environmental management system",
+      "EMS"
+    ],
+    "related": [
+      "iso-9001",
+      "iso-45001",
+      "sanas"
+    ],
+    "sources": [
+      {
+        "label": "ISO — standards explained",
+        "url": "https://www.iso.org/home/insights-news/resources/standards-explained.html"
+      },
+      {
+        "label": "SANAS — accreditation services",
+        "url": "https://www.sanas.co.za/pages/index.aspx?page=AccreditationServices"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "iso-45001",
+    "term": "ISO 45001",
+    "fullName": "Occupational Health and Safety Management Systems",
+    "category": "Licences & accreditation",
+    "definition": "An international standard for managing occupational health and safety risks through a structured management system.",
+    "when": "When a client, tender or internal health and safety strategy calls for an occupational health and safety management system or evidence of certification.",
+    "how": "Identify the applicable requirements and implement controls and continual improvement; use a suitable accredited certification body where needed.",
+    "example": "A contractor assesses worksite hazards and records its safety management system before seeking certification.",
+    "caution": "Certification does not substitute for statutory health and safety duties, site-specific safety measures or compensation obligations.",
+    "aliases": [
+      "ISO45001",
+      "OH&S management system"
+    ],
+    "related": [
+      "ohsa",
+      "iso-9001",
+      "iso-14001",
+      "coida"
+    ],
+    "sources": [
+      {
+        "label": "ISO — occupational health and safety management",
+        "url": "https://www.iso.org/standard/45001"
+      },
+      {
+        "label": "SANAS — accreditation services",
+        "url": "https://www.sanas.co.za/pages/index.aspx?page=AccreditationServices"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "sans",
+    "term": "SANS",
+    "fullName": "South African National Standards",
+    "category": "Licences & accreditation",
+    "definition": "National standards specifying relevant technical, performance, safety or management requirements for particular products, services or systems.",
+    "when": "When a specification, contract, regulation or customer refers to a particular South African standard.",
+    "how": "Identify the exact SANS number and edition and obtain the standard through the official standards channel.",
+    "example": "A supplier checks the exact SANS cited in a specification before choosing the materials to quote.",
+    "caution": "Not every SANS is compulsory by itself; check whether legislation, a compulsory specification or a contract makes it applicable.",
+    "aliases": [
+      "national standards",
+      "SANS standard"
+    ],
+    "related": [
+      "sabs",
+      "nrcs",
+      "compulsory-specification",
+      "iso-9001",
+      "coc-electrical"
+    ],
+    "sources": [
+      {
+        "label": "SABS — standards division",
+        "url": "https://www.sabs.co.za/standards"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "compulsory-specification",
+    "term": "VC",
+    "fullName": "Compulsory Specification",
+    "category": "Licences & accreditation",
+    "definition": "A legally enforceable technical specification for designated regulated products or activities under the applicable South African framework.",
+    "when": "When manufacturing, importing or selling goods within the scope of a compulsory specification.",
+    "how": "Identify the relevant VC number and scope and comply with the regulator's approval, conformity evidence or market requirements.",
+    "example": "An importer checks whether the exact electrical product model is covered by an applicable VC before arranging stock.",
+    "caution": "A voluntary standard or a different product model's test report does not automatically demonstrate compliance with a VC.",
+    "aliases": [
+      "VC specification",
+      "compulsory standard"
+    ],
+    "related": [
+      "nrcs",
+      "sans",
+      "nrcs-loa",
+      "sabs"
+    ],
+    "sources": [
+      {
+        "label": "NRCS — compulsory specifications",
+        "url": "https://www.nrcs.org.za/compulsory-specifications/about-compulsory-specifications/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "nrcs-loa",
+    "term": "NRCS LOA",
+    "fullName": "NRCS Letter of Authority",
+    "category": "Licences & accreditation",
+    "definition": "An authorisation used under applicable NRCS regulatory schemes for specified products that require approval.",
+    "when": "When a manufacturer or importer needs an LOA for a product covered by the relevant compulsory specification.",
+    "how": "Identify the correct NRCS business unit and approval scheme, submit acceptable evidence and verify the authorised product details.",
+    "example": "An importer checks approval for a particular electrical product model before placing it on the South African market.",
+    "caution": "An NRCS LOA is not a tender Letter of Award, and an approval for a similar model may not cover the product being sold.",
+    "aliases": [
+      "letter of authority",
+      "NRCS approval",
+      "LOA NRCS",
+      "LOA"
+    ],
+    "related": [
+      "nrcs",
+      "compulsory-specification",
+      "sabs",
+      "letter-of-award"
+    ],
+    "sources": [
+      {
+        "label": "NRCS — imports and exports",
+        "url": "https://www.nrcs.org.za/imports-and-exports/"
+      },
+      {
+        "label": "NRCS — compulsory specifications",
+        "url": "https://www.nrcs.org.za/compulsory-specifications/about-compulsory-specifications/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "coc-electrical",
+    "term": "CoC",
+    "fullName": "Electrical Certificate of Compliance",
+    "category": "Licences & accreditation",
+    "definition": "A certificate relating to an electrical installation's compliance with applicable electrical installation requirements, issued through the legally prescribed process.",
+    "when": "When circumstances such as an installation, alteration or property transaction require compliant electrical installation evidence.",
+    "how": "Use an appropriately registered electrical contractor and verify the certificate and installation details under the applicable requirements.",
+    "example": "A small business arranges electrical work in its new premises and obtains the applicable CoC.",
+    "caution": "A generic product certificate is not an electrical installation CoC; do not accept an unverified certificate from an unauthorised person.",
+    "aliases": [
+      "electrical CoC",
+      "certificate of compliance",
+      "electrical compliance certificate"
+    ],
+    "related": [
+      "ohsa",
+      "business-licence",
+      "sans"
+    ],
+    "sources": [
+      {
+        "label": "Department of Employment and Labour — electrical certificates of compliance",
+        "url": "https://www.gov.za/news/media-statements/employment-and-labour-electrical-installation-laws-and-certificate-compliance"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "spaza-registration",
+    "term": "Spaza Shop Registration",
+    "fullName": "Registration and approvals for spaza shops",
+    "category": "Licences & accreditation",
+    "definition": "The process of confirming and obtaining applicable municipal and regulatory permissions for a small neighbourhood retail outlet.",
+    "when": "When opening, operating or regularising a spaza shop under applicable local trading and health requirements.",
+    "how": "Check current municipality requirements for licensing, premises and food-handling approvals, including any relevant registration programme.",
+    "example": "A Daveyton shop owner checks the Ekurhuleni application checklist and arranges the required environmental health inspection.",
+    "caution": "A company registration or past registration campaign does not mean the premises meet all current municipal, health and land-use requirements.",
+    "aliases": [
+      "spaza shop licence",
+      "spaza registration",
+      "tuck shop"
+    ],
+    "related": [
+      "business-licence",
+      "certificate-of-acceptability",
+      "cipc"
+    ],
+    "sources": [
+      {
+        "label": "City of Ekurhuleni — business licence application and checklist",
+        "url": "https://www.ekurhuleni.gov.za/wp-content/uploads/2025/02/BUSINESS-LICENCE-Application-form-and-checklist-002-1.pdf"
+      },
+      {
+        "label": "City of Ekurhuleni — COA guidance",
+        "url": "https://www.ekurhuleni.gov.za/press-releases/empd/city-warns-public-about-counterfeit-and-expired-food/"
+      }
+    ],
+    "reviewed": "2026-12-19",
+    "guide": "/spaza-support"
+  },
+  {
+    "slug": "partnership",
+    "term": "Partnership",
+    "fullName": "Unincorporated business partnership",
+    "category": "Registration & compliance",
+    "definition": "An arrangement in which two or more persons carry on a trade, business or profession together, generally without incorporating a separate company.",
+    "when": "When co-owners want to operate jointly and need to define contributions, decisions, profit shares and responsibilities.",
+    "how": "Record the agreement and check the partners' tax, liability and registration obligations for the intended structure.",
+    "example": "Two electricians agree on how to share profits, manage expenses and handle client contracts.",
+    "caution": "Do not assume that a partnership provides the same liability protection as a private company.",
+    "aliases": [
+      "business partnership",
+      "partners"
+    ],
+    "related": [
+      "sole-proprietor",
+      "pty-ltd",
+      "joint-venture"
+    ],
+    "sources": [
+      {
+        "label": "SARS — partnerships",
+        "url": "https://www.sars.gov.za/businesses-and-employers/small-businesses-taxpayers/starting-a-business-and-tax/partnerships/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "co-operative",
+    "term": "Co-op",
+    "fullName": "Co-operative",
+    "category": "Registration & compliance",
+    "definition": "A registered member-owned entity established to advance the shared economic or social interests of its members.",
+    "when": "When a group of people plans to operate a collective venture, such as shared agricultural production or local services.",
+    "how": "Hold a formation meeting, agree the purpose and governance rules, and follow CIPC co-operative registration requirements.",
+    "example": "A group of growers establish a co-operative to market produce together and clarify member participation.",
+    "caution": "Co-operative registration does not remove tax, administration or sector-specific compliance responsibilities.",
+    "aliases": [
+      "co operative",
+      "cooperative",
+      "co-op registration"
+    ],
+    "related": [
+      "cipc",
+      "sedfa",
+      "smme"
+    ],
+    "sources": [
+      {
+        "label": "CIPC — co-operative registration",
+        "url": "https://www.cipc.co.za/?page_id=2197"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "ufiling",
+    "term": "uFiling",
+    "fullName": "UIF online filing service",
+    "category": "Tax & payroll",
+    "definition": "An online service for UIF declarations and applicable contributions or benefit-related services.",
+    "when": "When registered employers need to maintain UIF declarations and eligible users need the relevant online services.",
+    "how": "Access the official uFiling site and use the correct employer reference; employers paying through SARS must follow the applicable SARS payment arrangements.",
+    "example": "A small employer submits the monthly employment details online and reconciles its contribution records.",
+    "caution": "Submitting a declaration is not necessarily the same as paying a contribution; do not make duplicate payments through different channels.",
+    "aliases": [
+      "UIF online",
+      "UIF declaration"
+    ],
+    "related": [
+      "uif",
+      "ui19",
+      "emp201",
+      "ui8"
+    ],
+    "sources": [
+      {
+        "label": "UIF — how to declare and pay",
+        "url": "https://ufiling.labour.gov.za/uif/how-to-declare-and-pay"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "nda",
+    "term": "NDA",
+    "fullName": "Non-Disclosure Agreement",
+    "category": "Contracts & legal",
+    "definition": "A contract setting obligations to protect specified confidential information and restricting permitted uses or disclosures.",
+    "when": "When discussing sensitive technology, pricing, business plans or customer information with a potential partner, supplier or employee.",
+    "how": "Agree the scope, permitted purpose, exclusions and duration; use an appropriate contract and obtain legal review for sensitive deals.",
+    "example": "A technology consultant signs a confidentiality agreement before receiving a client's internal business documents.",
+    "caution": "An NDA is not automatically an intellectual property assignment or a substitute for applicable data protection obligations.",
+    "aliases": [
+      "non disclosure",
+      "confidentiality agreement"
+    ],
+    "related": [
+      "copyright",
+      "popia",
+      "sla",
+      "terms-and-conditions"
+    ],
+    "sources": [
+      {
+        "label": "eTender portal — example of SABS supplier NDA",
+        "url": "https://www.etenders.gov.za/home/Download/?blobName=32072b51-482c-489f-a99c-383861aaf93c.pdf&downloadedFileName=RFQ+20694+Document.pdf"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "liquor-licence",
+    "term": "Liquor Licence",
+    "fullName": "Retail liquor licence or applicable national registration",
+    "category": "Licences & accreditation",
+    "definition": "An authorisation required for regulated liquor activities. Retail liquor licensing is generally provincial, while specified manufacturing and distribution activities fall within national registration rules.",
+    "when": "When starting or changing a regulated liquor business or its premises, activity or ownership.",
+    "how": "Identify the appropriate provincial liquor authority or National Liquor Authority and follow its specific application and approval process.",
+    "example": "A Gauteng bottle-store operator checks the provincial board's licence requirements before trading.",
+    "caution": "A municipal business licence or CIPC registration alone does not authorise liquor sales.",
+    "aliases": [
+      "liquor license",
+      "liquor board",
+      "liquor permit"
+    ],
+    "related": [
+      "business-licence",
+      "cor14-3"
+    ],
+    "sources": [
+      {
+        "label": "dtic — liquor application procedures",
+        "url": "https://www.thedtic.gov.za/legislation/legislation-and-business-regulation/national-liquor-authority/application-procedures-and-forms/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "shareholders-agreement",
+    "term": "Shareholders' Agreement",
+    "fullName": "Agreement between shareholders",
+    "category": "Contracts & legal",
+    "definition": "An agreement between shareholders concerning their rights, responsibilities and ownership arrangements in a company, subject to the Companies Act and MOI.",
+    "when": "When co-owners want to agree how shares are transferred, disputes are handled, decisions are made or a shareholder exits.",
+    "how": "Draft terms consistent with the Companies Act and registered MOI and obtain legal advice on significant ownership arrangements.",
+    "example": "Two founders agree how one can sell shares if she leaves the company.",
+    "caution": "A shareholders' agreement cannot override the Companies Act or an inconsistent provision of the MOI.",
+    "aliases": [
+      "shareholder agreement",
+      "shareholders agreement"
+    ],
+    "related": [
+      "moi",
+      "pty-ltd",
+      "beneficial-ownership"
+    ],
+    "sources": [
+      {
+        "label": "CIPC — company governance and MOI",
+        "url": "https://www.cipc.co.za/?page_id=11883"
+      },
+      {
+        "label": "CIPC — Companies Act checklist",
+        "url": "https://eservices.cipc.co.za/Checklist.pdf"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "business-rescue",
+    "term": "Business Rescue",
+    "fullName": "Business rescue under the Companies Act",
+    "category": "Registration & compliance",
+    "definition": "A formal process aimed at rehabilitating a financially distressed company if there is a reasonable prospect of rescue, with oversight by a qualified business rescue practitioner.",
+    "when": "When a company faces financial distress and the relevant legal criteria and processes may be met.",
+    "how": "Seek specialist advice promptly; consult the Companies Act and CIPC's relevant business rescue guidance and filing process.",
+    "example": "A manufacturer struggling to pay debts obtains advice about whether business rescue is feasible before making further commitments.",
+    "caution": "Business rescue is not an informal extension of payment terms or the same as liquidation.",
+    "aliases": [
+      "business rescue practitioner",
+      "BRP"
+    ],
+    "related": [
+      "pty-ltd",
+      "cash-flow",
+      "working-capital",
+      "credit-note"
+    ],
+    "sources": [
+      {
+        "label": "CIPC — business rescue guidance",
+        "url": "https://www.cipc.co.za/?page_id=10465"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "pis",
+    "term": "PIS",
+    "fullName": "Public Interest Score",
+    "category": "Accounting & bookkeeping",
+    "definition": "A company reporting score calculated using prescribed measures that can include employees, turnover, third-party liabilities and persons with beneficial interests in issued securities.",
+    "when": "When determining applicable financial reporting, audit or independent-review obligations for a company.",
+    "how": "Calculate the score under the current Companies Regulations and check other relevant conditions, including the company's MOI.",
+    "example": "A growing SME asks its accountant to calculate its financial-year PIS before choosing a reporting engagement.",
+    "caution": "The PIS alone does not necessarily settle every audit requirement; company type, other regulations and governance documents also matter.",
+    "aliases": [
+      "public interest score",
+      "company audit threshold"
+    ],
+    "related": [
+      "afs",
+      "moi",
+      "annual-returns"
+    ],
+    "sources": [
+      {
+        "label": "CIPC — regulations and financial reporting",
+        "url": "https://www.cipc.co.za/?page_id=2721"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "commissioner-of-oaths",
+    "term": "Commissioner of Oaths",
+    "fullName": "Commissioner of Oaths",
+    "category": "Contracts & legal",
+    "definition": "A person authorised to administer oaths or affirmations and certify copies of original documents under applicable rules.",
+    "when": "When a tender or institution requires a properly sworn affidavit or certified copy.",
+    "how": "Confirm the person is authorised, present the original or relevant documents and follow the commissioning requirements.",
+    "example": "An eligible supplier brings its B-BBEE affidavit and identity document to a Commissioner of Oaths for proper commissioning.",
+    "caution": "A stamped photocopy is not necessarily a duly sworn affidavit; follow the actual document requirements and date restrictions.",
+    "aliases": [
+      "certified copy",
+      "affidavit commissioner",
+      "commissioning"
+    ],
+    "related": [
+      "bbbee-affidavit",
+      "sbd-4",
+      "cor14-3"
+    ],
+    "sources": [
+      {
+        "label": "Department of Justice — Commissioners of Oaths",
+        "url": "https://justice.gov.za/forms/form_oaths.html"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "eft",
+    "term": "EFT",
+    "fullName": "Electronic Funds Transfer",
+    "category": "Funding & finance",
+    "definition": "An electronic transfer of money between bank accounts, with processing times and payment capabilities depending on the payment stream and participating institutions.",
+    "when": "When paying suppliers, receiving client payments or collecting funds through a supported bank payment method.",
+    "how": "Use a verified account and payment reference; reconcile the transaction with the bank account and confirm settlement where necessary.",
+    "example": "A supplier receives a customer's EFT and matches the cleared receipt to the outstanding invoice.",
+    "caution": "A payment notification or emailed proof of payment is not proof that money has actually cleared; verify independently.",
+    "aliases": [
+      "electronic funds transfer",
+      "bank transfer"
+    ],
+    "related": [
+      "pop",
+      "bank-confirmation",
+      "bank-reconciliation",
+      "payshap"
+    ],
+    "sources": [
+      {
+        "label": "SARB — payment system modernisation FAQ",
+        "url": "https://www.resbank.co.za/content/dam/sarb/publications/media-releases/2022/iso-20022/ISO%2020022%20FAQ.pdf"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "payshap",
+    "term": "PayShap",
+    "fullName": "Rapid payments service",
+    "category": "Funding & finance",
+    "definition": "A South African instant payment service supported by participating institutions, enabling rapid transfers and supported proxy identifiers.",
+    "when": "When paying or receiving money using an available bank or payment provider's PayShap service.",
+    "how": "Check supported recipient identifiers, limits and fees with your provider, confirm the recipient and reconcile the payment.",
+    "example": "A customer pays a small retailer using the bank's supported PayShap function and the retailer checks receipt.",
+    "caution": "Fast payments can be difficult to reverse; do not assume all providers have the same functionality or limits.",
+    "aliases": [
+      "pay shap",
+      "ShapID",
+      "instant payment"
+    ],
+    "related": [
+      "eft",
+      "pop",
+      "bank-reconciliation"
+    ],
+    "sources": [
+      {
+        "label": "SARB — payment system modernisation FAQ",
+        "url": "https://www.resbank.co.za/content/dam/sarb/publications/media-releases/2022/iso-20022/ISO%2020022%20FAQ.pdf"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "pfma",
+    "term": "PFMA",
+    "fullName": "Public Finance Management Act",
+    "category": "Procurement & tenders",
+    "definition": "The framework governing financial management and accountability in national and provincial government and applicable public entities.",
+    "when": "When understanding the authority and financial management rules behind public procurement from institutions within its scope.",
+    "how": "Consult the Act, relevant Treasury instructions and the procurement institution's issued tender pack.",
+    "example": "A supplier reviews a public entity's tender requirements and checks which Treasury instruction applies to that institution.",
+    "caution": "The PFMA is not the municipal finance framework and does not replace the tender's specific requirements.",
+    "aliases": [
+      "public finance management act",
+      "PFMA SCM"
+    ],
+    "related": [
+      "mfma",
+      "scm",
+      "sbd",
+      "public-procurement-act"
+    ],
+    "sources": [
+      {
+        "label": "South African Government — Public Finance Management Act",
+        "url": "https://www.gov.za/tn/documents/public-finance-management-act"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "mfma",
+    "term": "MFMA",
+    "fullName": "Municipal Finance Management Act",
+    "category": "Procurement & tenders",
+    "definition": "The law governing municipal financial management, accountability and related supply chain management within its scope.",
+    "when": "When bidding for municipal work or reviewing a municipality's financial and procurement requirements.",
+    "how": "Use the applicable municipal SCM policy, MFMA framework and tender pack to establish the relevant process.",
+    "example": "A supplier preparing a municipal quotation checks the municipality's MBD forms and evidence requirements.",
+    "caution": "Do not assume forms and instructions for PFMA institutions are identical to those required by a municipality.",
+    "aliases": [
+      "municipal finance management act",
+      "municipal SCM"
+    ],
+    "related": [
+      "pfma",
+      "mbd",
+      "scm",
+      "pppfa"
+    ],
+    "sources": [
+      {
+        "label": "South African Government — Municipal Finance Management Act",
+        "url": "https://www.gov.za/documents/local-government-municipal-finance-management-act-0"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "restricted-suppliers",
+    "term": "Restricted Suppliers",
+    "fullName": "Database of Restricted Suppliers",
+    "category": "Procurement & tenders",
+    "definition": "A government list of suppliers or persons restricted from specified public-sector business, distinct from the Register for Tender Defaulters.",
+    "when": "When conducting bid due diligence, completing applicable declarations or checking restrictions before award.",
+    "how": "Consult National Treasury's official restriction information and applicable process; obtain clarification for any potentially matching party.",
+    "example": "A procurement officer verifies a recommended supplier and relevant persons before proceeding with an award.",
+    "caution": "A CSD profile does not prove there is no restriction; never conceal relevant restrictions or misstate an applicable declaration.",
+    "aliases": [
+      "restricted supplier list",
+      "tender defaulters"
+    ],
+    "related": [
+      "sbd-4",
+      "sbd-8",
+      "csd",
+      "etender"
+    ],
+    "sources": [
+      {
+        "label": "National Treasury — restricted suppliers and tender defaulters",
+        "url": "https://www.treasury.gov.za/divisions/ocpo/sc/Circulars/List%20of%20Restrictions.pdf"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "joint-venture",
+    "term": "JV",
+    "fullName": "Joint Venture Agreement",
+    "category": "Contracts & legal",
+    "definition": "An arrangement allowing two or more businesses to collaborate on a defined business activity or procurement opportunity, with rights and obligations agreed between them.",
+    "when": "When suppliers intend to combine resources or capabilities for a contract and the tender permits the arrangement.",
+    "how": "Document each participant's role, responsibilities, authority and allocation of risk; confirm the buyer's specific eligibility and evidence requirements.",
+    "example": "Two contractors agree a joint venture for a construction bid and check the required CIDB grading rules.",
+    "caution": "A JV does not automatically combine registrations or qualifications in whatever way the parties choose; the tender rules matter.",
+    "aliases": [
+      "joint venture",
+      "JV agreement",
+      "consortium"
+    ],
+    "related": [
+      "partnership",
+      "cidb",
+      "rfq",
+      "sla"
+    ],
+    "sources": [
+      {
+        "label": "CIDB — contractor management guidelines 2026",
+        "url": "https://www.cidb.org.za/wp-content/uploads/2026/04/cidb-contractor-management-guidelines-2026.pdf"
+      },
+      {
+        "label": "SARS — partnerships",
+        "url": "https://www.sars.gov.za/businesses-and-employers/small-businesses-taxpayers/starting-a-business-and-tax/partnerships/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "customs-agent",
+    "term": "Customs Clearing Agent",
+    "fullName": "Customs Clearing Agent",
+    "category": "Logistics & trade",
+    "definition": "A service provider licensed where required to act on behalf of importers or exporters in preparing and submitting customs declarations.",
+    "when": "When a business needs assistance with customs clearance, import or export documentation and applicable duty requirements.",
+    "how": "Verify the provider's relevant licensing and agree the service scope, documents and fees; review declarations for accuracy.",
+    "example": "An SME uses a licensed clearing agent to help clear imported equipment and review the duty calculation.",
+    "caution": "An agent does not remove the importer's responsibility to supply accurate information and comply with applicable rules.",
+    "aliases": [
+      "clearing agent",
+      "customs broker"
+    ],
+    "related": [
+      "customs-code",
+      "commercial-invoice",
+      "hs-code",
+      "customs-duty",
+      "itac"
+    ],
+    "sources": [
+      {
+        "label": "SARS — clearing agents",
+        "url": "https://www.sars.gov.za/customs-and-excise/registration-licensing-and-accreditation/clearing-agents/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "eea",
+    "term": "EEA",
+    "fullName": "Employment Equity Act",
+    "category": "Employment & labour",
+    "definition": "South Africa's legislation addressing workplace discrimination and applicable employment equity duties, including planning and reporting for designated employers.",
+    "when": "When managing recruitment, employment practices or determining whether a business has designated-employer duties.",
+    "how": "Check the current amended Act and regulations; determine which obligations apply to the employer's size and circumstances.",
+    "example": "A growing employer checks its designated-employer obligations before preparing its employment equity plan.",
+    "caution": "Not every business is subject to identical reporting requirements; fair employment and anti-discrimination duties are separate issues.",
+    "aliases": [
+      "employment equity",
+      "EE plan"
+    ],
+    "related": [
+      "bcea",
+      "lra",
+      "seta"
+    ],
+    "sources": [
+      {
+        "label": "Department of Employment and Labour — Employment Equity Regulations 2025",
+        "url": "https://ee.labour.gov.za/DMISO/Employment%20Equity%20Regulations.pdf"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "itac",
+    "term": "ITAC",
+    "fullName": "International Trade Administration Commission",
+    "category": "Logistics & trade",
+    "definition": "The South African trade administration body dealing with functions such as trade remedies, tariff investigations and import or export control measures.",
+    "when": "When a product may be controlled for import or export, or a business needs to understand an applicable trade measure.",
+    "how": "Check the current list and official permit process for the particular goods; consult SARS for customs clearance and tax requirements.",
+    "example": "An importer checks whether second-hand equipment requires an ITAC permit before arranging a shipment.",
+    "caution": "Not all goods require an ITAC permit; a permit does not automatically replace customs processing or other regulator requirements.",
+    "aliases": [
+      "import permit",
+      "export permit",
+      "trade administration"
+    ],
+    "related": [
+      "hs-code",
+      "customs-duty",
+      "nrcs",
+      "customs-agent"
+    ],
+    "sources": [
+      {
+        "label": "ITAC — import and export controls",
+        "url": "https://itac.org.za/export-control/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "land-bank",
+    "term": "Land Bank",
+    "fullName": "Land and Agricultural Development Bank of South Africa",
+    "category": "Funding & finance",
+    "definition": "A specialist development finance institution supporting eligible farming and agricultural enterprises through applicable financial products.",
+    "when": "When an agricultural enterprise needs to assess financing for operations, equipment or expansion.",
+    "how": "Use the official Land Bank financing pages and check the specific product, borrower requirements and supporting financial information.",
+    "example": "A farmer prepares a production and cash-flow plan before enquiring about equipment finance.",
+    "caution": "An enquiry is not a loan approval; eligibility, affordability and security or other conditions depend on the product.",
+    "aliases": [
+      "agricultural finance",
+      "farm funding",
+      "Land Bank loan"
+    ],
+    "related": [
+      "business-plan",
+      "cash-flow",
+      "collateral",
+      "sedfa"
+    ],
+    "sources": [
+      {
+        "label": "Land Bank — farming and agricultural enterprise finance",
+        "url": "https://www.landbank.co.za/Products-and-Services/Pages/Financing-For-Farmers.aspx"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "dividends-tax",
+    "term": "Dividends Tax",
+    "fullName": "Tax on dividends",
+    "category": "Tax & payroll",
+    "definition": "A tax generally imposed on eligible dividends and commonly withheld by the company or regulated intermediary paying them, subject to applicable exemptions and arrangements.",
+    "when": "When a company declares or pays a dividend and needs to account for the relevant withholding obligations.",
+    "how": "Check the recipient's status, relevant rate or exemption, required declarations and SARS reporting and payment process.",
+    "example": "A company distinguishes a formal dividend distribution from ordinary salary payments to its owner.",
+    "caution": "Do not assume a withdrawal from a company is automatically a compliant dividend or that every recipient is taxed identically.",
+    "aliases": [
+      "dividend withholding tax",
+      "dividend tax"
+    ],
+    "related": [
+      "cit",
+      "pty-ltd",
+      "itr14"
+    ],
+    "sources": [
+      {
+        "label": "SARS — interest and dividends",
+        "url": "https://www.sars.gov.za/tax-rates/income-tax/interest-and-dividends/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "cgt",
+    "term": "CGT",
+    "fullName": "Capital Gains Tax",
+    "category": "Tax & payroll",
+    "definition": "Tax treatment of qualifying capital gains, typically through inclusion of the relevant taxable capital gain in income tax rather than a separate standalone return.",
+    "when": "When disposing of assets such as business property, investments or shares that fall under the capital gains framework.",
+    "how": "Determine the nature of disposal, allowable base cost, exclusions and applicable year-specific rules; use appropriate supporting records.",
+    "example": "A business selling a property checks the acquisition cost and eligible adjustments before calculating the tax treatment.",
+    "caution": "Not all profits on asset sales are capital gains; amounts of a revenue nature can be treated differently.",
+    "aliases": [
+      "capital gains tax",
+      "capital gain"
+    ],
+    "related": [
+      "cit",
+      "itr12",
+      "itr14"
+    ],
+    "sources": [
+      {
+        "label": "SARS — capital gains tax",
+        "url": "https://www.sars.gov.za/tax-rates/income-tax/capital-gains-tax-cgt/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "tax-practitioner",
+    "term": "Tax Practitioner",
+    "fullName": "Registered tax practitioner",
+    "category": "Tax & payroll",
+    "definition": "A person providing tax services who must meet the applicable practitioner registration requirements when required by law.",
+    "when": "When appointing a professional to prepare or advise on returns, compliance or a tax dispute.",
+    "how": "Check the practitioner's SARS registration and recognised controlling body membership where required; provide access via proper authorisation.",
+    "example": "An SME verifies its tax practitioner's credentials before granting authority to handle the company's tax affairs.",
+    "caution": "Do not give eFiling passwords to an unverified preparer; confirm authority and remain aware of the taxpayer's own responsibilities.",
+    "aliases": [
+      "registered tax practitioner",
+      "SARS tax practitioner"
+    ],
+    "related": [
+      "efiling",
+      "sars",
+      "tcs-pin",
+      "tax-ombud"
+    ],
+    "sources": [
+      {
+        "label": "SARS — tax practitioner registration",
+        "url": "https://www.sars.gov.za/tax-practitioners/tax-practitioner-registration-process/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "notice-of-assessment",
+    "term": "ITA34",
+    "fullName": "Income Tax Notice of Assessment",
+    "category": "Tax & payroll",
+    "definition": "The SARS notice reflecting the outcome of an individual income tax assessment, including calculated tax and relevant adjustments or results.",
+    "when": "When checking the result after filing an individual tax return or supplying assessment evidence requested by a finance provider.",
+    "how": "Access the latest assessment through SARS eFiling and reconcile the information with the submitted return and relevant statement of account.",
+    "example": "A sole proprietor checks her ITA34 after filing ITR12 and compares the assessed figures to her records.",
+    "caution": "An assessment is not the same as a tax statement of account or current proof of tax compliance. Company assessments use their own applicable notices.",
+    "aliases": [
+      "notice of assessment",
+      "SARS assessment"
+    ],
+    "related": [
+      "itr12",
+      "efiling",
+      "tax-number",
+      "tax-ombud"
+    ],
+    "sources": [
+      {
+        "label": "SARS — difference between ITA34 and statement of account",
+        "url": "https://www.sars.gov.za/faq/what-is-the-difference-between-the-ita34-and-the-soa/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "tax-ombud",
+    "term": "Tax Ombud",
+    "fullName": "Office of the Tax Ombud",
+    "category": "Tax & payroll",
+    "definition": "An independent office that deals with eligible taxpayer complaints about SARS service, procedural or administrative matters within its mandate.",
+    "when": "When a qualifying unresolved SARS complaint remains after applicable internal complaint mechanisms, or an applicable exception justifies approaching the office.",
+    "how": "Keep SARS case numbers and supporting records, check exhaustion requirements and follow the office's official complaint procedure.",
+    "example": "An SME with an unresolved administrative delay records its earlier SARS escalation and checks whether it can approach the Ombud.",
+    "caution": "A complaint is not the same as formally disputing the merits of an assessment or automatically extending statutory dispute deadlines.",
+    "aliases": [
+      "office of the tax ombud",
+      "SARS complaint"
+    ],
+    "related": [
+      "sars",
+      "notice-of-assessment",
+      "tax-practitioner"
+    ],
+    "sources": [
+      {
+        "label": "Office of the Tax Ombud — complaints",
+        "url": "https://www.taxombud.gov.za/simpleguide/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "ui8",
+    "term": "UI-8",
+    "fullName": "Employer registration for UIF",
+    "category": "Tax & payroll",
+    "definition": "The UIF form associated with registering commercial employers for unemployment insurance, distinct from employee declarations.",
+    "when": "When an employer needs to register with UIF under the applicable registration process.",
+    "how": "Check whether the employer registers via SARS or UIF and follow the current official UIF process and supporting requirements.",
+    "example": "A small business hiring employees establishes its correct UIF employer reference and then updates its employee declarations.",
+    "caution": "UI-8 is not the UI-19 employee declaration; completing registration does not replace ongoing declarations or applicable contributions.",
+    "aliases": [
+      "UI8",
+      "UIF employer registration",
+      "UI-8 form"
+    ],
+    "related": [
+      "uif",
+      "ui19",
+      "ufiling"
+    ],
+    "sources": [
+      {
+        "label": "Department of Employment and Labour — UIF registration",
+        "url": "https://www.labour.gov.za/DocumentCenter/Pages/UIF_How_ToRegister-with-the-UIF.aspx"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "was2",
+    "term": "W.As.2",
+    "fullName": "Compensation Fund employer registration form",
+    "category": "Employment & labour",
+    "definition": "A form associated with employer registration for occupational injury and disease compensation under the Compensation Fund's registration framework.",
+    "when": "When a new employer needs to establish its compensation registration under the applicable rules.",
+    "how": "Use the Compensation Fund's current registration process and prescribed form or online equivalent; submit relevant supporting information.",
+    "example": "A new cleaning contractor checks its employer registration before preparing annual earnings and good-standing documentation.",
+    "caution": "W.As.2 itself is not a Letter of Good Standing and does not eliminate annual return and assessment obligations.",
+    "aliases": [
+      "WAs2",
+      "W.As 2",
+      "COIDA registration form"
+    ],
+    "related": [
+      "coida",
+      "roe",
+      "logs"
+    ],
+    "sources": [
+      {
+        "label": "Department of Employment and Labour — Compensation Fund registration",
+        "url": "https://www.labour.gov.za/DocumentCenter/Pages/COID_How_To_Register_with_the_Compensation_Fund.aspx"
+      },
+      {
+        "label": "Compensation Fund — employer obligations",
+        "url": "https://www.labour.gov.za/DocumentCenter/Pages/Compensation-Fund--obligations-of-the-employer-.aspx"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "sasria",
+    "term": "Sasria",
+    "fullName": "Sasria SOC Limited special risks insurance",
+    "category": "Funding & finance",
+    "definition": "A South African special-risk insurer offering cover for specified events such as riots, strikes and civil unrest under applicable policy terms.",
+    "when": "When evaluating whether commercial property, vehicles or other eligible insured assets need protection against covered special risks.",
+    "how": "Discuss the appropriate Sasria policy or add-on with an authorised insurer or broker and review the applicable cover, sums insured and exclusions.",
+    "example": "A shop owner asks the broker to confirm whether the shop's commercial property is insured for eligible civil unrest losses.",
+    "caution": "Standard commercial insurance does not necessarily include every special risk, and Sasria cover is subject to policy conditions.",
+    "aliases": [
+      "SASRIA",
+      "riot insurance",
+      "civil unrest insurance"
+    ],
+    "related": [
+      "business-plan",
+      "working-capital"
+    ],
+    "sources": [
+      {
+        "label": "Sasria — commercial material damage cover",
+        "url": "https://sasria.co.za/our-offerings/corporate-commercial/corporate-commercial-material-damage-cover/"
+      }
+    ],
+    "reviewed": "2026-12-19"
+  },
+  {
+    "slug": "prdp",
+    "term": "PrDP",
+    "fullName": "Professional Driving Permit",
+    "category": "Licences & accreditation",
+    "definition": "An additional driving permit required for drivers of specified vehicles and activities, such as qualifying commercial passenger or goods transport, under the applicable road traffic rules.",
+    "when": "When employing drivers or operating a vehicle whose class or use requires a PrDP.",
+    "how": "Check the vehicle and activity category in the official government guidance and apply through the applicable driving licence testing centre process.",
+    "example": "A courier or passenger transport operator verifies whether the driver's vehicle and activity require the relevant PrDP category.",
+    "caution": "A normal driver's licence alone is not always enough; a PrDP is also distinct from an operator or public transport operating licence.",
+    "aliases": [
+      "PrDP",
+      "PDP",
+      "professional drivers permit"
+    ],
+    "related": [
+      "business-licence",
+      "ohsa"
+    ],
+    "sources": [
+      {
+        "label": "South African Government — professional driving permit",
+        "url": "https://www.gov.za/services/driving-licence/professional-driving-permit"
+      }
+    ],
+    "reviewed": "2026-12-19"
   }
 ];
-export const DIRECTORY_CATEGORIES = ["Business documents", "Registration & compliance", "Procurement & tenders", "Tax & payroll", "Accounting & bookkeeping", "Funding & finance", "Logistics & trade"] as const;
+export const DIRECTORY_CATEGORIES = ["Business documents","Registration & compliance","Procurement & tenders","Tax & payroll","Accounting & bookkeeping","Funding & finance","Logistics & trade","Employment & labour","Licences & accreditation","Contracts & legal"] as const;
 export const directoryUrl = (slug: string) => DIRECTORY_PATH + "/" + slug;
 export const getDirectoryEntry = (slug: string) => DIRECTORY_ENTRIES.find(e => e.slug === slug);
 const normalize = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
