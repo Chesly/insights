@@ -22,9 +22,9 @@ export default function Header({ settings }: { settings?: Record<string, string>
 
       {/* ── UTILITY BAR ─────────────────────────────────────── */}
       <div className="bg-utility-bg text-utility-text">
-        <div className="container-page flex h-[25px] items-center justify-between gap-2 text-xs">
-          {/* Greeting — single line, flex-shrink-0 so it never wraps */}
-          <span className="shrink-0 truncate">
+        <div className="container-page flex min-h-[25px] items-center justify-between gap-2 text-xs">
+          {/* Date-aware greeting can occupy two lines on special days. */}
+          <span className="min-w-0">
             <Greeting />
           </span>
           {/* Social icons — tight gap, pushed to right, never grow */}
