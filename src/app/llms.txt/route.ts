@@ -4,7 +4,7 @@ import { siteConfig } from "@/lib/siteConfig";
 import { COMMERCIAL_RESOURCES } from "@/lib/commercialResources";
 import { getAllPosts } from "@/lib/posts";
 
-export const revalidate = 3600;
+export const revalidate = 300;
 
 // CMS-editable (Settings → SEO → llms.txt). Falls back to a plain-text
 // site summary and links to recent articles for readers and automated tools.
@@ -15,8 +15,11 @@ export async function GET() {
     return new NextResponse(custom + "\n\n" + directory, { headers: { "Content-Type": "text/plain" } });
   }
 
-  const posts = await getAllPosts(false, ["insights", "coffee"]);
-  const recent = posts.slice(0, 20);
+  const posts = await getAllPosts(false, ["insights", "coffee", "how-to"]);
+  const onlineSelling = posts.filter(p => p.tags.some(tag => tag.toLowerCase() === "online selling")).slice(0, 20);
+  const recent = posts.filter(p => !onlineSelling.includes(p)).slice(0, 20);
+  const articleLink = (p: (typeof posts)[number]) =>
+    `- [${p.title}](${siteConfig.url}/${p.section || "insights"}/${p.slug}): ${p.seoDescription || p.description}`;
 
   const lines = [
     `# ${siteConfig.name}`,
@@ -33,6 +36,7 @@ export async function GET() {
     "## Sections",
     `- Insights: ${siteConfig.url}/insights`,
     `- Let's Have Coffee: ${siteConfig.url}/coffee`,
+    `- How To: ${siteConfig.url}/how-to`,
     `- Business Tools: ${siteConfig.url}/tools`,
     `- Calculators: ${siteConfig.url}/calculators`,
     `- Funding Readiness Assessment: ${siteConfig.url}/calculators/funding-readiness-assessment`,
@@ -40,9 +44,11 @@ export async function GET() {
     "- Digitalized Art (Pty) Ltd: https://www.digitalizedart.tech",
     "",
     "## Recent Articles",
-    ...recent.map(
-      (p) => `- [${p.title}](${siteConfig.url}/${p.section === "coffee" ? "coffee" : "insights"}/${p.slug}): ${p.description}`
-    ),
+    ...recent.map(articleLink),
+    "",
+    "## Online selling and e-commerce in South Africa",
+    `- Online selling topic: ${siteConfig.url}/tag/online-selling`,
+    ...onlineSelling.map(articleLink),
   ];
 
   return new NextResponse(lines.join("\n") + "\n\n" + directory, { headers: { "Content-Type": "text/plain" } });
