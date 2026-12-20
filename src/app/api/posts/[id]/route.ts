@@ -64,11 +64,17 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     : body.series_id ? [{ series_id: body.series_id, series_order: body.series_order == null ? null : Number(body.series_order) }] : []
   const { tags: _tags, category_ids: _categoryIds, series_assignments: _seriesAssignments, ...postData } = body
 
-  const { data: previousPost } = await supabase.from('posts').select('slug, section').eq('id', id).single()
+  const { data: previousPost } = await supabase.from('posts').select('slug, section, published_at, body, body_json').eq('id', id).single()
+
+  // Never overwrite a stored article with an unexpectedly empty editor payload.
+  const meaningfulBody = (html: unknown) => typeof html === 'string' && (/<(?:img|video|table|iframe)\b/i.test(html) || html.replace(/<[^>]*>/g, '').replace(/&nbsp;|&#160;/gi, '').trim().length > 0)
+  if (previousPost && meaningfulBody(previousPost.body) && 'body' in postData && !meaningfulBody(postData.body)) {
+    return NextResponse.json({ error: 'The article body is empty. Reload the editor before saving to protect the existing content.' }, { status: 400 })
+  }
 
   // Auto set published_at
   if (postData.status === 'published' && !postData.published_at) {
-    postData.published_at = new Date().toISOString()
+    postData.published_at = previousPost?.published_at || new Date().toISOString()
   }
   if (postData.body) {
     postData.read_time = estimateReadTime(postData.body)
