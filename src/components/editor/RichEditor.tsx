@@ -7,7 +7,7 @@ import Image from '@tiptap/extension-image'
 import Placeholder from '@tiptap/extension-placeholder'
 import TextAlign from '@tiptap/extension-text-align'
 import CharacterCount from '@tiptap/extension-character-count'
-import { useEffect, useCallback } from 'react'
+import { useState, useCallback } from 'react'
 import {
   Bold, Italic, Underline as UnderlineIcon, Strikethrough,
   Link2, Image as ImageIcon, List, ListOrdered, Quote,
@@ -40,7 +40,46 @@ function Divider() {
   return <div style={{ width:1, height:22, background:'#e2e8f0', margin:'0 4px' }}/>
 }
 
-export default function RichEditor({ content, contentJson, onChange, placeholder }: Props) {
+// Empty objects and empty Tiptap documents are not a usable article body.
+function hasEditorContent(value: unknown): boolean {
+  if (!value || typeof value !== 'object') return false
+  const node = value as { type?: string; text?: string; content?: unknown[] }
+  if (typeof node.text === 'string' && node.text.trim()) return true
+  if (node.type === 'image' || node.type === 'horizontalRule') return true
+  return Array.isArray(node.content) && node.content.some(hasEditorContent)
+}
+
+export default function RichEditor(props: Props) {
+  // The current rich-text schema has no table extension. Preserve complete
+  // HTML for articles with tables instead of flattening them on the first edit.
+  const [sourceMode, setSourceMode] = useState(() => /<table\b/i.test(props.content || ''))
+  const containsTable = /<table\b/i.test(props.content || '')
+  return (
+    <>
+      <div style={{ display:'flex', justifyContent:'flex-end', marginBottom:8 }}>
+        <button type="button" className="btn btn-secondary btn-sm"
+          disabled={sourceMode && containsTable}
+          onClick={() => setSourceMode(v => !v)}>
+          {sourceMode ? (containsTable ? 'HTML editor (preserves tables)' : 'Switch to rich text') : 'Edit HTML source'}
+        </button>
+      </div>
+      {sourceMode ? (
+        <div style={{ border:'1px solid #e2e8f0', borderRadius:10, padding:12 }}>
+          <label style={{ display:'block', fontWeight:600, marginBottom:6 }}>Article body (editable HTML)</label>
+          <textarea aria-label="Article body (editable HTML)" value={props.content || ''}
+            onChange={e => props.onChange(e.target.value, {})}
+            style={{ width:'100%', minHeight:300, fontFamily:'monospace', fontSize:13, padding:12, border:'1px solid #cbd5e1', borderRadius:6, resize:'vertical' }}/>
+          <label style={{ display:'block', fontWeight:600, margin:'12px 0 6px' }}>Article preview</label>
+          <iframe title="Article body preview" sandbox=""
+            srcDoc={'<!doctype html><html><head><style>body{font:16px/1.6 system-ui;padding:12px;color:#1e293b}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd5e1;padding:8px}img{max-width:100%;height:auto}</style></head><body>' + (props.content || '') + '</body></html>'}
+            style={{ width:'100%', minHeight:360, border:'1px solid #e2e8f0', borderRadius:6 }}/>
+        </div>
+      ) : <VisualRichEditor {...props}/>}
+    </>
+  )
+}
+
+function VisualRichEditor({ content, contentJson, onChange, placeholder }: Props) {
   const editor = useEditor({
     extensions: [
       StarterKit.configure({ heading: { levels: [2, 3, 4] } }),
@@ -51,18 +90,12 @@ export default function RichEditor({ content, contentJson, onChange, placeholder
       Placeholder.configure({ placeholder: placeholder || 'Start writing your post…' }),
       CharacterCount,
     ],
-    content: contentJson || content || '',
+    content: contentJson?.type === 'doc' && (hasEditorContent(contentJson) || !content) ? contentJson : (content || ''),
     editorProps: { attributes: { class: 'tiptap-editor' } },
     onUpdate: ({ editor }) => {
       onChange(editor.getHTML(), editor.getJSON() as Record<string, unknown>)
     },
   })
-
-  useEffect(() => {
-    if (editor && contentJson && Object.keys(contentJson).length > 0) {
-      editor.commands.setContent(contentJson)
-    }
-  }, [])
 
   const setLink = useCallback(() => {
     const url = window.prompt('Enter URL:')
