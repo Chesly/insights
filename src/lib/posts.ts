@@ -99,7 +99,7 @@ const fetchPostsRaw = unstable_cache(async (
   const { data, error } = await query;
   if (error || !data) return [];
   return data.map(rowToPost);
-}, ["public-posts-v4"], { revalidate: 900, tags: ["posts"] });
+}, ["public-posts-v4"], { revalidate: 21600, tags: ["posts"] });
 
 export async function getAllPosts(
   includeDrafts = false,
@@ -129,7 +129,7 @@ const fetchPostBySlug = unstable_cache(async (slug: string): Promise<Post | null
     .maybeSingle();
   if (fallbackError || !caseInsensitivePost) return null;
   return rowToPost(caseInsensitivePost);
-}, ["public-post-by-slug-v4"], { revalidate: 900, tags: ["posts"] });
+}, ["public-post-by-slug-v4"], { revalidate: 21600, tags: ["posts"] });
 
 export async function getPostBySlug(slug: string): Promise<Post | null> {
   return fetchPostBySlug(slug);
@@ -263,7 +263,7 @@ const fetchSeriesPosts = unstable_cache(
       });
   },
   ["public-series-posts-v2"],
-  { revalidate: 900, tags: ["posts"] }
+  { revalidate: 21600, tags: ["posts"] }
 );
 
 export async function getSeriesPosts(seriesId: string): Promise<Post[]> {

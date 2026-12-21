@@ -14,7 +14,7 @@ export const getAllSiteSettings = unstable_cache(
     return settings;
   },
   ["public-site-settings"],
-  { revalidate: 3600, tags: ["site-settings"] }
+  { revalidate: 86400, tags: ["site-settings"] }
 );
 
 export async function getSiteSetting(key: string): Promise<string> {

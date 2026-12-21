@@ -3,7 +3,10 @@ import { useState, useEffect, useCallback } from 'react'
 import Topbar from '@/components/layout/Topbar'
 import { Save, CheckCircle, AlertCircle } from 'lucide-react'
 
+import { CALCULATORS } from "@/lib/calculators"
+
 const SECTIONS = [
+  { id: "calculator_images", label: "Calculator Images", fields: CALCULATORS.map(c => ({ key: `calculator_image_${c.slug}`, label: c.cardTitle, type: "url", placeholder: c.image, help: "ImageKit URL for card and breadcrumb banner. Blank uses default." })) },
   {
     id: 'site', label: 'Site Identity',
     fields: [

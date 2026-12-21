@@ -1,3 +1,5 @@
+import { getAllSiteSettings } from "@/lib/settings";
+import { calculatorImage } from "@/lib/calculators";
 import ResourceEcosystem from "@/components/ResourceEcosystem";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -57,7 +59,7 @@ const FAQS = [
   }
 ];
 
-export default function RetentionCalculatorPage() {
+export default async function RetentionCalculatorPage() {
   const crumbs = breadcrumbSchema([
     { name: "Home", url: siteConfig.url },
     { name: "Calculators", url: `${siteConfig.url}/calculators` },
@@ -89,14 +91,14 @@ export default function RetentionCalculatorPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(FAQS)) }} />
 
-      <PageHero
+      <PageHero backgroundImage={calculatorImage("retention-calculator", await getAllSiteSettings())}
         title="Retention & Progress Payment Calculator"
         subtitle="Work out what a progress claim actually pays out after retention and VAT — and track when the money being held gets released."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Calculators", href: "/calculators" }, { label: "Retention & Progress Payment Calculator" }]}
       />
 
       <div className="container-page py-4">
-        <div className="mx-auto max-w-3xl">
+        <div className="w-full">
           <RetentionCalculator />
           <section className="mt-6 border border-navy/10 p-5 dark:border-white/10">
             <h2 className="text-lg font-bold text-navy dark:text-white">Worked retention example</h2>

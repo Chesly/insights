@@ -1,3 +1,5 @@
+import { getAllSiteSettings } from "@/lib/settings";
+import { calculatorImage } from "@/lib/calculators";
 import ResourceEcosystem from "@/components/ResourceEcosystem";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -48,7 +50,7 @@ const FAQS = [
   }
 ];
 
-export default function TenderPreferencePointsPage() {
+export default async function TenderPreferencePointsPage() {
   const crumbs = breadcrumbSchema([
     { name: "Home", url: siteConfig.url },
     { name: "Calculators", url: siteConfig.url + "/calculators" },
@@ -74,7 +76,7 @@ export default function TenderPreferencePointsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(FAQS)) }} />
 
-      <PageHero
+      <PageHero backgroundImage={calculatorImage("tender-preference-points", await getAllSiteSettings())}
         title="Tender Preference Points Calculator"
         subtitle="Compare tender price and specific-goal points under South Africa’s 80/20 and 90/10 systems."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Calculators", href: "/calculators" }, { label: "Tender Preference Points" }]}

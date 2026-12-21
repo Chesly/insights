@@ -123,7 +123,9 @@ export async function POST(req: NextRequest) {
 
   if (post) {
     const section = post.section === 'coffee' ? 'coffee' : post.section === 'how-to' ? 'how-to' : 'insights'
-    revalidateTag('posts', 'max')
+    revalidateTag('posts', { expire: 0 })
+  revalidatePath('/sitemap.xml')
+  revalidatePath('/llms.txt')
     revalidatePath('/')
     revalidatePath('/how-to')
     revalidatePath(`/${section}`)

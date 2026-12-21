@@ -1,13 +1,13 @@
-import { createClient } from '@/lib/supabase/server'
+import { createServiceClient } from '@/lib/supabase/service'
 import { NextResponse } from 'next/server'
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, revalidateTag } from 'next/cache'
 
 export async function GET(req: Request) {
   const authHeader = req.headers.get('authorization')
-  if (process.env.CRON_SECRET && authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+  if (!process.env.CRON_SECRET || authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
-  const supabase = await createClient()
+  const supabase = createServiceClient()
   const now = new Date().toISOString()
 
   const { data: posts, error: postsError } = await supabase
@@ -28,19 +28,21 @@ export async function GET(req: Request) {
     .select('id, name, slug')
 
   if ((posts && posts.length > 0) || (downloads && downloads.length > 0)) {
+    if (posts?.length) revalidateTag('posts', { expire: 0 });
+    if (downloads?.length) revalidateTag('downloads', { expire: 0 });
+    revalidatePath('/how-to');
     revalidatePath('/');
     revalidatePath('/insights');
     revalidatePath('/coffee');
     revalidatePath('/tools');
     revalidatePath('/sitemap.xml');
-    for (const p of posts || []) revalidatePath(`/${p.section === 'coffee' ? 'coffee' : 'insights'}/${p.slug}`);
+    for (const p of posts || []) revalidatePath(`/${p.section === 'coffee' ? 'coffee' : p.section === 'how-to' ? 'how-to' : 'insights'}/${p.slug}`);
     for (const d of downloads || []) if (d.slug) revalidatePath(`/tools/${d.slug}`);
   }
 
   return NextResponse.json({
     publishedPosts: posts?.length || 0,
     publishedDownloads: downloads?.length || 0,
-    posts, downloads,
-    error: postsError?.message || downloadsError?.message,
-  })
+    ...(postsError || downloadsError ? { error: "Publishing failed for one or more content types" } : {}),
+  }, { status: postsError || downloadsError ? 500 : 200 })
 }

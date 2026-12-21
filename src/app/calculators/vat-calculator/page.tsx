@@ -1,3 +1,5 @@
+import { getAllSiteSettings } from "@/lib/settings";
+import { calculatorImage } from "@/lib/calculators";
 import ResourceEcosystem from "@/components/ResourceEcosystem";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -56,7 +58,7 @@ const FAQS = [
   }
 ];
 
-export default function VatCalculatorPage() {
+export default async function VatCalculatorPage() {
   const crumbs = breadcrumbSchema([
     { name: "Home", url: siteConfig.url },
     { name: "Calculators", url: `${siteConfig.url}/calculators` },
@@ -87,14 +89,14 @@ export default function VatCalculatorPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(FAQS)) }} />
 
-      <PageHero
+      <PageHero backgroundImage={calculatorImage("vat-calculator", await getAllSiteSettings())}
         title="South African VAT Calculator"
         subtitle="Add or remove 15% VAT from any amount in seconds, with the working shown so you can check it."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Calculators", href: "/calculators" }, { label: "VAT Calculator" }]}
       />
 
       <div className="container-page py-4">
-        <div className="mx-auto max-w-2xl">
+        <div className="w-full">
           <section className="border-b border-navy/10 py-8 dark:border-white/10">
             <VatCalculator />
           </section>

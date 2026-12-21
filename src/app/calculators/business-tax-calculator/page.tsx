@@ -1,3 +1,5 @@
+import { getAllSiteSettings } from "@/lib/settings";
+import { calculatorImage } from "@/lib/calculators";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
@@ -11,11 +13,11 @@ const description = "Estimate company income tax in rand using the standard 27% 
 const url = siteConfig.url + "/calculators/business-tax-calculator";
 const sars = "https://www.sars.gov.za/tax-rates/income-tax/companies-trusts-and-small-business-corporations-sbc/";
 export const metadata: Metadata = {title:{absolute:title},description,alternates:{canonical:url}};
-export default function BusinessTaxPage() {
+export default async function BusinessTaxPage() {
  return <div>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(breadcrumbSchema([{name:"Home",url:siteConfig.url},{name:"Calculators",url:siteConfig.url+"/calculators"},{name:title,url}]))}}/>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(webApplicationSchema({name:title,url,description,applicationCategory:"FinanceApplication",featureList:["Standard company income tax","Qualifying SBC income tax","Effective tax rate in rand"]}))}}/>
-  <PageHero title={title} subtitle={description} breadcrumbs={[{label:"Home",href:"/"},{label:"Calculators",href:"/calculators"},{label:"Business Tax Calculator"}]}/>
+  <PageHero backgroundImage={calculatorImage("business-tax-calculator", await getAllSiteSettings())} title={title} subtitle={description} breadcrumbs={[{label:"Home",href:"/"},{label:"Calculators",href:"/calculators"},{label:"Business Tax Calculator"}]}/>
   <main className="container-page py-8"><div className="mx-auto max-w-2xl space-y-6">
    <CompanyTaxCalculator/>
    <section className="space-y-3"><h2 className="text-xl font-bold">How to calculate business tax in South Africa</h2><p>For a standard company, multiply taxable income by 27% for assessment years ending 1 April 2026 to 31 March 2027. Companies that qualify as Small Business Corporations (SBCs) apply the progressive rates below. For example, on R350,000 taxable income, standard company tax is R94,500; a qualifying SBC estimate is R17,570.</p>

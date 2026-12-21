@@ -34,7 +34,9 @@ export async function POST(req: NextRequest) {
   }
   const { data, error } = await supabase.from('downloads').insert(body).select().single()
   if (error) return NextResponse.json({ error: error.message }, { status: 400 })
-  revalidateTag('downloads', 'max')
+  revalidateTag('downloads', { expire: 0 })
+  revalidatePath('/sitemap.xml')
+  revalidatePath('/llms.txt')
   revalidatePath('/tools')
   if (data?.slug) revalidatePath(`/tools/${data.slug}`)
   return NextResponse.json({ data }, { status: 201 })

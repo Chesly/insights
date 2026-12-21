@@ -43,7 +43,7 @@ export default function Greeting() {
   useEffect(() => {
     const update = () => setGreeting(getGreeting(new Date()));
     update();
-    const interval = window.setInterval(update, 30_000);
+    const interval = window.setInterval(update, 60_000);
     return () => window.clearInterval(interval);
   }, []);
   if (!greeting) return <span className="opacity-0">&nbsp;</span>;

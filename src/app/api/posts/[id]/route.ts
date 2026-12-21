@@ -7,7 +7,9 @@ import { getSessionProfile, isAllowedElevatedAccess } from '@/lib/auth/session'
 function revalidatePost(post: { slug?: string | null; section?: string | null } | null) {
   if (!post) return
   const section = post.section === 'coffee' ? 'coffee' : post.section === 'how-to' ? 'how-to' : 'insights'
-  revalidateTag('posts', 'max')
+  revalidateTag('posts', { expire: 0 })
+  revalidatePath('/sitemap.xml')
+  revalidatePath('/llms.txt')
   revalidatePath('/')
   revalidatePath('/how-to')
   revalidatePath(`/${section}`)

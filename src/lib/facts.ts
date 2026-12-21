@@ -14,7 +14,7 @@ export const getAllFacts = unstable_cache(
     return data as Fact[];
   },
   ["public-facts-v2"],
-  { revalidate: 300, tags: ["facts"] }
+  { revalidate: 86400, tags: ["facts"] }
 );
 
 export const getFactBySlug = unstable_cache(
@@ -30,7 +30,7 @@ export const getFactBySlug = unstable_cache(
     return data as Fact;
   },
   ["public-fact-by-slug-v2"],
-  { revalidate: 300, tags: ["facts"] }
+  { revalidate: 86400, tags: ["facts"] }
 );
 
 const ROTATION_MINUTES = 6 * 60;
@@ -42,11 +42,11 @@ export async function getTodaysFact(): Promise<Fact | null> {
 function pickFromRotation(facts: Fact[], rotationMinutes: number): Fact | null {
   if (facts.length === 0) return null;
 
-  const now = new Date();
-  const monthDay = `${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  const now = new Date(Date.now() + 2 * 60 * 60 * 1000);
+  const monthDay = `${String(now.getUTCMonth() + 1).padStart(2, "0")}-${String(now.getUTCDate()).padStart(2, "0")}`;
   const special = facts.find((f) => f.special_date === monthDay);
   if (special) return special;
 
-  const slot = Math.floor(Date.now() / (rotationMinutes * 60000));
+  const slot = Math.floor(now.getTime() / (rotationMinutes * 60000));
   return facts[slot % facts.length];
 }

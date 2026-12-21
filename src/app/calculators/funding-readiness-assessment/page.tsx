@@ -1,3 +1,5 @@
+import { getAllSiteSettings } from "@/lib/settings";
+import { calculatorImage } from "@/lib/calculators";
 import ResourceEcosystem from "@/components/ResourceEcosystem";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -25,15 +27,15 @@ const FAQS=[
  {question:"Is my information stored?",answer:"No. This assessment runs in your browser and does not ask for your name, ID number, bank details or funding documents."}
 ];
 
-export default function FundingReadinessPage(){
+export default async function FundingReadinessPage(){
  const crumbs=breadcrumbSchema([{name:"Home",url:siteConfig.url},{name:"Calculators",url:`${siteConfig.url}/calculators`},{name:"Funding Readiness Calculator",url:PAGE_URL}]);
  return <div>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(webApplicationSchema({name:"South African Business Funding Readiness Calculator",url:PAGE_URL,description:"A free preparation assessment for South African small businesses considering funding.",applicationCategory:"BusinessApplication",featureList:["Weighted funding readiness score","Compliance and document gap check","Financial readiness check","Prioritised action plan","No signup required"]}))}} />
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(crumbs)}} />
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faqSchema(FAQS))}} />
-  <PageHero title="Are you actually ready to apply for business funding?" subtitle="Answer a practical set of questions about your business, finances, documents and funding case. Get a readiness score and a prioritised list of what to fix before you approach a funder." breadcrumbs={[{label:"Home",href:"/"},{label:"Calculators",href:"/calculators"},{label:"Funding Readiness"}]} />
+  <PageHero backgroundImage={calculatorImage("funding-readiness-assessment", await getAllSiteSettings())} title="Are you actually ready to apply for business funding?" subtitle="Answer a practical set of questions about your business, finances, documents and funding case. Get a readiness score and a prioritised list of what to fix before you approach a funder." breadcrumbs={[{label:"Home",href:"/"},{label:"Calculators",href:"/calculators"},{label:"Funding Readiness"}]} />
   <main className="container-page py-10">
-   <div className="mx-auto max-w-3xl">
+   <div className="w-full">
     <div className="mb-6 border-l-4 border-gold bg-gold/5 p-5"><p className="font-semibold text-navy dark:text-white">This is not an eligibility or approval checker.</p><p className="mt-1 text-sm leading-relaxed text-navy/65 dark:text-white/65">It measures how well prepared your funding case is. Always confirm the current criteria and document checklist with the specific funder or programme before applying.</p></div>
     <FundingReadinessCalculator />
     <section className="mt-10 border-t border-navy/10 pt-8 dark:border-white/10"><h2 className="text-xl font-bold text-navy dark:text-white">What funders are trying to understand</h2><p className="mt-3 leading-relaxed text-navy/70 dark:text-white/70">Across formal South African funding programmes, the paperwork changes but the underlying questions are familiar: Is the business legitimate and compliant? Is there a viable market? Are the numbers credible? Is the amount requested supported by evidence? Can the business deliver the plan and, for debt funding, service the finance?</p><p className="mt-3 text-sm leading-relaxed text-navy/65 dark:text-white/65">That is why this assessment scores preparation rather than pretending that one checklist can determine approval across every programme.</p></section>

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   getAllPosts,
-  getFeaturedPosts,
 } from "@/lib/posts";
 import { siteConfig } from "@/lib/siteConfig";
 import { collectionPageSchema, itemListSchema } from "@/lib/schema";
@@ -15,7 +14,7 @@ import HomeHowToFeature from "@/components/HomeHowToFeature";
 import { getTodaysFact } from "@/lib/facts";
 import { getAllSiteSettings } from "@/lib/settings";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 
 export default async function HomePage() {
   // Single blended fetch — Insights and Let's Have Coffee together, so the
@@ -23,9 +22,8 @@ export default async function HomePage() {
   // thing to read") rather than two separate silos. Every row below is
   // derived from this one array instead of separate DB calls, keeping the
   // whole homepage consistent and fast.
-  const [posts, featuredPosts, todaysFact, settings] = await Promise.all([
+  const [posts, todaysFact, settings] = await Promise.all([
     getAllPosts(false, ["insights", "coffee", "how-to"]),
-    getFeaturedPosts(),
     getTodaysFact(),
     getAllSiteSettings(),
   ]);
@@ -36,7 +34,7 @@ export default async function HomePage() {
   const howToSlugs = new Set(howToPosts.map((post) => post.slug));
   const editorialPosts = posts.filter((post) => !howToSlugs.has(post.slug));
   const newest = [...posts].sort((a,b)=>Date.parse(b.publishedDate)-Date.parse(a.publishedDate));
-  const candidates = [newest[0], ...["insights","coffee","how-to"].map(section=>newest.find(p=>p.section===section)), newest.find(p=>p.slug==="free-invoices-zoho-books-south-africa"), ...newest, ...featuredPosts];
+  const candidates = [newest[0], ...["insights","coffee","how-to"].map(section=>newest.find(p=>p.section===section)), newest.find(p=>p.slug==="free-invoices-zoho-books-south-africa"), ...newest];
   const carouselSource = candidates.filter((p): p is NonNullable<typeof p> => Boolean(p)).filter((p,i,all)=>all.findIndex(x=>x.slug===p.slug)===i);
   const carouselSlides = carouselSource.slice(0, 5).map((p) => ({
     slug: p.slug,

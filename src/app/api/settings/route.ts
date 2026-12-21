@@ -28,6 +28,6 @@ export async function PUT(req: NextRequest) {
 
   const { error } = await supabase.from('site_settings').upsert(rows, { onConflict: 'key' })
   if (error) return NextResponse.json({ error: error.message }, { status: 400 })
-  revalidateTag('site-settings', 'max')
+  revalidateTag('site-settings', { expire: 0 })
   return NextResponse.json({ data: body })
 }

@@ -4,7 +4,7 @@ import { siteConfig } from "@/lib/siteConfig";
 import { COMMERCIAL_RESOURCES } from "@/lib/commercialResources";
 import { getAllPosts } from "@/lib/posts";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 
 // CMS-editable (Settings → SEO → llms.txt). Falls back to a plain-text
 // site summary and links to recent articles for readers and automated tools.

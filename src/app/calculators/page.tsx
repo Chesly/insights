@@ -5,7 +5,8 @@ import Link from "next/link";
 import { siteConfig } from "@/lib/siteConfig";
 import PageHero from "@/components/PageHero";
 import ProductsTeaser from "@/components/ProductsTeaser";
-import { CALCULATORS } from "@/lib/calculators";
+import { getAllSiteSettings } from "@/lib/settings";
+import { CALCULATORS, calculatorImage } from "@/lib/calculators";
 import { breadcrumbSchema, collectionPageSchema, itemListSchema } from "@/lib/schema";
 
 const PAGE_URL = `${siteConfig.url}/calculators`;
@@ -25,7 +26,8 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" }
 };
 
-export default function CalculatorsHubPage() {
+export default async function CalculatorsHubPage() {
+  const settings = await getAllSiteSettings();
   const crumbs = breadcrumbSchema([
     { name: "Home", url: siteConfig.url },
     { name: "Calculators", url: PAGE_URL }
@@ -74,13 +76,9 @@ export default function CalculatorsHubPage() {
               href={`/calculators/${c.slug}`}
               className="group flex flex-col border border-navy/10 p-6 transition-colors hover:border-gold dark:border-white/10"
             >
-              <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-gold/10 text-2xl">
-                {c.image ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={c.image} alt="" className="h-full w-full object-cover" />
-                ) : (
-                  c.icon
-                )}
+              <div className="-mx-6 -mt-6 h-[76px] overflow-hidden bg-gold/10">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={calculatorImage(c.slug, settings)} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
               </div>
               <h2 className="mt-4 font-semibold leading-snug text-navy group-hover:text-gold dark:text-white">
                 {c.cardTitle}

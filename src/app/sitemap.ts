@@ -9,7 +9,7 @@ import { COMMERCIAL_RESOURCES } from "@/lib/commercialResources";
 import { CALCULATORS } from "@/lib/calculators";
 import { DIRECTORY_ENTRIES, DIRECTORY_PATH, directoryUrl } from "@/lib/businessDirectory";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [posts, categories, tags, authors, downloads, facts] = await Promise.all([

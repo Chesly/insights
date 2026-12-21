@@ -1,3 +1,5 @@
+import { getAllSiteSettings } from "@/lib/settings";
+import { calculatorImage } from "@/lib/calculators";
 import ResourceEcosystem from "@/components/ResourceEcosystem";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -18,11 +20,11 @@ const faq=[
 {question:"Are the courier prices live?",answer:"No. The optional reference prices were checked on 16 December 2026. Use your actual quotation, and confirm packaging restrictions and current delivery terms."}
 ];
 export const metadata:Metadata={title,description,alternates:{canonical:url},openGraph:{title,description,url,type:"website"}};
-export default function Page(){return <div>
+export default async function Page(){return <div>
 <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(breadcrumbSchema([{name:"Home",url:siteConfig.url},{name:"Calculators",url:siteConfig.url+"/calculators"},{name:title,url}]))}}/>
 <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(webApplicationSchema({name:title,url,description,applicationCategory:"BusinessApplication",featureList:["Courier cost","Marketplace and payment fees","Net contribution and margin","Break-even price","Target price"]}))}}/>
 <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faqSchema(faq))}}/>
-<PageHero title="Reseller Profit Calculator" subtitle="Know your true profit before buying stock or accepting an order. Compare sourcing, shipping, marketplace fees and other business costs in rand." breadcrumbs={[{label:"Home",href:"/"},{label:"Calculators",href:"/calculators"},{label:"Reseller Profit Calculator"}]}/>
+<PageHero backgroundImage={calculatorImage("reseller-profit-calculator", await getAllSiteSettings())} title="Reseller Profit Calculator" subtitle="Know your true profit before buying stock or accepting an order. Compare sourcing, shipping, marketplace fees and other business costs in rand." breadcrumbs={[{label:"Home",href:"/"},{label:"Calculators",href:"/calculators"},{label:"Reseller Profit Calculator"}]}/>
 <main className="container-page py-10"><div className="mx-auto max-w-3xl"><ResellerProfitCalculator/>
 <section className="mt-10"><h2 className="text-xl font-bold">From wholesale price to actual profit</h2><p className="mt-3">A product bought for R150 and sold for R250 appears to leave R100. Add R15 sourcing, R10 packaging and R59.95 delivery paid by you, and only R15.05 remains before other fees. Use the calculator to decide what you can afford to spend on delivery or fees, and what selling price you need.</p><p className="mt-3">This is for domestic reselling, including Facebook Marketplace, WhatsApp selling, Takealot, Makro and independent online shops. For overseas sourcing use our <Link className="font-semibold text-gold" href="/calculators/import-landed-cost-profit">import landed cost calculator</Link> first.</p></section>
 <section className="mt-8 border-t border-navy/10 pt-6 dark:border-white/10"><h2 className="text-xl font-bold">Learn more about selling and shipping</h2><ul className="mt-3 space-y-2">{[

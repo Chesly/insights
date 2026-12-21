@@ -1,3 +1,5 @@
+import { getAllSiteSettings } from "@/lib/settings";
+import { calculatorImage } from "@/lib/calculators";
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import BusinessLoanCalculator from "@/components/BusinessLoanCalculator";
@@ -8,11 +10,11 @@ const title = "Business Loan Repayment Calculator South Africa";
 const description = "Estimate monthly business loan repayments, total interest and total repayment in rand with this free South African business loan calculator. No signup.";
 const url = siteConfig.url + "/calculators/business-loan-calculator";
 export const metadata: Metadata = {title,description,alternates:{canonical:url}};
-export default function LoanPage(){
+export default async function LoanPage(){
   return <div>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(webApplicationSchema({name:title,url,description,applicationCategory:"BusinessApplication",featureList:["Monthly repayment estimate","Total repayment","Total interest"]}))}} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(breadcrumbSchema([{name:"Home",url:siteConfig.url},{name:"Calculators",url:siteConfig.url+"/calculators"},{name:title,url}]))}} />
-    <PageHero title={title} subtitle={description} breadcrumbs={[{label:"Home",href:"/"},{label:"Calculators",href:"/calculators"},{label:"Business Loan Calculator"}]} />
+    <PageHero backgroundImage={calculatorImage("business-loan-calculator", await getAllSiteSettings())} title={title} subtitle={description} breadcrumbs={[{label:"Home",href:"/"},{label:"Calculators",href:"/calculators"},{label:"Business Loan Calculator"}]} />
     <div className="container-page py-8"><div className="mx-auto max-w-2xl">
       <p className="mb-5">Enter the loan amount, interest rate and repayment term supplied by your lender. Compare different terms before deciding whether repayment fits your business cash flow.</p>
       <BusinessLoanCalculator />

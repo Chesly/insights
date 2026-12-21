@@ -1,3 +1,5 @@
+import { getAllSiteSettings } from "@/lib/settings";
+import { calculatorImage } from "@/lib/calculators";
 import ResourceEcosystem from "@/components/ResourceEcosystem";
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/siteConfig";
@@ -87,7 +89,7 @@ const COMPLIANCE_DOCS = [
   ["Reference letters", "Past clients, on letterhead", "No expiry, but recency counts in scoring"]
 ];
 
-export default function TenderBidNoBidCalculatorPage() {
+export default async function TenderBidNoBidCalculatorPage() {
   const crumbs = breadcrumbSchema([
     { name: "Home", url: siteConfig.url },
     { name: "Calculators", url: `${siteConfig.url}/calculators` },
@@ -122,14 +124,14 @@ export default function TenderBidNoBidCalculatorPage() {
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(FAQS)) }} />
 
-      <PageHero
+      <PageHero backgroundImage={calculatorImage("tender-bid-no-bid", await getAllSiteSettings())}
         title="Know which tenders are worth bidding for."
         subtitle="Answer twelve questions about the tender in front of you. Get a score, a recommendation, and a printable record of why you decided what you decided — before you spend two weeks on a bid you were never going to win."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Calculators", href: "/calculators" }, { label: "Bid/No-Bid Calculator" }]}
       />
 
       <div className="container-page py-4">
-        <div className="mx-auto max-w-3xl">
+        <div className="w-full">
           <TenderCalculator />
 
           {/* Upsell */}

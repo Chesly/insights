@@ -569,7 +569,7 @@ export default function TenderCalculator() {
 
         <fieldset className="mt-4 rounded-sm border border-navy/10 p-4 dark:border-white/10">
           <legend className="px-1 text-sm font-bold text-navy dark:text-white">Direct costs</legend>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {DIRECT_COSTS.map(([id, label]) => (
               <div key={id}>
                 <label className="mb-1 block text-xs font-semibold text-navy/60 dark:text-white/50">{label}</label>
@@ -581,7 +581,7 @@ export default function TenderCalculator() {
 
         <fieldset className="mt-4 rounded-sm border border-navy/10 p-4 dark:border-white/10">
           <legend className="px-1 text-sm font-bold text-navy dark:text-white">Overheads</legend>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {OVERHEAD_COSTS.map(([id, label]) => (
               <div key={id}>
                 <label className="mb-1 block text-xs font-semibold text-navy/60 dark:text-white/50">{label}</label>
