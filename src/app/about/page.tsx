@@ -148,6 +148,12 @@ export default async function AboutPage() {
             <p className="mt-4 leading-relaxed text-navy/75 dark:text-white/75">
               {s.about_whoweare_text2 || "Insights is where we publish practical research, articles, calculators and downloadable business tools. Chesly.Tech remains the brand we take to clients, while Digitalized Art (Pty) Ltd is the registered entity behind the work. That structure lets Insights focus on useful knowledge and products without blurring the role of the studio or the legal business."}
             </p>
+          <h3 className="mt-6 text-lg font-bold text-navy dark:text-white">Our founder and related platforms</h3>
+          <p className="mt-3 leading-relaxed text-navy/75 dark:text-white/75">Founder and publisher <a className="font-semibold underline underline-offset-4" href="https://chesly.tech/founder/">Chesly Silaule</a> began his professional design career in 2008 and founded Digitalized Art in 2013. His design and digital project experience informs the publication. Read his <a className="font-semibold underline underline-offset-4" href="/author/chesly-silaule">Insights author profile and articles</a>.</p>
+          <ul className="mt-4 list-disc space-y-3 pl-5 leading-relaxed text-navy/75 dark:text-white/75">
+            <li><a className="font-semibold underline underline-offset-4" href="https://chesly.tech/">Chesly.Tech</a> — the client-facing creative studio for websites, branding and digital projects.</li>
+            <li><a className="font-semibold underline underline-offset-4" href="https://www.digitalizedart.tech/about">Digitalized Art (Pty) Ltd</a> — the South African operating company, established in 2013.</li>
+          </ul>
           </div>
         </div>
       </section>

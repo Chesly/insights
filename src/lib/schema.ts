@@ -9,9 +9,8 @@ export function organizationSchema() {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": `${siteConfig.url}/#organization`,
-    name: siteConfig.shortName,
-    alternateName: "Chesly.Tech",
-    url: siteConfig.owner.url,
+    name: siteConfig.name,
+    url: siteConfig.url,
     parentOrganization: {
       "@type": "Organization",
       "@id": "https://www.digitalizedart.tech/#organization",
@@ -23,7 +22,9 @@ export function organizationSchema() {
     image: siteConfig.branding.logoHeader,
     founder: {
       "@type": "Person",
-      name: siteConfig.owner.name
+      "@id": "https://chesly.tech/#chesly-silaule",
+      name: siteConfig.owner.name,
+      url: "https://chesly.tech/founder/"
     },
     email: siteConfig.contact.email,
     contactPoint: {
@@ -33,7 +34,6 @@ export function organizationSchema() {
       areaServed: ["Gauteng", "ZA"],
       contactType: "customer service"
     },
-    sameAs: siteConfig.social.map((s) => s.href)
   };
 }
 
@@ -123,7 +123,7 @@ export function personSchema(author: Author) {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
-    "@id": `${siteConfig.url}/author/${author.slug}/#person`,
+    "@id": author.slug === "chesly-silaule" ? "https://chesly.tech/#chesly-silaule" : `${siteConfig.url}/author/${author.slug}/#person`,
     name: author.name,
     jobTitle: author.role,
     description: author.bio,
@@ -131,7 +131,7 @@ export function personSchema(author: Author) {
     url: `${siteConfig.url}/author/${author.slug}`,
     knowsAbout: author.expertise,
     worksFor: { "@id": `${siteConfig.url}/#organization` },
-    sameAs: Object.values(author.social).filter(Boolean)
+    sameAs: [...new Set([...Object.values(author.social).filter(Boolean), ...(author.slug === "chesly-silaule" ? ["https://chesly.tech/founder/"] : [])])]
   };
 }
 
