@@ -11,7 +11,9 @@ export default function Footer({ settings }: { settings?: Record<string, string>
   const about = settings?.footer_about || siteConfig.footer.about;
   const contactEmail = settings?.contact_email || siteConfig.contact.email;
   const contactPhone = settings?.contact_phone || siteConfig.contact.phone;
-  const contactLocation = settings?.contact_location || siteConfig.contact.location;
+  const savedLocation = settings?.contact_location?.trim();
+  // Normalise the previous default without disabling later CMS customisation.
+  const contactLocation = !savedLocation || /^(Gauteng, South Africa|Johannesburg, Gauteng, South Africa|Johannesburg, South Africa)$/i.test(savedLocation) ? siteConfig.contact.location : savedLocation;
   const contactHours = settings?.contact_hours || siteConfig.contact.hours;
 
   return (

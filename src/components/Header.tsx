@@ -53,7 +53,7 @@ export default function Header({ settings }: { settings?: Record<string, string>
           </Link>
 
           {/* Desktop nav + search */}
-          <div className="ml-auto hidden items-center gap-1 md:flex">
+          <div className="ml-auto hidden items-center gap-1 lg:flex">
             <nav aria-label="Primary" className="mr-3 flex items-center gap-4">
               {siteConfig.nav.map((item) => {
                 const isActive =
@@ -113,7 +113,7 @@ export default function Header({ settings }: { settings?: Record<string, string>
           </div>
 
           {/* Mobile: cart + search icon + hamburger */}
-          <div className="flex items-center gap-0 md:hidden">
+          <div className="flex items-center gap-0 lg:hidden">
             <Link
               href="/cart"
               aria-label={`Cart, ${count} item${count === 1 ? "" : "s"}`}
@@ -170,7 +170,7 @@ export default function Header({ settings }: { settings?: Record<string, string>
 
       {/* ── MOBILE SEARCH DRAWER ────────────────────────────── */}
       {searchOpen && (
-        <div className="border-t border-white/10 bg-navy px-4 py-3 md:hidden">
+        <div className="border-t border-white/10 bg-navy px-4 py-3 lg:hidden">
           <SearchBar variant="page" />
         </div>
       )}
@@ -179,7 +179,7 @@ export default function Header({ settings }: { settings?: Record<string, string>
       {menuOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-white/10 bg-navy md:hidden"
+          className="border-t border-white/10 bg-navy lg:hidden"
         >
           <ul className="flex flex-col divide-y divide-white/5">
             {siteConfig.nav.map((item) => {
