@@ -2,6 +2,9 @@ name: Build Insights for cPanel
 
 on:
   workflow_dispatch:
+  # Build only when a deliberately selected release is pushed, not on main edits.
+  push:
+    branches: [cpanel-release]
 
 permissions:
   contents: read
