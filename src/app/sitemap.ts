@@ -34,7 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteConfig.url}/spaza-support`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${siteConfig.url}/category`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${siteConfig.url}/author`, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${siteConfig.url}/about`, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${siteConfig.url}/about`, lastModified: "2026-12-27", changeFrequency: "monthly", priority: 0.5 },
     { url: `${siteConfig.url}/contact`, changeFrequency: "monthly", priority: 0.4 },
     { url: `${siteConfig.url}/privacy`, changeFrequency: "yearly", priority: 0.2 },
     { url: `${siteConfig.url}/terms`, changeFrequency: "yearly", priority: 0.2 },

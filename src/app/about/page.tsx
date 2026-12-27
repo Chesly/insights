@@ -8,10 +8,14 @@ export const revalidate = 3600;
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getAllSiteSettings();
+  const title = settings.about_hero_title || siteConfig.pages.about.title;
+  const description = "Practical guides, calculators and downloadable tools for South African businesses and people, published by Chesly.Tech.";
+  const url = `${siteConfig.url}/about`;
   return {
-    title: settings.about_hero_title || siteConfig.pages.about.title,
-    description: `Practical guides, calculators and downloadable tools for South African businesses and people, published by Chesly.Tech.`,
-    alternates: { canonical: `${siteConfig.url}/about` }
+    title, description,
+    alternates: { canonical: url },
+    openGraph: { type: "website", title, description, url, siteName: siteConfig.name, locale: "en_ZA", images: [settings.about_hero_image || DEFAULT_IMAGES.breadcrumb] },
+    twitter: { card: "summary_large_image", title, description, images: [settings.about_hero_image || DEFAULT_IMAGES.breadcrumb] }
   };
 }
 
