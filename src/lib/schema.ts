@@ -3,6 +3,7 @@ import type { Post, Author, HowToStep } from "./types";
 import type { DownloadItem } from "./downloads";
 import { pricing } from "./downloads";
 import { faqAnswerToPlainText } from "@/components/FaqAnswer";
+import { articleUrl, authorEntityId } from "./article-identity";
 
 export function organizationSchema() {
   return {
@@ -26,6 +27,7 @@ export function organizationSchema() {
       name: siteConfig.owner.name,
       url: "https://chesly.tech/founder/"
     },
+    sameAs: siteConfig.social.map(({ href }) => href),
     email: siteConfig.contact.email,
     contactPoint: {
       "@type": "ContactPoint",
@@ -123,7 +125,7 @@ export function personSchema(author: Author) {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
-    "@id": author.slug === "chesly-silaule" ? "https://chesly.tech/#chesly-silaule" : `${siteConfig.url}/author/${author.slug}/#person`,
+    "@id": authorEntityId(siteConfig.url, author.slug),
     name: author.name,
     jobTitle: author.role,
     description: author.bio,
@@ -136,24 +138,27 @@ export function personSchema(author: Author) {
 }
 
 export function articleSchema(post: Post, authorUrl?: string) {
-  const basePath = post.section === "coffee" ? "coffee" : "insights";
+  const canonical = articleUrl(siteConfig.url, post);
+  const authorName = post.author || siteConfig.owner.name;
+  const authorSlug = authorName === siteConfig.owner.name ? "chesly-silaule" : post.authorSlug === "chesly-silaule" ? undefined : post.authorSlug;
   return {
     "@context": "https://schema.org",
     "@type": "Article",
-    "@id": `${siteConfig.url}/${basePath}/${post.slug}/#article`,
+    "@id": `${canonical}/#article`,
     headline: post.title,
     description: post.description,
     image: [post.image],
     thumbnailUrl: post.image,
     author: {
       "@type": "Person",
-      name: post.author || siteConfig.owner.name,
+      ...(authorSlug && { "@id": authorEntityId(siteConfig.url, authorSlug) }),
+      name: authorName,
       url: authorUrl
     },
     publisher: { "@id": `${siteConfig.url}/#organization` },
     datePublished: post.publishedDate,
     dateModified: post.modifiedDate || post.publishedDate,
-    mainEntityOfPage: { "@type": "WebPage", "@id": `${siteConfig.url}/${basePath}/${post.slug}` },
+    mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
     articleSection: post.category,
     keywords: [...(post.keywords || []), ...(post.semanticKeywords || [])].join(", "),
     inLanguage: siteConfig.language,

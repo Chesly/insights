@@ -6,11 +6,13 @@ import { siteConfig } from "./siteConfig";
 export const defaultAuthor: Author = {
   slug: "chesly-silaule",
   name: siteConfig.owner.name,
-  role: "Founder & AI Creative Strategist",
-  bio: "Chesly Silaule is the founder of Chesly.Tech, a South African knowledge platform dedicated to helping entrepreneurs build smarter, more sustainable businesses.",
+  role: "Founder & Creative Strategist",
+  bio: "Chesly Silaule is a creative strategist and founder of Chesly.Tech, a South African web design, branding and AI solutions studio based in Benoni, Gauteng. He publishes practical business guides and tools through Chesly.Tech Insights.",
   image: "https://ik.imagekit.io/mkvu8hdr5/insights/Chesly_Silaule.jpg",
   expertise: [],
-  social: { website: siteConfig.owner.url },
+  social: { website: "https://chesly.tech/founder/", linkedin: "https://www.linkedin.com/in/chesly/" },
+  company: "Chesly.Tech",
+  location: "Benoni, Gauteng, South Africa",
   email: siteConfig.contact.email,
 };
 

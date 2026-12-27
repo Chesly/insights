@@ -181,6 +181,41 @@ export default async function BlogPostPage({
       <div className="grid gap-10 lg:grid-cols-[1fr_320px]">
       <div className="min-w-0">
 
+      {/* Visible author and dates */}
+      <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-gold/15 pb-4 text-sm text-navy/70 dark:text-white/70">
+        <span>
+          By{" "}
+          <Link href={authorUrl} className="font-medium text-gold hover:underline">
+            {post.author || siteConfig.owner.name}
+          </Link>
+        </span>
+        <span aria-hidden="true">&middot;</span>
+        <time dateTime={post.publishedDate}>
+          Published{" "}
+          {new Date(post.publishedDate).toLocaleDateString("en-ZA", {
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+          })}
+        </time>
+        <span aria-hidden="true">&middot;</span>
+        {post.modifiedDate && post.modifiedDate > post.publishedDate && (
+          <>
+            <time dateTime={post.modifiedDate}>
+              Updated{" "}
+              {new Date(post.modifiedDate).toLocaleDateString("en-ZA", {
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+              })}
+            </time>
+            <span aria-hidden="true">&middot;</span>
+          </>
+        )}
+        <span>{post.readingTime}</span>
+      </div>
+
+
       {/* AI Summary — a concise, self-contained answer AI search engines can quote/cite directly */}
       {post.aiSummary && (
         <div className="mt-7 border-l-4 border-gold bg-gold/5 p-6">
@@ -333,26 +368,6 @@ export default async function BlogPostPage({
       )}
 
       <SeriesBanner post={post} />
-
-      {/* Byline — moved to the end of the article, right before sharing/author */}
-      <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-gold/10 pt-6 text-sm text-navy/50 dark:text-white/50">
-        <span>
-          By{" "}
-          <Link href={authorUrl} className="font-medium text-gold hover:underline">
-            {post.author || siteConfig.owner.name}
-          </Link>
-        </span>
-        <span aria-hidden="true">&middot;</span>
-        <time dateTime={post.publishedDate}>
-          {new Date(post.publishedDate).toLocaleDateString("en-ZA", {
-            year: "numeric",
-            month: "long",
-            day: "numeric"
-          })}
-        </time>
-        <span aria-hidden="true">&middot;</span>
-        <span>{post.readingTime}</span>
-      </div>
 
       {/* Social Share */}
       <SocialShare

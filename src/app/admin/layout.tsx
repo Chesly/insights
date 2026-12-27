@@ -1,7 +1,10 @@
 export const dynamic = 'force-dynamic'
 
+import type { Metadata } from 'next'
 import Sidebar from '@/components/layout/Sidebar'
 import './admin.css'
+
+export const metadata: Metadata = { robots: { index: false, follow: false } }
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (

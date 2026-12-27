@@ -87,7 +87,7 @@ export default async function AboutPage() {
 
         <section aria-labelledby="related-platforms" className="border-y border-navy/10 py-8 dark:border-white/10">
           <h2 id="related-platforms" className={heading}>How our three platforms work together</h2>
-          <p className={text}>Insights is the knowledge and business-tools publication of Chesly.Tech, the client-facing creative studio of Digitalized Art (Pty) Ltd. Each platform has a distinct purpose, with the same founder and a shared practical approach.</p>
+          <p className={text}>Insights is the knowledge and business-tools publication of Chesly.Tech, the web design, branding and AI solutions brand operated by Digitalized Art (Pty) Ltd. Each platform has a distinct purpose, with the same founder and a shared practical approach.</p>
           <div className="mt-6 grid gap-5 md:grid-cols-2">
             <article className="border border-navy/10 bg-navy/[0.025] p-6 dark:border-white/10 dark:bg-white/5">
               <h3 className="text-lg font-bold text-navy dark:text-white">Digitalized Art (Pty) Ltd</h3>
@@ -96,7 +96,7 @@ export default async function AboutPage() {
             </article>
             <article className="border border-navy/10 bg-navy/[0.025] p-6 dark:border-white/10 dark:bg-white/5">
               <h3 className="text-lg font-bold text-navy dark:text-white">Chesly.Tech — client services</h3>
-              <p className={text}>Chesly.Tech is the studio that works directly with businesses on websites, brand identity and digital solutions in Gauteng and internationally. Insights shares knowledge and tools informed by that practical work.</p>
+              <p className={text}>Chesly.Tech helps businesses build their brands, grow online and work smarter through web design, branding and AI solutions in Gauteng and internationally. Insights shares knowledge and tools informed by that practical work.</p>
               <a href="https://chesly.tech/" className={arrowLink}>Explore Chesly.Tech <span aria-hidden="true">→</span></a>
             </article>
           </div>
