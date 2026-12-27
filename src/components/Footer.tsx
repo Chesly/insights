@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { siteConfig } from "@/lib/siteConfig";
 import SocialLinks from "./SocialLinks";
+import { Mail, Phone, MapPin, Clock, UserRound } from "lucide-react";
 
 export default function Footer({ settings }: { settings?: Record<string, string> }) {
   // Admin > Settings overrides — fall back to siteConfig.ts when unset.
@@ -71,35 +72,29 @@ export default function Footer({ settings }: { settings?: Record<string, string>
                 </Link>
               </li>
             ))}
-            <li>
-              <Link href="/rss.xml" className="transition-colors hover:text-white">
-                RSS Feed
-              </Link>
-            </li>
           </ul>
         </div>
 
         {/* Column 4 — Contact */}
         <div>
           <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-gold">
-            Contact
+            <Link href="/contact" className="hover:text-white">Contact</Link>
           </h3>
-          <ul className="space-y-2 text-sm text-white/60">
-            <li>
-              <a href={`mailto:${contactEmail}`} className="transition-colors hover:text-white">
-                {contactEmail}
-              </a>
+          <ul className="space-y-2.5 text-sm text-white/60">
+            <li className="flex items-center gap-2">
+              <Mail className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+              <a href={`mailto:${contactEmail}`} className="break-all transition-colors hover:text-white">{contactEmail}</a>
             </li>
-            <li>
-              <a
-                href={`tel:${contactPhone.replace(/\s+/g, "")}`}
-                className="transition-colors hover:text-white"
-              >
-                {contactPhone}
-              </a>
+            <li className="flex items-center gap-2">
+              <Phone className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+              <a href={`tel:${contactPhone.replace(/\s+/g, "")}`} className="transition-colors hover:text-white">{contactPhone}</a>
             </li>
-            <li>{contactLocation}</li>
-            <li>{contactHours}</li>
+            <li className="flex items-start gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" /><span>{contactLocation}</span></li>
+            <li className="flex items-start gap-2"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" /><span>{contactHours}</span></li>
+            <li className="flex items-center gap-2">
+              <UserRound className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+              <a href="https://chesly.tech/founder/" className="transition-colors hover:text-white">Meet the founder <span aria-hidden="true">→</span></a>
+            </li>
           </ul>
           <SocialLinks variant="light" className="mt-4 gap-1.5" iconSize="h-8 w-8" settings={settings} />
         </div>
@@ -115,10 +110,15 @@ export default function Footer({ settings }: { settings?: Record<string, string>
             </a>
             {" · Designed and developed by "}{siteConfig.owner.name}
           </p>
-          <nav aria-label="Footer quick links" className="flex items-center gap-3">
-            <Link href="/about" className="hover:text-gold">About Us</Link>
-            <span aria-hidden="true">·</span>
+          <nav aria-label="Footer quick links" className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 lg:justify-end">
             <Link href="/contact" className="hover:text-gold">Contact Us</Link>
+            {siteConfig.footer.legal.map((item) => (
+              <span key={item.href} className="inline-flex items-center gap-3">
+                <span aria-hidden="true">·</span>
+                <Link href={item.href} className="hover:text-gold">{item.label}</Link>
+              </span>
+            ))}
+            <span className="inline-flex items-center gap-3"><span aria-hidden="true">·</span><Link href="/rss.xml" className="hover:text-gold">RSS Feed</Link></span>
           </nav>
         </div>
       </div>

@@ -140,15 +140,11 @@ export const siteConfig = {
       { label: "Business Directory", href: "/business-directory" },
       { label: "Insights", href: "/insights" },
       { label: "Business Tools", href: "/tools" },
-      { label: "Calculators", href: "/calculators" },
-      { label: "Privacy Policy", href: "/privacy" },
-      { label: "Terms of Use", href: "/terms" },
-      { label: "Disclaimer", href: "/disclaimer" },
-      { label: "Contact", href: "/contact" }
+      { label: "Calculators", href: "/calculators" }
     ] satisfies FooterLink[],
     legal: [
       { label: "Privacy Policy", href: "/privacy" },
-      { label: "Terms of Use", href: "/terms" },
+      { label: "Terms", href: "/terms" },
       { label: "Disclaimer", href: "/disclaimer" }
     ] satisfies FooterLink[]
   },
