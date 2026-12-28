@@ -3,12 +3,11 @@ import { useState } from "react";
 
 type Issue = { level: "error" | "warning" | "ok"; text: string };
 const money = (n: number) => new Intl.NumberFormat("en-ZA",{style:"currency",currency:"ZAR"}).format(n);
-const dateString = (d: Date) => d.toISOString().slice(0,10);
 export default function InvoiceChecker() {
  const [f,setF]=useState({po:"",invoice:"",date:"",net:"",vat:"",gross:"",budget:"",receipts:"",submitted:"",email:false,bank:false,tax:false,unique:false,original:false});
  const [result,setResult]=useState<Issue[]|null>(null);
  const update=(k:keyof typeof f,v:string|boolean)=>{setF(s=>({...s,[k]:v}));setResult(null)};
- const input=(key:keyof typeof f,label:string,kind="text",placeholder="")=><label className="block text-sm font-medium">{label}<input className="mt-1 w-full rounded border border-navy/20 bg-white p-3 text-navy" type={kind} placeholder={placeholder} value={String(f[key])} onChange={e=>update(key,e.target.value)}/></label>;
+ const input=(key:keyof typeof f,label:string,kind="text",placeholder="")=><label className="block text-sm font-medium">{label}<input className="mt-1 w-full rounded border border-navy/20 bg-white p-3 text-navy" type={kind} min={kind==="number"?"0":undefined} step={kind==="number"?"0.01":undefined} placeholder={placeholder} value={String(f[key])} onChange={e=>update(key,e.target.value)}/></label>;
  const check=()=>{
   const issues:Issue[]=[];
   const add=(level:Issue["level"],text:string)=>issues.push({level,text});
