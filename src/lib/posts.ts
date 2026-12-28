@@ -159,9 +159,13 @@ export function getPostCategories(post: Post): string[] {
 }
 
 export async function getRelatedPosts(post: Post, limit = 3): Promise<Post[]> {
+  const supabase = createPublicClient();
+  const { data: editorial } = await supabase.from('posts').select('related_post_ids').eq('id', post.id).maybeSingle();
+  const curatedIds: string[] = Array.isArray(editorial?.related_post_ids) ? editorial.related_post_ids : [];
   const all = await getAllPosts(false, ["insights", "coffee", "how-to"]);
+  const curated = curatedIds.map(id => all.find(p=>p.id===id)).filter((p):p is Post=>!!p && p.slug!==post.slug).slice(0,limit);
   const scored = all
-    .filter((p) => p.slug !== post.slug)
+    .filter((p) => p.slug !== post.slug && !curated.some(c=>c.id===p.id))
     .map((p) => {
       const sharedTags = p.tags.filter((t) => post.tags.includes(t)).length;
       const postCats = getPostCategories(post);
@@ -172,7 +176,7 @@ export async function getRelatedPosts(post: Post, limit = 3): Promise<Post[]> {
     .filter((s) => s.score > 0)
     .sort((a, b) => b.score - a.score);
 
-  return scored.slice(0, limit).map((s) => s.post);
+  return [...curated, ...scored.slice(0, Math.max(0,limit-curated.length)).map((s) => s.post)];
 }
 
 export async function getAllCategories(
