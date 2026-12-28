@@ -68,7 +68,7 @@ export default async function CalculatorsHubPage() {
 
       <div className="container-page py-4 sm:py-5">
         <DirectoryIntro title="Choose the right calculator for your business">Preparing a government tender? Start with the tender bid and preference points calculators. Planning cash flow? Use the VAT, loan repayment or retention calculators. If you are applying for business funding, start with funding readiness. Results are planning estimates; check the applicable tender documents, tax rules and lender terms before making decisions.</DirectoryIntro>
-        <div className="mb-5 border border-gold/20 p-4 text-sm leading-relaxed"><h2 className="font-semibold text-navy dark:text-white">How do I calculate business tax in South Africa?</h2><p className="mt-2">Start with taxable income, not total sales. Apply the tax rules for your business structure and year of assessment. Companies and qualifying Small Business Corporations use different rates; sole traders are taxed in their individual capacity. Estimate company income tax with the <Link href="/calculators/business-tax-calculator" className="font-semibold text-gold hover:underline">business tax calculator</Link>, or use the <Link href="/calculators/vat-calculator" className="font-semibold text-gold hover:underline">VAT calculator</Link> for a VAT-inclusive or exclusive price.</p></div>
+
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {CALCULATORS.map((c) => (
             <Link
