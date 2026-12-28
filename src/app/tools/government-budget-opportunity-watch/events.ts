@@ -17,7 +17,7 @@ export const budgetEvents = [
   {
     "date": "2027-02-22",
     "title": "State of the Province Addresses begin",
-    "status": "indicative"
+    "status": "scheduled"
   },
   {
     "date": "2027-02-24",
