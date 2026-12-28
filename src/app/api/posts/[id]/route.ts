@@ -74,6 +74,14 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     return NextResponse.json({ error: 'The article body is empty. Reload the editor before saving to protect the existing content.' }, { status: 400 })
   }
 
+  // Validate an explicitly edited publication date. Scheduled release remains separate.
+  if (postData.published_at) {
+    const requestedDate = new Date(postData.published_at)
+    if (!Number.isFinite(requestedDate.getTime()) || requestedDate.getTime() > Date.now()) {
+      return NextResponse.json({ error: 'Publication date must be valid and not in the future. Use scheduling for future releases.' }, { status: 400 })
+    }
+    postData.published_at = requestedDate.toISOString()
+  }
   // Auto set published_at
   if (postData.status === 'published' && !postData.published_at) {
     postData.published_at = previousPost?.published_at || new Date().toISOString()
