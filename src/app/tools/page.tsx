@@ -47,31 +47,6 @@ export default async function DownloadsPage() {
           // masonry look — see PRODUCT_CARD in ProductsTeaser too if this
           // ever needs to be shared.
           <div className="grid items-stretch gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
-            <Link href="/tools/gauteng-government-invoice-guide" className="group flex flex-col">
-              <h2 className="line-clamp-2 min-h-[2.75rem] font-semibold leading-snug text-navy group-hover:text-gold dark:text-white">Gauteng Government Invoice Submission Guide</h2>
-              <div className="relative mt-3 aspect-[68/35] overflow-hidden bg-navy">
-                <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-navy via-[#213b64] to-[#86651c]">
-                  <div className="flex items-center gap-3 border border-gold/60 bg-navy/60 px-5 py-3 text-white">
-                    <span aria-hidden="true" className="text-4xl">🧾</span>
-                    <div><span className="block text-xs font-bold uppercase tracking-widest text-gold">Gauteng IMS</span><span className="block text-sm font-semibold">Invoice Guide</span></div>
-                  </div>
-                </div>
-                <span className="absolute left-2 top-2 bg-green-50 px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-green-700">Free</span>
-              </div>
-              <p className="mt-3 line-clamp-3 min-h-[4rem] text-sm leading-relaxed text-navy/60 dark:text-white/60">Free PDF and PowerPoint training materials to help Gauteng government suppliers prepare, submit and track invoices.</p>
-              <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-gold">View Free Guide <span aria-hidden="true">→</span></span>
-            </Link>
-            <Link href="/tools/government-budget-opportunity-watch" className="group flex flex-col">
-              <h2 className="line-clamp-2 min-h-[2.75rem] font-semibold leading-snug text-navy group-hover:text-gold dark:text-white">2027 Government Budget &amp; Opportunity Watch</h2>
-              <div className="relative mt-3 aspect-[68/35] overflow-hidden bg-navy">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="https://ik.imagekit.io/mkvu8hdr5/images/South_African_government_procurement_office_-e-stHMozS.jpg" alt="South African government procurement office" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                <div className="pointer-events-none absolute inset-0 bg-navy/25" />
-                <span className="absolute left-2 top-2 bg-green-50 px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-green-700">Free</span>
-              </div>
-              <p className="mt-3 line-clamp-3 min-h-[4rem] text-sm leading-relaxed text-navy/60 dark:text-white/60">Follow key 2027 Budget dates, download the free calendar and research South African government spending opportunities.</p>
-              <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-gold">View Free Calendar <span aria-hidden="true">→</span></span>
-            </Link>
             {downloads.map((item) => {
               const p = pricing(item);
               return (
