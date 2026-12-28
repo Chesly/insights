@@ -35,7 +35,7 @@ export async function generateMetadata({
   return {
     title: title.length + " | Chesly.Tech Insights".length > 70 ? { absolute: title } : title,
     description: item.metaDescription || item.description,
-    alternates: { canonical: `${siteConfig.url}/tools/${item.slug}` },
+    alternates: { canonical: item.slug === "government-budget-opportunity-watch-2027" ? `${siteConfig.url}/tools/government-budget-opportunity-watch` : `${siteConfig.url}/tools/${item.slug}` },
   };
 }
 
@@ -153,6 +153,13 @@ export default async function DownloadDetailPage({
         </aside>
       </div>
 
+      {item.slug === "government-budget-opportunity-watch-2027" && (
+        <div className="container-page pb-4">
+          <Link href="/tools/government-budget-opportunity-watch" className="inline-block border border-gold px-4 py-3 font-semibold text-gold">
+            View the live budget calendar, dates and .ics download →
+          </Link>
+        </div>
+      )}
       <div className="container-page pb-4">
         {/* What's Included — only for bundle products (multiple files) */}
         {item.bundleFiles.length > 0 && (
