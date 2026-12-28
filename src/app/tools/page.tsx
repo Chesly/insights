@@ -27,7 +27,26 @@ export default async function DownloadsPage() {
       />
       <div className="container-page py-4 sm:py-5">
         <DirectoryIntro title="Find the right business tool">Prepare quotations, organise financial records, manage stock and track business running costs with practical South African templates. Compare free and paid products below. For quick figures, use the free calculators before downloading a toolkit.</DirectoryIntro>
-          <div className="mb-6 grid items-stretch gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mb-4 flex flex-wrap gap-3">
+            <Link href="/business-directory" className="border border-gold/30 px-3 py-2 text-sm font-semibold text-gold">Business Directory — terms and documents</Link>
+            <Link href="/calculators" className="border border-gold/30 px-3 py-2 text-sm font-semibold text-gold">Free business calculators</Link>
+            <Link href="/business-resources/tender-preparation-tools-south-africa" className="border border-gold/30 px-3 py-2 text-sm font-semibold text-gold">Tender preparation tools</Link>
+            <Link href="/business-resources/small-business-bookkeeping-tools-south-africa" className="border border-gold/30 px-3 py-2 text-sm font-semibold text-gold">Bookkeeping and payroll tools</Link>
+          </div>
+        {downloads.length === 0 ? (
+          <p className="text-center text-navy/50 dark:text-white/50">
+            No tools published yet — check back soon.
+          </p>
+        ) : (
+          // Card order is deliberate: title first, then the standardized
+          // featured photo (with the price/tier badge overlaid on it, not
+          // competing for space above it), then description, then CTA.
+          // line-clamp + min-height on title/description keep every card
+          // the same height regardless of actual copy length, so a 4-up
+          // grid stays uncluttered instead of degrading into a ragged
+          // masonry look — see PRODUCT_CARD in ProductsTeaser too if this
+          // ever needs to be shared.
+          <div className="grid items-stretch gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
             <Link href="/tools/gauteng-government-invoice-guide" className="group flex flex-col">
               <h2 className="line-clamp-2 min-h-[2.75rem] font-semibold leading-snug text-navy group-hover:text-gold dark:text-white">Gauteng Government Invoice Submission Guide</h2>
               <div className="relative mt-3 aspect-[68/35] overflow-hidden bg-navy">
@@ -53,27 +72,6 @@ export default async function DownloadsPage() {
               <p className="mt-3 line-clamp-3 min-h-[4rem] text-sm leading-relaxed text-navy/60 dark:text-white/60">Follow key 2027 Budget dates, download the free calendar and research South African government spending opportunities.</p>
               <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-gold">View Free Calendar <span aria-hidden="true">→</span></span>
             </Link>
-          </div>
-          <div className="mb-4 flex flex-wrap gap-3">
-            <Link href="/business-directory" className="border border-gold/30 px-3 py-2 text-sm font-semibold text-gold">Business Directory — terms and documents</Link>
-            <Link href="/calculators" className="border border-gold/30 px-3 py-2 text-sm font-semibold text-gold">Free business calculators</Link>
-            <Link href="/business-resources/tender-preparation-tools-south-africa" className="border border-gold/30 px-3 py-2 text-sm font-semibold text-gold">Tender preparation tools</Link>
-            <Link href="/business-resources/small-business-bookkeeping-tools-south-africa" className="border border-gold/30 px-3 py-2 text-sm font-semibold text-gold">Bookkeeping and payroll tools</Link>
-          </div>
-        {downloads.length === 0 ? (
-          <p className="text-center text-navy/50 dark:text-white/50">
-            No tools published yet — check back soon.
-          </p>
-        ) : (
-          // Card order is deliberate: title first, then the standardized
-          // featured photo (with the price/tier badge overlaid on it, not
-          // competing for space above it), then description, then CTA.
-          // line-clamp + min-height on title/description keep every card
-          // the same height regardless of actual copy length, so a 4-up
-          // grid stays uncluttered instead of degrading into a ragged
-          // masonry look — see PRODUCT_CARD in ProductsTeaser too if this
-          // ever needs to be shared.
-          <div className="grid items-stretch gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
             {downloads.map((item) => {
               const p = pricing(item);
               return (
