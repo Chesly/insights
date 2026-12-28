@@ -27,6 +27,7 @@ export default async function DownloadsPage() {
       />
       <div className="container-page py-4 sm:py-5">
         <DirectoryIntro title="Find the right business tool">Prepare quotations, organise financial records, manage stock and track business running costs with practical South African templates. Compare free and paid products below. For quick figures, use the free calculators before downloading a toolkit.</DirectoryIntro>
+          <div className="mb-5 border border-gold/40 bg-gold/5 p-5"><p className="text-xs font-bold uppercase tracking-wide text-gold">New • Free supplier training resource</p><h2 className="mt-2 text-lg font-bold text-navy dark:text-white">Gauteng Government Invoice Submission Guide</h2><p className="mt-2 text-sm text-navy/70 dark:text-white/70">Free PDF and PowerPoint training materials to help government suppliers prepare, submit and track invoices.</p><div className="mt-3 flex flex-wrap gap-3"><Link className="font-bold text-gold underline" href="/tools/gauteng-government-invoice-guide">Get the free training pack</Link><Link className="font-bold text-gold underline" href="/calculators/gauteng-invoice-checker">Use the free invoice checker</Link></div></div>
           <div className="mb-4 flex flex-wrap gap-3">
             <Link href="/business-directory" className="border border-gold/30 px-3 py-2 text-sm font-semibold text-gold">Business Directory — terms and documents</Link>
             <Link href="/calculators" className="border border-gold/30 px-3 py-2 text-sm font-semibold text-gold">Free business calculators</Link>
