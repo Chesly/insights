@@ -26,6 +26,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteConfig.url}/coffee`, changeFrequency: "daily", priority: 0.8 },
     { url: `${siteConfig.url}/insights`, changeFrequency: "daily", priority: 0.9 },
     { url: `${siteConfig.url}/how-to`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteConfig.url}/how-to/how-to-submit-gauteng-government-invoice-online`, lastModified: "2026-12-28", changeFrequency: "monthly", priority: 0.7 },
+    { url: `${siteConfig.url}/tools/government-budget-opportunity-watch`, lastModified: "2026-12-28", changeFrequency: "weekly", priority: 0.8 },
     { url: siteConfig.url + DIRECTORY_PATH, changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteConfig.url}/tools`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${siteConfig.url}/calculators`, changeFrequency: "monthly", priority: 0.6 },
@@ -67,7 +69,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8
   }));
 
-  const toolRoutes: MetadataRoute.Sitemap = downloads.map((d) => ({
+  // The CMS Budget Watch product declares the interactive calendar as canonical.
+  const toolRoutes: MetadataRoute.Sitemap = downloads.filter((d) => d.slug !== "government-budget-opportunity-watch-2027").map((d) => ({
     url: `${siteConfig.url}/tools/${d.slug}`,
     changeFrequency: "monthly",
     priority: 0.7
