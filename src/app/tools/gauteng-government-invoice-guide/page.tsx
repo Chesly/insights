@@ -6,13 +6,13 @@ import { siteConfig } from "@/lib/siteConfig";
 export const metadata:Metadata={
  title:"Free Gauteng Government Invoice Guide – PDF & PowerPoint",
  description:"Download a free Gauteng Invoice Management System training guide in PDF or PowerPoint format. Learn how to register, submit, check and track invoices.",
- alternates:{canonical:`${siteConfig.url}/tools/gauteng-government-invoice-guide`}
+ alternates:{canonical:`${siteConfig.url}/tools/gauteng-government-invoice-submission-guide`}
 };
 const pdf="https://ik.imagekit.io/mkvu8hdr5/insights/Gauteng_Invoice_Guide.pdf";
 const ppt="https://ik.imagekit.io/mkvu8hdr5/insights/Gauteng_Invoice_Guide.pptx";
 export default function Page(){return <main>
  <PageHero title="Free Gauteng Government Invoice Training Guide" subtitle="Download our independently prepared, practical Gauteng IMS submission guide. Choose PDF or editable PowerPoint — both free." breadcrumbs={[{label:"Home",href:"/"},{label:"Business Tools",href:"/tools"},{label:"Invoice Guide"}]}/>
- <div className="container-page py-10">
+ <div className="container-page py-10"><p className="mb-6 text-sm">For the full guide, features and frequently asked questions, <Link href="/tools/gauteng-government-invoice-submission-guide" className="font-semibold text-gold underline">visit the main Gauteng Invoice Guide page</Link>.</p>
  <div className="grid gap-5 sm:grid-cols-2">
  <a href={pdf} target="_blank" rel="noopener noreferrer" className="block border border-gold/30 p-7 hover:border-gold"><span className="text-3xl">📄</span><h2 className="mt-3 text-xl font-bold">Download the PDF guide</h2><p className="mt-2 text-sm">Read, save or print the step-by-step training slides. No registration or payment.</p><span className="mt-5 inline-block bg-gold px-4 py-3 font-bold text-navy">Open free PDF</span></a>
  <a href={ppt} target="_blank" rel="noopener noreferrer" className="block border border-gold/30 p-7 hover:border-gold"><span className="text-3xl">📊</span><h2 className="mt-3 text-xl font-bold">Download the PowerPoint</h2><p className="mt-2 text-sm">Use the presentation for your own learning or internal supplier training.</p><span className="mt-5 inline-block bg-gold px-4 py-3 font-bold text-navy">Get free PowerPoint</span></a>
