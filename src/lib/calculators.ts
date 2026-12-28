@@ -14,7 +14,7 @@ export interface CalculatorMeta {
 }
 
 export const CALCULATORS: CalculatorMeta[] = [
-  {slug:"gauteng-invoice-checker",icon:"🧾",title:"Gauteng Government Invoice Checker",cardTitle:"Gauteng Invoice Checker (Free)",description:"Check invoice numbers, purchase orders, dates, VAT, totals and goods receipts before Gauteng IMS submission."},
+  {slug:"gauteng-invoice-checker",image:"https://ik.imagekit.io/mkvu8hdr5/insights/business-tax-calculator.jpg",icon:"🧾",title:"Gauteng Government Invoice Checker",cardTitle:"Gauteng Invoice Checker (Free)",description:"Check invoice numbers, purchase orders, dates, VAT, totals and goods receipts before Gauteng IMS submission."},
   {slug:"business-tax-calculator",
     image: "https://ik.imagekit.io/mkvu8hdr5/insights/business-tax-calculator.jpg",icon:"🧾",title:"South African Business Tax Calculator 2026/27",cardTitle:"Business Tax Calculator (Company & SBC)",description:"Estimate company income tax on taxable income using standard corporate or qualifying Small Business Corporation rates for 2026/27."},
   {slug:"reseller-profit-calculator",
