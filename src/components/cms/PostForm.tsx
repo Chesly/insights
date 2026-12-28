@@ -99,6 +99,8 @@ export default function PostForm({ post, categories }: Props) {
   const [allowComments, setAllowComments] = useState((post as { allow_comments?: boolean })?.allow_comments ?? true)
   const [scheduledAt, setScheduledAt] = useState(toDatetimeLocalInput(post?.scheduled_at))
   const [publishedAt, setPublishedAt] = useState(toDatetimeLocalInput(post?.published_at))
+  const originalPublishedAt = toDatetimeLocalInput(post?.published_at)
+  const publicationDateChanged = publishedAt !== originalPublishedAt
   // SEO
   const [seoTitle, setSeoTitle] = useState(post?.seo_title || '')
   const [metaDesc, setMetaDesc] = useState(post?.meta_description || '')
@@ -183,6 +185,9 @@ export default function PostForm({ post, categories }: Props) {
 
   const save = async (overrideStatus?: Post['status']) => {
     if (!title.trim()) { setError('Title is required'); return }
+    if (publishedAt && (Number.isNaN(new Date(publishedAt).getTime()) || new Date(publishedAt).getTime() > Date.now())) {
+      setError('Publication date must be valid and cannot be in the future. Use Schedule Publish for future releases.'); return
+    }
     if (faq.some(f => !f.question.trim() || !f.answer.trim())) {
       setError('Every FAQ needs both a question and an answer.'); return
     }
@@ -539,7 +544,13 @@ export default function PostForm({ post, categories }: Props) {
           <div style={{ marginBottom:12 }}>
             <label htmlFor="post-published-at" style={{ fontSize:12, fontWeight:600, color:'#64748b', display:'block', marginBottom:4 }}>Publication date &amp; time</label>
             <input id="post-published-at" className="cms-input" type="datetime-local" value={publishedAt} onChange={e=>setPublishedAt(e.target.value)} />
-            <p style={{ fontSize:11, color:'#64748b', marginTop:5 }}>Leave blank to use the first publication time. Set an earlier date only for content genuinely published then or migrated from an earlier publication.</p>
+            <div style={{ display:'flex', alignItems:'center', gap:8, flexWrap:'wrap', marginTop:7 }}>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={()=>setPublishedAt(toDatetimeLocalInput(new Date().toISOString()))}>Set to now</button>
+              {post?.published_at && <button type="button" className="btn btn-ghost btn-sm" onClick={()=>setPublishedAt(originalPublishedAt)}>Restore original</button>}
+              <button type="button" className="btn btn-ghost btn-sm" onClick={()=>setPublishedAt('')}>Automatic</button>
+            </div>
+            <p style={{ fontSize:11, color:'#64748b', marginTop:5 }}>Uses your device's local time. Leave blank to preserve an existing publication date, or use the first publication time for new posts. Future releases belong in Schedule Publish.</p>
+            {publicationDateChanged && <p role="status" style={{ fontSize:11, color:'#92400e', marginTop:5 }}>Publication date edited. This changes the date readers and search engines may see; use historical dates only when accurate.</p>}
           </div>
           {/* Read time */}
           <div style={{ display:'flex', justifyContent:'space-between', padding:'8px 0', borderTop:'1px solid #f1f5f9', fontSize:12, color:'#64748b' }}>
@@ -638,6 +649,7 @@ export default function PostForm({ post, categories }: Props) {
               ['Views', (post.view_count||0).toLocaleString()],
               ['Created', new Date(post.created_at).toLocaleDateString('en-ZA',{day:'numeric',month:'short',year:'numeric'})],
               ['Updated', new Date(post.updated_at).toLocaleDateString('en-ZA',{day:'numeric',month:'short',year:'numeric'})],
+              ...(post.published_at ? [['Published', new Date(post.published_at).toLocaleDateString('en-ZA',{day:'numeric',month:'short',year:'numeric'})]] : []),
             ].map(([k,v])=>(
               <div key={k} style={{ display:'flex', justifyContent:'space-between', padding:'6px 0', borderBottom:'1px solid #f8fafc', fontSize:12 }}>
                 <span style={{ color:'#94a3b8' }}>{k}</span>
