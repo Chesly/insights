@@ -27,8 +27,33 @@ export default async function DownloadsPage() {
       />
       <div className="container-page py-4 sm:py-5">
         <DirectoryIntro title="Find the right business tool">Prepare quotations, organise financial records, manage stock and track business running costs with practical South African templates. Compare free and paid products below. For quick figures, use the free calculators before downloading a toolkit.</DirectoryIntro>
-          <div className="mb-5 border border-gold/40 bg-gold/5 p-5"><p className="text-xs font-bold uppercase tracking-wide text-gold">New • Free supplier training resource</p><h2 className="mt-2 text-lg font-bold text-navy dark:text-white">Gauteng Government Invoice Submission Guide</h2><p className="mt-2 text-sm text-navy/70 dark:text-white/70">Free PDF and PowerPoint training materials to help government suppliers prepare, submit and track invoices.</p><div className="mt-3 flex flex-wrap gap-3"><Link className="font-bold text-gold underline" href="/tools/gauteng-government-invoice-guide">Get the free training pack</Link><Link className="font-bold text-gold underline" href="/calculators/gauteng-invoice-checker">Use the free invoice checker</Link></div></div>
-          <Link href="/tools/government-budget-opportunity-watch" className="mb-5 block border border-gold/30 bg-gold/5 p-5"><p className="text-xs font-bold uppercase tracking-wide text-gold">New • Free 2027 business intelligence resource</p><h2 className="mt-2 text-lg font-bold text-navy dark:text-white">Government Budget & Opportunity Watch</h2><div className="mt-3 aspect-[68/17] overflow-hidden"><img src="https://ik.imagekit.io/mkvu8hdr5/images/South_African_government_procurement_office_-e-stHMozS.jpg" alt="South African government procurement and business research" className="h-full w-full object-cover" /></div><p className="mt-3 text-sm text-navy/70 dark:text-white/70">Track key 2027 Budget dates, download a calendar and explore how small businesses can investigate public spending priorities.</p><span className="mt-3 inline-block font-bold text-gold underline">Explore the free calendar and guides</span></Link>
+          <div className="mb-6 grid items-stretch gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+            <Link href="/tools/gauteng-government-invoice-guide" className="group flex flex-col">
+              <h2 className="line-clamp-2 min-h-[2.75rem] font-semibold leading-snug text-navy group-hover:text-gold dark:text-white">Gauteng Government Invoice Submission Guide</h2>
+              <div className="relative mt-3 aspect-[68/35] overflow-hidden bg-navy">
+                <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-navy via-[#213b64] to-[#86651c]">
+                  <div className="flex items-center gap-3 border border-gold/60 bg-navy/60 px-5 py-3 text-white">
+                    <span aria-hidden="true" className="text-4xl">🧾</span>
+                    <div><span className="block text-xs font-bold uppercase tracking-widest text-gold">Gauteng IMS</span><span className="block text-sm font-semibold">Invoice Guide</span></div>
+                  </div>
+                </div>
+                <span className="absolute left-2 top-2 bg-green-50 px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-green-700">Free</span>
+              </div>
+              <p className="mt-3 line-clamp-3 min-h-[4rem] text-sm leading-relaxed text-navy/60 dark:text-white/60">Free PDF and PowerPoint training materials to help Gauteng government suppliers prepare, submit and track invoices.</p>
+              <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-gold">View Free Guide <span aria-hidden="true">→</span></span>
+            </Link>
+            <Link href="/tools/government-budget-opportunity-watch" className="group flex flex-col">
+              <h2 className="line-clamp-2 min-h-[2.75rem] font-semibold leading-snug text-navy group-hover:text-gold dark:text-white">2027 Government Budget &amp; Opportunity Watch</h2>
+              <div className="relative mt-3 aspect-[68/35] overflow-hidden bg-navy">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="https://ik.imagekit.io/mkvu8hdr5/images/South_African_government_procurement_office_-e-stHMozS.jpg" alt="South African government procurement office" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <div className="pointer-events-none absolute inset-0 bg-navy/25" />
+                <span className="absolute left-2 top-2 bg-green-50 px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-green-700">Free</span>
+              </div>
+              <p className="mt-3 line-clamp-3 min-h-[4rem] text-sm leading-relaxed text-navy/60 dark:text-white/60">Follow key 2027 Budget dates, download the free calendar and research South African government spending opportunities.</p>
+              <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-gold">View Free Calendar <span aria-hidden="true">→</span></span>
+            </Link>
+          </div>
           <div className="mb-4 flex flex-wrap gap-3">
             <Link href="/business-directory" className="border border-gold/30 px-3 py-2 text-sm font-semibold text-gold">Business Directory — terms and documents</Link>
             <Link href="/calculators" className="border border-gold/30 px-3 py-2 text-sm font-semibold text-gold">Free business calculators</Link>
