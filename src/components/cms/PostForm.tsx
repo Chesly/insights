@@ -111,6 +111,8 @@ export default function PostForm({ post, categories }: Props) {
   const [relatedDownloadIds, setRelatedDownloadIds] = useState<string[]>(
     (post as unknown as { related_download_ids?: string[] })?.related_download_ids || []
   )
+  const [relatedPostIds, setRelatedPostIds] = useState<string[]>((post as unknown as { related_post_ids?: string[] })?.related_post_ids || [])
+  const [postOptions, setPostOptions] = useState<{ id: string; title: string }[]>([])
   const [downloadsList, setDownloadsList] = useState<{ id: string; name: string }[]>([])
 
   // Inserts a real link into an FAQ answer at the cursor — nobody should
@@ -147,6 +149,7 @@ export default function PostForm({ post, categories }: Props) {
   }, [title])
 
   useEffect(() => {
+    fetch('/api/posts?limit=500').then(r=>r.json()).then(j=>setPostOptions((j.data||[]).filter((p:{id:string})=>p.id!==post?.id).map((p:{id:string;title:string})=>({id:p.id,title:p.title})))).catch(()=>{})
     fetch('/api/series').then(r=>r.json()).then(j=>setSeriesList(j.data||[])).catch(()=>{})
     fetch('/api/downloads').then(r=>r.json()).then(j=>setDownloadsList((j.data||[]).map((d:{id:string,name:string})=>({id:d.id,name:d.name})))).catch(()=>{})
   }, [])
@@ -181,7 +184,8 @@ export default function PostForm({ post, categories }: Props) {
     // the form, so saving a post before it exists in the database
     // shouldn't break every other field on the form.
     ...(relatedDownloadIds.length > 0 ? { related_download_ids: relatedDownloadIds } : {}),
-  }), [title,slug,excerpt,body,bodyJson,featuredImage,imageCaption,categoryIds,section,seriesAssignments,tags,status,featured,trending,popular,allowComments,seoTitle,metaDesc,ogImage,canonical,scheduledAt,publishedAt,readTime,faq,relatedDownloadIds])
+    related_post_ids: relatedPostIds,
+  }), [title,slug,excerpt,body,bodyJson,featuredImage,imageCaption,categoryIds,section,seriesAssignments,tags,status,featured,trending,popular,allowComments,seoTitle,metaDesc,ogImage,canonical,scheduledAt,publishedAt,readTime,faq,relatedDownloadIds,relatedPostIds])
 
   const save = async (overrideStatus?: Post['status']) => {
     if (!title.trim()) { setError('Title is required'); return }
