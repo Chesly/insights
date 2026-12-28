@@ -45,6 +45,10 @@ export async function POST(req: NextRequest) {
   const body = await req.json()
   const slug = body.slug || generateSlug(body.title)
   const readTime = estimateReadTime(body.body || '')
+  const suppliedPublishedAt = body.published_at ? new Date(body.published_at) : null
+  if (suppliedPublishedAt && (!Number.isFinite(suppliedPublishedAt.getTime()) || suppliedPublishedAt.getTime() > Date.now())) {
+    return NextResponse.json({ error: 'Publication date must be a valid date that is not in the future. Use scheduling for future releases.' }, { status: 400 })
+  }
 
   // Handle tags separately
   const tagNames: string[] = body.tags || []
@@ -79,7 +83,7 @@ export async function POST(req: NextRequest) {
       meta_description: body.meta_description,
       og_image: body.og_image,
       canonical_url: body.canonical_url,
-      published_at: body.status === 'published' ? new Date().toISOString() : null,
+      published_at: body.status === 'published' ? (suppliedPublishedAt?.toISOString() || new Date().toISOString()) : null,
       scheduled_at: body.scheduled_at || null,
       read_time: readTime,
       faq: body.faq || [],
