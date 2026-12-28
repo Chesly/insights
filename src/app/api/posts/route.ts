@@ -87,6 +87,7 @@ export async function POST(req: NextRequest) {
       scheduled_at: body.scheduled_at || null,
       read_time: readTime,
       faq: body.faq || [],
+      related_post_ids: Array.isArray(body.related_post_ids) ? body.related_post_ids.filter((id:unknown)=>typeof id==='string' && /^[0-9a-f-]{36}$/i.test(id)) : [],
     })
     .select()
     .single()
