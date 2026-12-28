@@ -98,6 +98,7 @@ export default function PostForm({ post, categories }: Props) {
   const [popular, setPopular] = useState(post?.popular || false)
   const [allowComments, setAllowComments] = useState((post as { allow_comments?: boolean })?.allow_comments ?? true)
   const [scheduledAt, setScheduledAt] = useState(toDatetimeLocalInput(post?.scheduled_at))
+  const [publishedAt, setPublishedAt] = useState(toDatetimeLocalInput(post?.published_at))
   // SEO
   const [seoTitle, setSeoTitle] = useState(post?.seo_title || '')
   const [metaDesc, setMetaDesc] = useState(post?.meta_description || '')
@@ -171,13 +172,14 @@ export default function PostForm({ post, categories }: Props) {
     og_image: ogImage || featuredImage,
     canonical_url: canonical,
     scheduled_at: fromDatetimeLocalInput(scheduledAt),
+    published_at: fromDatetimeLocalInput(publishedAt),
     read_time: readTime,
     faq,
     // Only sent when non-empty — this column is newer than the rest of
     // the form, so saving a post before it exists in the database
     // shouldn't break every other field on the form.
     ...(relatedDownloadIds.length > 0 ? { related_download_ids: relatedDownloadIds } : {}),
-  }), [title,slug,excerpt,body,bodyJson,featuredImage,imageCaption,categoryIds,section,seriesAssignments,tags,status,featured,trending,popular,allowComments,seoTitle,metaDesc,ogImage,canonical,scheduledAt,readTime,faq,relatedDownloadIds])
+  }), [title,slug,excerpt,body,bodyJson,featuredImage,imageCaption,categoryIds,section,seriesAssignments,tags,status,featured,trending,popular,allowComments,seoTitle,metaDesc,ogImage,canonical,scheduledAt,publishedAt,readTime,faq,relatedDownloadIds])
 
   const save = async (overrideStatus?: Post['status']) => {
     if (!title.trim()) { setError('Title is required'); return }
@@ -533,6 +535,12 @@ export default function PostForm({ post, categories }: Props) {
             </select>
           </div>
 
+          {/* Publication date is distinct from the scheduled release date. */}
+          <div style={{ marginBottom:12 }}>
+            <label htmlFor="post-published-at" style={{ fontSize:12, fontWeight:600, color:'#64748b', display:'block', marginBottom:4 }}>Publication date &amp; time</label>
+            <input id="post-published-at" className="cms-input" type="datetime-local" value={publishedAt} onChange={e=>setPublishedAt(e.target.value)} />
+            <p style={{ fontSize:11, color:'#64748b', marginTop:5 }}>Leave blank to use the first publication time. Set an earlier date only for content genuinely published then or migrated from an earlier publication.</p>
+          </div>
           {/* Read time */}
           <div style={{ display:'flex', justifyContent:'space-between', padding:'8px 0', borderTop:'1px solid #f1f5f9', fontSize:12, color:'#64748b' }}>
             <span>Read time</span>
