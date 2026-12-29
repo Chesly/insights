@@ -93,13 +93,33 @@ const fetchPostsRaw = unstable_cache(async (
   sections: ("insights" | "coffee" | "how-to")[]
 ): Promise<Post[]> => {
   const supabase = createPublicClient();
-  let query = supabase.from("posts_with_categories").select("*").order("published_at", { ascending: false });
-  if (!includeDrafts) query = query.eq("status", "published");
-  query = query.in("section", sections);
-  const { data, error } = await query;
-  if (error || !data) return [];
-  return data.map(rowToPost);
-}, ["public-posts-v4"], { revalidate: 21600, tags: ["posts"] });
+  // Fetch smaller batches so a growing archive cannot time out as one
+  // large response. Retry transient errors, never cache a failed fetch as
+  // an empty (or partially loaded) archive.
+  const pageSize = 50;
+  const posts: Post[] = [];
+  for (let offset = 0; ; offset += pageSize) {
+    let page: Post[] | undefined;
+    let lastError = "No data returned";
+    for (let attempt = 0; attempt < 3; attempt++) {
+      let query = supabase.from("posts_with_categories").select("*")
+        .order("published_at", { ascending: false })
+        .order("id", { ascending: true });
+      if (!includeDrafts) query = query.eq("status", "published");
+      const { data, error } = await query.in("section", sections)
+        .range(offset, offset + pageSize - 1);
+      if (!error && data) {
+        page = data.map(rowToPost);
+        break;
+      }
+      lastError = error?.message || "No data returned";
+      if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 500 * (attempt + 1)));
+    }
+    if (!page) throw new Error(`Unable to load published articles (offset ${offset}): ${lastError}`);
+    posts.push(...page);
+    if (page.length < pageSize) return posts;
+  }
+}, ["public-posts-v5"], { revalidate: 21600, tags: ["posts"] });
 
 export async function getAllPosts(
   includeDrafts = false,
