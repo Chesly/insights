@@ -4,7 +4,7 @@ export type Banned = "electronics" | "fragile" | "liquid";
 export interface Service {
   id: string; group: string; courier: string; service: string; size: string;
   to: "collect" | "door"; fit: "box" | "bag" | "weight"; dims: number[] | null;
-  maxKg: number | null; priceCents: number; includedKg?: number; extraKgCents?: number;
+  maxKg: number | null; priceCents: number; includedKg?: number; extraKgCents?: number; volumetricDivisor?: number;
   days: string; source: string; official: boolean; checked: string;
   banned: string[]; note: string; surcharge?: boolean; cover?: string;
 }
@@ -23,9 +23,13 @@ export interface Blocked { courier: string; service: string; reason: string }
 const sorted = (values: number[]) => [...values].sort((a, b) => a - b);
 const cm = (n: number) => String(Math.round(n * 10) / 10);
 
+export function billableWeight(s: Service, p: Parcel) {
+  return s.volumetricDivisor ? Math.max(p.weight, p.length * p.width * p.height / s.volumetricDivisor) : p.weight;
+}
+
 /** Returns null when the parcel fits, otherwise why it does not. */
 export function misfit(s: Service, p: Parcel): string | null {
-  if (s.maxKg !== null && p.weight > s.maxKg) return `Over the ${s.maxKg} kg limit`;
+  if (s.maxKg !== null && billableWeight(s, p) > s.maxKg) return `Over the ${s.maxKg} kg ${s.volumetricDivisor ? "actual or volumetric " : ""}limit`;
   const item = sorted([p.length, p.width, p.height]);
   if (s.fit === "box" && s.dims) {
     const box = sorted(s.dims);
@@ -73,7 +77,7 @@ export function findOptions(services: Service[], p: Parcel, itemValue: number) {
     if (!fits) { fail(misfit(bySize[bySize.length - 1], p)!); continue; }
 
     let priceCents = fits.priceCents;
-    if (fits.includedKg && fits.extraKgCents) priceCents += Math.max(0, Math.ceil(p.weight - fits.includedKg)) * fits.extraKgCents;
+    if (fits.includedKg && fits.extraKgCents) priceCents += Math.max(0, Math.ceil(billableWeight(fits, p) - fits.includedKg)) * fits.extraKgCents;
     const cover = insurance(fits, itemValue);
     const warnings = cover.warning ? [cover.warning] : [];
 
@@ -101,7 +105,7 @@ const nonNegative = (values: number[]) => values.every(v => Number.isFinite(v) &
 
 /** True cost of dispatching one order, in cents. */
 export function dispatchCost(o: Option, c: Costs): number | null {
-  if (!nonNegative([c.packaging, c.trip, c.allowance, c.surcharge]) || !(c.parcelsPerTrip >= 1)) return null;
+  if (!nonNegative([c.packaging, c.trip, c.allowance, c.surcharge]) || !(Number.isInteger(c.parcelsPerTrip) && c.parcelsPerTrip >= 1)) return null;
   return o.priceCents + o.insuranceCents + (o.service.surcharge ? cents(c.surcharge) : 0)
     + cents(c.packaging) + Math.ceil(cents(c.trip) / c.parcelsPerTrip) + cents(c.allowance);
 }
