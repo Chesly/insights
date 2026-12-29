@@ -51,6 +51,73 @@ const READER_RESOURCES: Record<string, { href: string; before: string; label: st
 
 type Resource = { href: string; title: string; label: string };
 
+// Individual calculator-to-guide matches based on the reader's task.
+// Keep delivery's existing dedicated Read next grid rather than repeating it.
+const CALCULATOR_GUIDES: Record<string, string[]> = {
+  "gauteng-invoice-checker": [
+    "gauteng-ims-invoice-rejected-errors",
+    "gauteng-ims-no-grv-goods-receipt-error",
+    "how-to-submit-invoice-gauteng-ims"
+  ],
+  "business-tax-calculator": [
+    "how-much-company-tax-south-africa-2027",
+    "business-turnover-vs-taxable-profit-south-africa",
+    "vat-tax-basics-online-sellers-south-africa-2027"
+  ],
+  "reseller-profit-calculator": [
+    "how-to-calculate-reseller-profit-south-africa",
+    "how-much-should-i-mark-up-a-product",
+    "live-shopping-profit-margins-south-africa"
+  ],
+  "reseller-monthly-profit-calculator": [
+    "how-many-products-sell-to-make-r10000-month-south-africa",
+    "how-to-calculate-reseller-profit-south-africa",
+    "live-shopping-profit-margins-south-africa"
+  ],
+  "marketplace-seller-calculator": [
+    "calculate-marketplace-selling-fees-profit-south-africa",
+    "takealot-amazon-makro-seller-comparison-south-africa-2027",
+    "best-online-marketplaces-sell-products-south-africa"
+  ],
+  "delivery-fee-calculator": [
+    "calculate-delivery-fees-online-store-south-africa",
+    "quote-delivery-whatsapp-facebook-marketplace-south-africa"
+  ],
+  "business-loan-calculator": [
+    "business-loan-monthly-repayments-south-africa",
+    "purchase-order-funding-vs-business-loans"
+  ],
+  "tender-bid-no-bid": [
+    "how-to-decide-government-tender-worth-bidding-south-africa",
+    "government-rfq-submission-checklist-south-africa",
+    "purchase-order-funding-vs-business-loans"
+  ],
+  "funding-readiness-assessment": [
+    "how-to-prepare-business-purchase-order-funding",
+    "how-to-qualify-purchase-order-funding-south-africa",
+    "purchase-order-funding-rejected"
+  ],
+  "import-landed-cost-profit": [
+    "calculate-alibaba-import-landed-cost-south-africa",
+    "accio-vs-sourcingai-product-sourcing-south-africa-2027",
+    "common-import-export-mistakes-south-africa"
+  ],
+  "vat-calculator": [
+    "how-to-add-remove-vat-south-africa",
+    "vat-tax-basics-online-sellers-south-africa-2027",
+    "how-to-submit-invoice-gauteng-ims"
+  ],
+  "retention-calculator": [
+    "calculate-construction-retention-progress-payment-south-africa",
+    "construction-retention-cash-flow-release-south-africa",
+    "how-to-register-on-the-cidb-and-start-winning-construction-tender"
+  ],
+  "tender-preference-points": [
+    "how-to-calculate-80-20-90-10-tender-points-south-africa",
+    "how-to-decide-government-tender-worth-bidding-south-africa"
+  ]
+};
+
 // Server-rendered contextual links. No client-side fetch, tracking dependency,
 // or guessed CMS URLs; unpublished or removed resources are omitted.
 export default async function ResourceEcosystem({
@@ -67,7 +134,8 @@ export default async function ResourceEcosystem({
       <RelatedServiceLink {...service} />
     </>
   ) : null;
-  if (!clusters.length) return serviceLink;
+  const guideSlugs = !directory && !topic && kind === "calculators" && slug && slug !== "delivery-fee-calculator" ? CALCULATOR_GUIDES[slug] || [] : [];
+  if (!clusters.length && !guideSlugs.length) return serviceLink;
   const [posts, products, facts] = await Promise.all([
     getAllPosts(false, ["insights", "how-to", "coffee"]),
     getAllDownloads(),
@@ -76,7 +144,11 @@ export default async function ResourceEcosystem({
   const postBySlug = new Map(posts.map(p => [p.slug.toLowerCase(), p]));
   const productBySlug = new Map(products.map(p => [p.slug, p]));
   const factBySlug = new Map(facts.map(f => [f.slug, f]));
-  const seen = new Set<string>();
+  const guides: Resource[] = guideSlugs.flatMap(s => {
+    const item = postBySlug.get(s);
+    return item ? [{ href: "/" + (item.section || "insights") + "/" + item.slug, title: item.title, label: "Practical guide" }] : [];
+  });
+  const seen = new Set<string>(guides.map(g => g.href));
   const groups = clusters.map(c => {
     if (directory) seen.clear();
     const links: Resource[] = [
@@ -105,11 +177,19 @@ export default async function ResourceEcosystem({
     });
     return { ...c, links };
   }).filter(c => c.links.length);
-  if (!groups.length) return serviceLink;
+  if (!groups.length && !guides.length) return serviceLink;
   return (
     <>
     {serviceLink}
-    <section className="my-8 border border-gold/20 bg-gold/5 p-5 sm:p-7">
+    {guides.length > 0 && <section className="my-8 border-t border-gold/20 pt-6">
+      <h2 className="text-xl font-bold text-navy dark:text-white">Practical guides for this calculator</h2>
+      <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {guides.map(guide => <li key={guide.href}>
+          <Link href={guide.href} prefetch={false} className="block h-full border border-gold/20 p-4 text-sm font-semibold text-navy hover:border-gold focus-visible:outline-2 focus-visible:outline-gold dark:text-white">{guide.title} <span className="text-gold">→</span></Link>
+        </li>)}
+      </ul>
+    </section>}
+    {groups.length > 0 && <section className="my-8 border border-gold/20 bg-gold/5 p-5 sm:p-7">
       <h2 className="text-xl font-bold text-navy dark:text-white">
         {directory ? "Explore practical South African business resources" : "Put this into practice"}
       </h2>
@@ -132,7 +212,7 @@ export default async function ResourceEcosystem({
           </ul>
         </div>
       ))}
-    </section>
+    </section>}
     </>
   );
 }
