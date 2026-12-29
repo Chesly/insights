@@ -18,7 +18,7 @@ const PRESETS = [
 
 const START = {
   length: "35", width: "30", height: "8", weight: "0.7", value: "400",
-  packaging: "10", trip: "20", parcels: "1", allowance: "0", surcharge: "0",
+  packaging: "10", trip: "20", parcels: "1", allowance: "0", surcharge: "0", basePrice: "",
   payment: "0", margin: "20", buyerPays: "60", orders: "30",
   ownName: "", ownPrice: "", ownDays: "",
 };
@@ -61,11 +61,11 @@ export default function DeliveryFeeCalculator() {
   }
 
   const parcel = { length: n("length"), width: n("width"), height: n("height"), weight: n("weight"), contains, doorOnly };
-  const valid = [parcel.length, parcel.width, parcel.height, parcel.weight].every(x => x > 0) && n("value") >= 0;
+  const valid = [parcel.length, parcel.width, parcel.height, parcel.weight].every(x => Number.isFinite(x) && x > 0) && Number.isFinite(n("value")) && n("value") >= 0;
   const found = valid ? findOptions(services, parcel, n("value")) : { options: [] as Option[], blocked: [] };
 
   const options = [...found.options];
-  if (valid && n("ownPrice") >= 0) {
+  if (valid && Number.isFinite(n("ownPrice")) && n("ownPrice") >= 0) {
     options.push({
       service: { id: "own", group: "own", courier: v.ownName || "My own quote", service: "Your quote", size: "", to: "door", fit: "weight", dims: null, maxKg: null, priceCents: Math.round(n("ownPrice") * 100), days: v.ownDays, source: "", official: false, checked: "", banned: [], note: "" },
       priceCents: Math.round(n("ownPrice") * 100), insuranceCents: 0, warnings: [],
@@ -93,6 +93,7 @@ export default function DeliveryFeeCalculator() {
         returns: v.allowance,
         shippingCharged: (result.fee / 100).toFixed(2),
         payment: v.payment,
+        ...(mode === "free" && Number.isFinite(n("basePrice")) && n("basePrice") >= 0 ? { price: (n("basePrice") + result.priceAdd / 100).toFixed(2) } : mode === "free" ? { deliveryPriceAdd: (result.priceAdd / 100).toFixed(2) } : {}),
       }).toString()
     : "";
 
@@ -162,6 +163,7 @@ export default function DeliveryFeeCalculator() {
                   {[o.service.note, ...o.warnings].filter(Boolean).map(w => <span key={w} className="mt-1 block text-xs">{w}</span>)}
                   {o.service.id !== "own" && <span className="mt-1 block text-xs opacity-70">{o.service.official ? "Courier's published rate" : "Third-party rate, confirm with courier"}, checked {o.service.checked}</span>}
                 </button>
+                {o.service.source && <a className="mt-1 inline-block text-xs font-semibold underline" href={o.service.source} target="_blank" rel="noopener noreferrer">Rate source</a>}
               </li>
             );
           })}
@@ -178,7 +180,8 @@ export default function DeliveryFeeCalculator() {
         <div className="grid grid-cols-2 gap-3">
           {num("payment", "Payment fee (%)", "0 if paid by EFT or cash.")}
           {mode === "margin" && num("margin", "Margin on delivery (%)")}
-          {mode === "free" && num("margin", "Your product margin (%)")}
+          {mode === "free" && num("margin", "Margin on added price (%)")}
+          {mode === "free" && num("basePrice", "Current product price (R, optional)", "Enter your actual price before adding delivery to pass the new total to the profit calculator.")}
           {mode === "split" && num("buyerPays", "Buyer pays (R)")}
         </div>
         <div aria-live="polite" className="space-y-3">
@@ -187,6 +190,7 @@ export default function DeliveryFeeCalculator() {
             <div className="bg-gold/10 p-5">
               <p className="text-sm">{mode === "free" ? "Add to your item price" : "Charge your customer"}</p>
               <p className="text-4xl font-bold">{rand(mode === "free" ? result.priceAdd : result.fee)}</p>
+              {mode === "free" && Number.isFinite(n("basePrice")) && n("basePrice") >= 0 && <p className="mt-1 text-sm">New product price: <strong>{rand(Math.round(n("basePrice") * 100) + result.priceAdd)}</strong></p>}
               <p className="mt-1 text-sm">Real cost per order {rand(pick.cost)}. {result.left >= 0 ? `You keep ${rand(result.left)}.` : `You pay ${rand(-result.left)} yourself.`}</p>
             </div>
             <p className="border border-dashed border-gold/40 p-3 text-sm">{message}</p>
@@ -197,7 +201,7 @@ export default function DeliveryFeeCalculator() {
             {copied === "fail" && <p className="text-sm">Copying is blocked here. Select the message above and copy it.</p>}
             <div className="grid grid-cols-2 items-end gap-3">
               {num("orders", "Orders per month", undefined, "1")}
-              {n("orders") >= 0 && <p className="pb-3 text-sm">Delivery costs you <strong>{rand(pick.cost * n("orders"))}</strong> a month.{rows[0].o.service.id !== pick.o.service.id && <> {rows[0].o.service.courier} would save <strong>{rand((pick.cost - rows[0].cost) * n("orders"))}</strong>.</>}</p>}
+              {Number.isInteger(n("orders")) && n("orders") >= 0 && <p className="pb-3 text-sm">Delivery costs you <strong>{rand(pick.cost * n("orders"))}</strong> a month.{rows[0].o.service.id !== pick.o.service.id && <> {rows[0].o.service.courier} would save <strong>{rand((pick.cost - rows[0].cost) * n("orders"))}</strong>.</>}</p>}
             </div>
           </>}
         </div>
