@@ -29,6 +29,10 @@ export default async function HomePage() {
     getAllSiteSettings(),
   ]);
 
+  // Insights is an established publication: an empty archive is a failed
+  // homepage build, not a valid version of the magazine front page.
+  if (posts.length === 0) throw new Error("Homepage article archive is empty");
+
   const howToPosts = posts.filter((post) =>
     post.section === "how-to"
   );
