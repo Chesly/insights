@@ -1,3 +1,4 @@
+import { CalculatorExample, CalculatorReference } from "@/components/CalculatorContext";
 import { getAllSiteSettings } from "@/lib/settings";
 import { calculatorImage } from "@/lib/calculators";
 import ResourceEcosystem from "@/components/ResourceEcosystem";
@@ -90,15 +91,16 @@ export default async function VatCalculatorPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(FAQS)) }} />
 
       <PageHero backgroundImage={calculatorImage("vat-calculator", await getAllSiteSettings())}
-        title="South African VAT Calculator"
-        subtitle="Add or remove 15% VAT from any amount in seconds, with the working shown so you can check it."
+        title={"South African VAT Calculator"} subtitle={"Add or remove South African VAT to find the inclusive price, exclusive price and VAT portion, with a visible calculation record."}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Calculators", href: "/calculators" }, { label: "VAT Calculator" }]}
       />
 
       <div className="container-page py-4">
         <div className="w-full">
           <section className="border-b border-navy/10 py-8 dark:border-white/10">
-            <VatCalculator />
+            <CalculatorExample slug="vat-calculator" />
+          <VatCalculator />
+          <CalculatorReference slug="vat-calculator" />
           </section>
 
           <section className="mt-10 border-t border-navy/10 pt-8 dark:border-white/10">

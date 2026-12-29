@@ -108,7 +108,7 @@ export default function Footer({ settings }: { settings?: Record<string, string>
             <a href="https://www.digitalizedart.tech/" target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">
               Digitalized Art (Pty) Ltd
             </a>
-            {" · Designed and developed by "}{siteConfig.owner.name}
+            {" · Designed & Developed by "}<a href="https://chesly.tech/" className="text-gold hover:underline">Chesly.Tech</a>
           </p>
           <nav aria-label="Footer quick links" className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 lg:justify-end">
             <Link href="/contact" className="hover:text-gold">Contact Us</Link>

@@ -51,7 +51,7 @@ export default function RetentionCalculator() {
     const cumulativeRetention = retentionHeldToDate + retentionThisClaim;
     const capReached = cap > 0 && cumulativeRetention >= cap;
 
-    const firstRelease = cumulativeRetention * 0.5;
+    const firstRelease = cumulativeRetention * (Math.min(100, Math.max(0, firstReleasePct)) / 100);
     const finalRelease = cumulativeRetention - firstRelease;
 
     const exposure = claimValue * (daysToPay / 30);
@@ -134,7 +134,10 @@ export default function RetentionCalculator() {
 
       <section className="py-8">
         <h2 className="text-lg font-bold text-navy dark:text-white">3. Where the retention stands</h2>
-        <p className="mt-1 text-sm text-navy/60 dark:text-white/50">This models the release split you entered above. Check the contract for the actual release events, certification requirements and timing.</p>
+        <p className="mt-1 text-sm text-navy/60 dark:text-white/50">Set the first release percentage from your contract. Check actual release events, certification requirements and timing.</p>
+        <label className="mt-3 block max-w-xs text-sm font-semibold">First release (% of retained amount)
+          <input type="number" min={0} max={100} step={1} className={inputCls()} value={firstReleasePct} onChange={(e) => setFirstReleasePct(Math.min(100, Math.max(0, Number(e.target.value) || 0)))} onFocus={selectOnFocus} />
+        </label>
         <div className="mt-4 grid gap-4 sm:grid-cols-3">
           <div className="border border-navy/10 p-4 dark:border-white/10">
             <div className="text-xs font-semibold uppercase tracking-wide text-navy/50 dark:text-white/40">Cumulative retention held</div>

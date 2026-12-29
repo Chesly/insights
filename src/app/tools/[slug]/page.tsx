@@ -60,6 +60,8 @@ export default async function DownloadDetailPage({
   const relatedReading = item.relatedPostIds
     .map((id) => allPosts.find((p) => p.id === id))
     .filter((p): p is NonNullable<typeof p> => !!p);
+  const useExample = item.howItHelps.find(h => h.startsWith("Example: "));
+  const otherBenefits = item.howItHelps.filter(h => !h.startsWith("Example: "));
   const galleryImages = [item.thumbnailUrl, ...item.galleryImages].filter(Boolean);
 
   const crumbs = breadcrumbSchema([
@@ -85,7 +87,7 @@ export default async function DownloadDetailPage({
 
       <PageHero
         title={item.name}
-        subtitle={item.subtitle}
+        subtitle={item.subtitle || item.metaDescription || item.description}
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Business Tools", href: "/tools" },
@@ -93,7 +95,8 @@ export default async function DownloadDetailPage({
         ]}
       />
 
-      <div className="container-page grid gap-10 py-12 lg:grid-cols-[1fr_380px]">
+      {useExample && <div className="container-page pt-5"><div className="border-l-4 border-gold bg-gold/5 px-4 py-3"><h2 className="text-sm font-semibold text-navy dark:text-white">Example of use</h2><p className="mt-1 text-sm leading-relaxed text-navy/75 dark:text-white/75">{useExample.slice("Example: ".length)}</p></div></div>}
+      <div className="container-page grid gap-10 py-8 lg:grid-cols-[1fr_380px]">
         {/* Gallery */}
         <div>
           <ProductGallery name={item.name} images={galleryImages} />
@@ -227,13 +230,13 @@ export default async function DownloadDetailPage({
         )}
 
         {/* How It Helps You */}
-        {item.howItHelps.length > 0 && (
+        {otherBenefits.length > 0 && (
           <div className="mt-8">
             <h2 className="text-sm font-bold uppercase tracking-wide text-navy dark:text-white">
               How It Helps You
             </h2>
             <ul className="mt-3 space-y-2">
-              {item.howItHelps.map((h) => (
+              {otherBenefits.map((h) => (
                 <li key={h} className="flex items-start gap-2 text-sm text-navy/75 dark:text-white/75">
                   <span className="text-gold">✓</span> {h}
                 </li>

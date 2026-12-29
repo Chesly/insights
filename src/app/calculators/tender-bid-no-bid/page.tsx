@@ -1,3 +1,4 @@
+import { CalculatorExample } from "@/components/CalculatorContext";
 import { getAllSiteSettings } from "@/lib/settings";
 import { calculatorImage } from "@/lib/calculators";
 import ResourceEcosystem from "@/components/ResourceEcosystem";
@@ -125,13 +126,13 @@ export default async function TenderBidNoBidCalculatorPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(FAQS)) }} />
 
       <PageHero backgroundImage={calculatorImage("tender-bid-no-bid", await getAllSiteSettings())}
-        title="Know which tenders are worth bidding for."
-        subtitle="Answer twelve questions about the tender in front of you. Get a score, a recommendation, and a printable record of why you decided what you decided — before you spend two weeks on a bid you were never going to win."
+        title={"Tender Bid/No-Bid Calculator South Africa"} subtitle={"Score a South African tender against twelve commercial and compliance criteria, model profit and cash exposure, and get a printable bid decision record."}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Calculators", href: "/calculators" }, { label: "Bid/No-Bid Calculator" }]}
       />
 
       <div className="container-page py-4">
         <div className="w-full">
+          <CalculatorExample slug="tender-bid-no-bid" />
           <TenderCalculator />
 
           {/* Upsell */}
@@ -155,12 +156,11 @@ export default async function TenderBidNoBidCalculatorPage() {
           <section className="mt-10 border-t border-navy/10 pt-8 dark:border-white/10">
             <h2 className="text-xl font-bold text-navy dark:text-white">Why most South African SMEs bid far too often</h2>
             <p className="mt-3 text-base leading-relaxed text-navy dark:text-white">
-              A tender submission costs a small business somewhere between forty and a hundred and twenty hours once
-              you count the site meeting, the pricing schedule, chasing certified copies, and the two evenings spent
+              A tender submission can take considerable time when you count the site meeting, the pricing schedule, chasing certified copies, and the two evenings spent
               formatting a technical proposal.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-navy/75 dark:text-white/70">
-              Price that at even R350 an hour of owner and admin time and a single bid costs you R14,000 to R42,000
+              For illustration, 40 to 120 hours at R350 per hour of owner and admin time would cost R14,000 to R42,000
               before you print a page. Most SMEs never account for it, because it does not appear on a bank
               statement. It appears as the month you had no time to invoice.
             </p>
@@ -278,8 +278,7 @@ export default async function TenderBidNoBidCalculatorPage() {
             <p className="mt-3 text-sm leading-relaxed text-navy/75 dark:text-white/70">
               The cash-flow line matters just as much. At roughly R151,600 of cost per month and thirty-day payment
               terms, the company must fund about R151,600 of wages and consumables before the first invoice is paid —
-              and municipal payment is frequently slower than thirty days. On a 9% margin, one late payment cycle
-              consumes most of the year&rsquo;s profit.
+              and municipal payment is frequently slower than thirty days. A late payment cycle can create significant additional working-capital pressure and financing costs.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-navy/75 dark:text-white/70">
               The useful outcome here is not &ldquo;we lost&rdquo;. It is a documented reason to decline, and a

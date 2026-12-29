@@ -1,3 +1,4 @@
+import { CALCULATORS } from "@/lib/calculators";
 import { NextResponse } from "next/server";
 import { getSiteSetting } from "@/lib/settings";
 import { siteConfig } from "@/lib/siteConfig";
@@ -10,7 +11,7 @@ export const revalidate = 3600;
 // site summary and links to recent articles for readers and automated tools.
 export async function GET() {
   const custom = await getSiteSetting("llms_txt_content");
-  const directory = ["## Commercial resource guides", ...COMMERCIAL_RESOURCES.map(r => `- [${r.title}](${siteConfig.url}/business-resources/${r.slug}): ${r.description}`), `- [Business loan repayment calculator](${siteConfig.url}/calculators/business-loan-calculator)`].join("\n");
+  const directory = ["## Commercial resource guides", ...COMMERCIAL_RESOURCES.map(r => `- [${r.title}](${siteConfig.url}/business-resources/${r.slug}): ${r.description}`), "", "## Free South African business calculators", ...CALCULATORS.map(c => `- [${c.title}](${siteConfig.url}/calculators/${c.slug}): ${c.description}`)].join("\n");
   if (custom?.trim()) {
     return new NextResponse(custom + "\n\n" + directory, { headers: { "Content-Type": "text/plain" } });
   }

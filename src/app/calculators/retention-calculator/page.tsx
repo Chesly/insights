@@ -1,3 +1,4 @@
+import { CalculatorExample, CalculatorReference } from "@/components/CalculatorContext";
 import { getAllSiteSettings } from "@/lib/settings";
 import { calculatorImage } from "@/lib/calculators";
 import ResourceEcosystem from "@/components/ResourceEcosystem";
@@ -92,18 +93,16 @@ export default async function RetentionCalculatorPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(FAQS)) }} />
 
       <PageHero backgroundImage={calculatorImage("retention-calculator", await getAllSiteSettings())}
-        title="Retention & Progress Payment Calculator"
-        subtitle="Work out what a progress claim actually pays out after retention and VAT — and track when the money being held gets released."
+        title={"Retention & Progress Payment Calculator South Africa"} subtitle={"Calculate retention withheld, progress payments, the available retention cap and estimated release amounts under your construction contract."}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Calculators", href: "/calculators" }, { label: "Retention & Progress Payment Calculator" }]}
       />
 
       <div className="container-page py-4">
         <div className="w-full">
+          <CalculatorExample slug="retention-calculator" />
           <RetentionCalculator />
-          <section className="mt-6 border border-navy/10 p-5 dark:border-white/10">
-            <h2 className="text-lg font-bold text-navy dark:text-white">Worked retention example</h2>
-            <p className="mt-2 leading-relaxed text-navy/70 dark:text-white/70">A hypothetical R100,000 progress claim before VAT with 5% retention means R5,000 is withheld and R95,000 remains before applicable tax or other deductions. If your contract releases retention in two equal stages, each release is R2,500. Enter your actual claim, retention rate, cap and terms above; tax treatment and release conditions depend on the contract and applicable rules.</p>
-          </section>
+          <CalculatorReference slug="retention-calculator" />
+          
 
           {/* Upsell */}
           <section className="mt-4 border border-gold/20 bg-gold/5 p-6">
@@ -120,7 +119,7 @@ export default async function RetentionCalculatorPage() {
           <section className="mt-10 border-t border-navy/10 pt-8 dark:border-white/10">
             <h2 className="text-xl font-bold text-navy dark:text-white">Why retention catches South African SMEs off guard</h2>
             <p className="mt-3 text-sm leading-relaxed text-navy/75 dark:text-white/70">
-              Retention is not a hidden cost — it is written into every standard-form contract — but it is routinely
+              Retention is not a hidden cost — it is set out in contracts that provide for retention — but it is routinely
               left out of a small contractor&rsquo;s cash-flow planning anyway. The work is done, the material is
               bought, the wages are paid, and then five or ten percent of what was earned simply does not arrive with
               the rest of the payment. It arrives later, in two pieces, sometimes over a year apart.
@@ -160,7 +159,7 @@ export default async function RetentionCalculatorPage() {
 
           {/* FAQ */}
           <section className="mt-10 border-t border-navy/10 pt-8 dark:border-white/10">
-            <h2 className="text-xl font-bold text-navy dark:text-white">Common questions</h2>
+            <p className="mb-4 text-sm">For the VAT timing rules on progress payments, see the <a className="font-semibold text-gold underline" href="https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-Guide-VAT03-VAT-409-Guide-for-Fixed-Property-and-Construction.pdf">SARS VAT 409 guide for fixed property and construction</a> and confirm the facts with your tax practitioner.</p><h2 className="text-xl font-bold text-navy dark:text-white">Common questions</h2>
             <div className="mt-4 divide-y divide-gold/10 border border-gold/20">
               {FAQS.map((f, i) => (
                 <details key={i} className="group p-4">

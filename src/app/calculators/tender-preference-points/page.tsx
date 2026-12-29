@@ -1,3 +1,4 @@
+import { CalculatorExample, CalculatorReference } from "@/components/CalculatorContext";
 import { getAllSiteSettings } from "@/lib/settings";
 import { calculatorImage } from "@/lib/calculators";
 import ResourceEcosystem from "@/components/ResourceEcosystem";
@@ -77,8 +78,7 @@ export default async function TenderPreferencePointsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(FAQS)) }} />
 
       <PageHero backgroundImage={calculatorImage("tender-preference-points", await getAllSiteSettings())}
-        title="Tender Preference Points Calculator"
-        subtitle="Compare tender price and specific-goal points under South Africa’s 80/20 and 90/10 systems."
+        title={"Tender Preference Points Calculator South Africa"} subtitle={"Compare bid prices and specific-goal points under the South African 80/20 or 90/10 preference system specified in your tender documents."}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Calculators", href: "/calculators" }, { label: "Tender Preference Points" }]}
       />
 
@@ -89,7 +89,9 @@ export default async function TenderPreferencePointsPage() {
             <p className="mt-1 text-sm leading-relaxed text-navy/70 dark:text-white/70">This calculator is a planning aid for price and specific-goal points. It does not decide compliance or replace the tender’s conditions.</p>
           </div>
 
+          <CalculatorExample slug="tender-preference-points" />
           <TenderPreferenceCalculator />
+          <CalculatorReference slug="tender-preference-points" />
 
           <article className="prose prose-lg mt-12 max-w-none dark:prose-invert">
             <h2>How the 80/20 and 90/10 tender systems work</h2>
