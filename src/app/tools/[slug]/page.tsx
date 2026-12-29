@@ -53,10 +53,10 @@ export default async function DownloadDetailPage({
 
   const [relatedProducts, allPosts, reviews] = await Promise.all([
     getRelatedDownloads(item),
-    getAllPosts(false, ["insights", "coffee"]),
+    getAllPosts(false, ["insights", "coffee", "how-to"]),
     getApprovedReviews(item.id),
   ]);
-  const latestPosts = allPosts.slice(0, 4);
+  const latestPosts = allPosts.filter(post => post.section !== "how-to").slice(0, 4);
   const relatedReading = item.relatedPostIds
     .map((id) => allPosts.find((p) => p.id === id))
     .filter((p): p is NonNullable<typeof p> => !!p);
