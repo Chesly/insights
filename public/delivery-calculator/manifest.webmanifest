@@ -1,0 +1,16 @@
+{
+  "id": "/delivery-calculator/",
+  "name": "Delivery Fee Calculator South Africa",
+  "short_name": "Delivery Fee",
+  "description": "Compare courier estimates and work out what to charge your customer for delivery.",
+  "lang": "en-ZA",
+  "start_url": "/delivery-calculator/index.html",
+  "scope": "/delivery-calculator/",
+  "display": "standalone",
+  "background_color": "#f8f7f3",
+  "theme_color": "#1b2a4a",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

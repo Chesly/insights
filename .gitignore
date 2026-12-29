@@ -43,3 +43,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Generated delivery PWA assets: rebuilt automatically from shared source.
+/public/delivery-calculator/engine.js
+/public/delivery-calculator/sw.js

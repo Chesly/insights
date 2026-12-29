@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Delivery Fee Calculator | Chesly.Tech</title>
+<meta name="description" content="Work out your delivery costs and customer charge in South Africa."><meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://insights.chesly.tech/calculators/delivery-fee-calculator">
+<meta name="theme-color" content="#1b2a4a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Delivery Fee">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./app.css"><script type="module" src="./app.js"></script>
+</head>
+<body>
+<header><div class="header-inner"><img src="./icon-192.png" width="48" height="48" alt=""><div><strong>Delivery Fee</strong><small>Chesly.Tech Insights</small></div><button id="install" hidden>Install app</button></div></header>
+<main>
+<div class="status" id="connection" role="status">Checking offline support…</div>
+<aside id="install-help">To install, use your browser menu → Install app or Add to Home Screen. On iPhone, open in Safari and use Share → Add to Home Screen. Visit once online before relying on offline access.</aside>
+<h1>Delivery Fee Calculator</h1>
+<p class="intro">Find a courier option that fits your parcel, include your real costs and work out what to charge your customer. No account needed.</p>
+<div class="example"><strong>Quick example</strong><p>R60 courier + R10 packaging + R5 share of a drop-off trip = R75. With a 3% payment fee, charge R80 (rounded up to R5), leaving R2.60 after fees.</p></div>
+<form id="form">
+<section><h2>1. What are you sending?</h2>
+<label>Product preset<select id="preset"><option value="hoodie">Hoodie (folded)</option><option value="tshirt">T-shirt (folded)</option><option value="shoes">Shoes in box</option><option value="kit">Running kit</option><option value="phone">Phone (boxed)</option><option value="custom">Custom parcel</option></select></label>
+<p class="hint">Preset sizes are estimates. Measure your packed parcel.</p>
+<div class="grid"><label>Length (cm)<input id="length" type="number" min="0" step="any" value="35"></label><label>Width (cm)<input id="width" type="number" min="0" step="any" value="30"></label><label>Height (cm)<input id="height" type="number" min="0" step="any" value="8"></label><label>Weight (kg)<input id="weight" type="number" min="0" step="any" value="0.7"></label><label>Item value (R)<input id="value" type="number" min="0" step="any" value="400"></label></div>
+<div class="checks"><label><input type="checkbox" id="electronics"> Phone, tablet or laptop</label><label><input type="checkbox" id="fragile"> Fragile</label><label><input type="checkbox" id="liquid"> Liquid</label><label><input type="checkbox" id="doorOnly"> Buyer needs door delivery</label></div>
+</section>
+<section><h2>2. Your costs and courier options</h2><div class="grid"><label>Packaging (R)<input id="packaging" type="number" min="0" step="any" value="10"></label><label>Drop-off trip cost (R)<input id="trip" type="number" min="0" step="any" value="20"></label><label>Parcels per trip<input id="parcels" type="number" min="1" step="1" value="1"></label><label>Loss / return allowance (R)<input id="allowance" type="number" min="0" step="any" value="0"></label><label>Door fuel surcharge (R)<input id="surcharge" type="number" min="0" step="any" value="0"></label></div>
+<details><summary>I have my own courier quote</summary><div class="grid"><label>Courier name<input id="ownName" type="text" maxlength="80"></label><label>Quote price (R)<input id="ownPrice" type="number" min="0" step="any" placeholder="Enter quote"></label><label>Delivery time<input id="ownDays" type="text" maxlength="80"></label></div></details>
+<p class="hint" id="rates"></p><div id="options" class="options" aria-live="polite"></div><details id="blocked" hidden><summary>Why some couriers are missing</summary><ul id="blocked-list"></ul></details></section>
+<section><h2>3. What to charge</h2><label>Pricing approach<select id="mode"><option value="breakeven">Break even</option><option value="margin">Make a margin</option><option value="split">Split it with the buyer</option><option value="free">Free delivery (included in product price)</option></select></label>
+<div class="grid"><label>Payment fee (%)<input id="payment" type="number" min="0" max="99.99" step="any" value="0"></label><label id="margin-field" hidden>Margin (%)<input id="margin" type="number" min="0" max="99.99" step="any" value="20"></label><label id="split-field" hidden>Buyer pays (R)<input id="buyerPays" type="number" min="0" step="any" value="60"></label><label id="base-field" hidden>Current product price (R, optional)<input id="basePrice" type="number" min="0" step="any"></label></div>
+<div id="result" class="result" aria-live="polite"></div><p id="message" class="message" hidden></p><div class="actions"><button type="button" id="copy" disabled>Copy customer message</button><a id="profit" hidden>Check my profit (online)</a></div><p id="copied" role="status" class="hint"></p>
+<label>Orders per month<input id="orders" type="number" min="0" step="1" value="30"></label><p id="monthly" class="hint"></p>
+</section>
+</form>
+<p class="hint">Courier rates are saved estimates, not live quotes. Confirm the rate, location, parcel fit and restrictions before posting. Your calculation runs on your device; the full website, source links and reseller profit calculator require internet access.</p>
+<footer><a href="/calculators/delivery-fee-calculator">Full calculator guide (online)</a><p>Designed &amp; Developed by <a href="https://chesly.tech/">Chesly.Tech</a></p></footer>
+</main>
+</body></html>
