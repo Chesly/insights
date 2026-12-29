@@ -17,11 +17,13 @@ export async function generateMetadata(): Promise<Metadata> {
 export const revalidate = 3600;
 
 export default async function SpazaSupportPage() {
-  const [relatedPosts, s] = await Promise.all([
+  const [townshipPosts, spazaPosts, s] = await Promise.all([
     getPostsByTag("township economy"),
+    getPostsByTag("spaza shop"),
     getAllSiteSettings(),
   ]);
 
+  const relatedPosts = [...new Map([...spazaPosts, ...townshipPosts].map(post => [post.id, post])).values()];
   return (
     <div>
       <PageHero
@@ -52,6 +54,12 @@ export default async function SpazaSupportPage() {
           </div>
         </div>
 
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link href="/tools/spaza-shop-informal-trader-stock-cash-up-toolkit" className="border border-gold/30 px-4 py-3 text-sm font-semibold">Stock & Cash-Up Toolkit</Link>
+          <Link href="/calculators/funding-readiness-assessment" className="border border-gold/30 px-4 py-3 text-sm font-semibold">Funding readiness calculator</Link>
+          <Link href="/business-resources/small-business-operations-south-africa" className="border border-gold/30 px-4 py-3 text-sm font-semibold">Small business operations</Link>
+        </div>
+
         {relatedPosts.length > 0 && (
           <div className="mt-14">
             <h2 className="mb-6 text-2xl font-bold text-navy dark:text-white">Related Reading</h2>
@@ -59,7 +67,7 @@ export default async function SpazaSupportPage() {
               {relatedPosts.map((post) => (
                 <Link
                   key={post.slug}
-                  href={`/insights/${post.slug}`}
+                  href={`/${post.section || "insights"}/${post.slug}`}
                   className="border border-gold/10 p-5 hover:shadow-md"
                 >
                   <span className="text-xs font-semibold uppercase tracking-wide text-gold">
