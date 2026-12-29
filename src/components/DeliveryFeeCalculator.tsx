@@ -122,18 +122,21 @@ export default function DeliveryFeeCalculator() {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {num("length", "Length (cm)")}{num("width", "Width (cm)")}{num("height", "Height (cm)")}{num("weight", "Weight (kg)")}
         </div>
-        {num("value", "Item value (R)", "Used to check courier cover.")}
-        <div className="flex flex-wrap gap-4 text-sm">
-          {([["electronics", "Phone, tablet or laptop"], ["fragile", "Fragile"], ["liquid", "Liquid"]] as [Banned, string][]).map(([id, text]) => (
-            <label key={id} className="flex items-center gap-2"><input type="checkbox" checked={contains.includes(id)} onChange={e => { setContains(e.target.checked ? [...contains, id] : contains.filter(x => x !== id)); touch(); }} />{text}</label>
-          ))}
-          <label className="flex items-center gap-2"><input type="checkbox" checked={doorOnly} onChange={e => { setDoorOnly(e.target.checked); touch(); }} />Buyer needs door delivery</label>
+        <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] md:items-center">
+          {num("value", "Item value (R)", "Used to check courier cover.")}
+          <div className="grid grid-cols-1 gap-x-4 gap-y-3 text-sm sm:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]" role="group" aria-label="Parcel contents and delivery requirements">
+            {([["electronics", "Phone, tablet or laptop"], ["fragile", "Fragile"]] as [Banned, string][]).map(([id, text]) => (
+              <label key={id} className="flex items-center gap-2"><input className="h-4 w-4 shrink-0 accent-gold" type="checkbox" checked={contains.includes(id)} onChange={e => { setContains(e.target.checked ? [...contains, id] : contains.filter(x => x !== id)); touch(); }} />{text}</label>
+            ))}
+            <label className="flex items-center gap-2"><input className="h-4 w-4 shrink-0 accent-gold" type="checkbox" checked={doorOnly} onChange={e => { setDoorOnly(e.target.checked); touch(); }} />Buyer needs door delivery</label>
+            <label className="flex items-center gap-2"><input className="h-4 w-4 shrink-0 accent-gold" type="checkbox" checked={contains.includes("liquid")} onChange={e => { setContains(e.target.checked ? [...contains, "liquid"] : contains.filter(x => x !== "liquid")); touch(); }} />Liquid</label>
+          </div>
         </div>
       </section>
 
       <section className={card}>
         <h2 className="text-xl font-bold">2. Your costs and options</h2>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {num("packaging", "Packaging (R)")}
           {num("trip", "Drop-off trip cost (R)")}
           {num("parcels", "Parcels per trip", undefined, "1")}
@@ -150,12 +153,12 @@ export default function DeliveryFeeCalculator() {
         {stale && <p className="text-sm font-semibold text-red-600">These rates were last checked more than {data.staleAfterDays} days ago. Confirm them with the courier.</p>}
         {!valid && <p className="text-sm text-red-600">Enter a size and weight above zero, and an item value of zero or more.</p>}
         {valid && rows.length === 0 && <p className="text-sm text-red-600">No listed service takes this parcel, or a cost field is empty. Check your figures or add your own quote.</p>}
-        <ul className="space-y-2">
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {rows.map(({ o, cost }, i) => {
             const on = pick?.o.service.id === o.service.id;
             return (
-              <li key={o.service.id}>
-                <button type="button" aria-pressed={on} onClick={() => { setChosen(o.service.id); touch(); trackAnalytics("calculator_completed", { calculator: NAME, option: o.service.group }); }} className={`w-full border p-4 text-left ${on ? "border-gold bg-gold/10" : "border-navy/15 dark:border-white/15"}`}>
+              <li key={o.service.id} className="flex min-w-0 flex-col">
+                <button type="button" aria-pressed={on} onClick={() => { setChosen(o.service.id); touch(); trackAnalytics("calculator_completed", { calculator: NAME, option: o.service.group }); }} className={`w-full flex-1 border p-4 text-left ${on ? "border-gold bg-gold/10" : "border-navy/15 dark:border-white/15"}`}>
                   <span className="flex items-start justify-between gap-3">
                     <span><strong>{o.service.courier}</strong>{i === 0 && <span className="ml-2 bg-gold px-2 py-0.5 text-xs font-bold text-white">Cheapest</span>}<span className="block text-sm">{[o.service.service, o.service.size, o.service.days].filter(Boolean).join(" · ")}</span></span>
                     <span className="text-right"><strong className="text-xl">{rand(cost)}</strong><span className="block text-xs opacity-70">courier {rand(o.priceCents)}</span></span>
@@ -177,7 +180,7 @@ export default function DeliveryFeeCalculator() {
         <div className="flex flex-wrap gap-2">
           {([["breakeven", "Break even"], ["margin", "Make a margin"], ["split", "Split it"], ["free", "Free delivery"]] as [Mode, string][]).map(([id, text]) => <button type="button" key={id} aria-pressed={mode === id} className={chip(mode === id)} onClick={() => { setMode(id); touch(); }}>{text}</button>)}
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
           {num("payment", "Payment fee (%)", "0 if paid by EFT or cash.")}
           {mode === "margin" && num("margin", "Margin on delivery (%)")}
           {mode === "free" && num("margin", "Margin on added price (%)")}
