@@ -29,6 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteConfig.url}/how-to/how-to-submit-gauteng-government-invoice-online`, lastModified: "2026-12-28", changeFrequency: "monthly", priority: 0.7 },
     { url: `${siteConfig.url}/tools/government-budget-opportunity-watch`, lastModified: "2026-12-28", changeFrequency: "weekly", priority: 0.8 },
     { url: siteConfig.url + DIRECTORY_PATH, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteConfig.url}/business-resources`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteConfig.url}/tools`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${siteConfig.url}/calculators`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${siteConfig.url}/guides/south-africa-tender-preference-points`, changeFrequency: "yearly", priority: 0.7 },

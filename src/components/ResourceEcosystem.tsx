@@ -1,6 +1,6 @@
 import Link from "next/link";
 import RelatedServiceLink from "./RelatedServiceLink";
-import { COMMERCIAL_RESOURCES } from "@/lib/commercialResources";
+import { COMMERCIAL_RESOURCES, solutionsFor, solutionUrl, publicToolUrl } from "@/lib/commercialResources";
 import { CALCULATORS } from "@/lib/calculators";
 import { getAllDownloads } from "@/lib/downloads";
 import { getAllFacts } from "@/lib/facts";
@@ -135,7 +135,12 @@ export default async function ResourceEcosystem({
     </>
   ) : null;
   const guideSlugs = !directory && !topic && kind === "calculators" && slug && slug !== "delivery-fee-calculator" ? CALCULATOR_GUIDES[slug] || [] : [];
-  if (!clusters.length && !guideSlugs.length) return serviceLink;
+  const hubs = !directory && !topic && kind && slug ? solutionsFor(kind, slug) : [];
+  const solutionLinks = hubs.length > 0 ? <section className="my-6 border-t border-gold/20 pt-4">
+    <h2 className="text-base font-bold text-navy dark:text-white">Explore the complete solution</h2>
+    <ul className="mt-2 flex flex-wrap gap-3">{hubs.map(hub=><li key={hub.slug}><Link className="text-sm font-semibold text-gold hover:underline" href={solutionUrl(hub.slug)}>{hub.label} →</Link></li>)}</ul>
+  </section> : null;
+  if (!clusters.length && !guideSlugs.length) return <>{serviceLink}{solutionLinks}</>;
   const [posts, products, facts] = await Promise.all([
     getAllPosts(false, ["insights", "how-to", "coffee"]),
     getAllDownloads(),
@@ -148,18 +153,18 @@ export default async function ResourceEcosystem({
     const item = postBySlug.get(s);
     return item ? [{ href: "/" + (item.section || "insights") + "/" + item.slug, title: item.title, label: "Practical guide" }] : [];
   });
-  const seen = new Set<string>(guides.map(g => g.href));
+  const seen = new Set<string>([...guides.map(g => g.href), ...hubs.map(h=>solutionUrl(h.slug))]);
   const groups = clusters.map(c => {
     if (directory) seen.clear();
     const links: Resource[] = [
-      ...COMMERCIAL_RESOURCES.filter(r => (r.topics as readonly string[]).includes(c.title) && !topic).map(r => ({href: "/business-resources/"+r.slug,title:r.title,label:"Buying guide"})),
+      ...COMMERCIAL_RESOURCES.filter(r => (r.topics as readonly string[]).includes(c.title) && !topic).map(r => ({href: "/business-resources/"+r.slug,title:r.title,label:"Solution hub"})),
       ...c.calculators.filter(s => !(kind === "calculators" && s === slug)).slice(0, 3).flatMap(s => {
         const item = CALCULATORS.find(x => x.slug === s);
         return item ? [{href: "/calculators/" + s, title: item.cardTitle, label: "Free calculator"}] : [];
       }),
       ...c.products.filter(s => !(kind === "products" && s === slug)).flatMap(s => {
         const item = productBySlug.get(s);
-        return item ? [{href: "/tools/" + item.slug, title: item.name, label: "Business tool"}] : [];
+        return item ? [{href: publicToolUrl(item.slug), title: item.name, label: "Business tool"}] : [];
       }).slice(0, 2),
       ...(c.guides || []).map(g => ({...g, label: "Guide"})),
       ...c.articles.filter(s => !(kind === "articles" && s === slug?.toLowerCase())).flatMap(s => {
@@ -177,10 +182,11 @@ export default async function ResourceEcosystem({
     });
     return { ...c, links };
   }).filter(c => c.links.length);
-  if (!groups.length && !guides.length) return serviceLink;
+  if (!groups.length && !guides.length) return <>{serviceLink}{solutionLinks}</>;
   return (
     <>
     {serviceLink}
+    {solutionLinks}
     {guides.length > 0 && <section className="my-8 border-t border-gold/20 pt-6">
       <h2 className="text-xl font-bold text-navy dark:text-white">Practical guides for this calculator</h2>
       <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

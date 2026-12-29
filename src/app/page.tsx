@@ -9,6 +9,7 @@ import ArticleRow from "@/components/ArticleRow";
 import Newsletter from "@/components/Newsletter";
 import ProductsTeaser from "@/components/ProductsTeaser";
 import CalculatorsTeaser from "@/components/CalculatorsTeaser";
+import SolutionDirectory from "@/components/SolutionDirectory";
 import DidYouKnowCard from "@/components/DidYouKnowCard";
 import HomeHowToFeature from "@/components/HomeHowToFeature";
 import { getTodaysFact } from "@/lib/facts";
@@ -135,6 +136,7 @@ export default async function HomePage() {
               request, not above the grid. */}
           {todaysFact && <DidYouKnowCard fact={todaysFact} backgroundImage={settings.facts_widget_bg_image} />}
 
+          <SolutionDirectory compact />
           <ArticleRow heading="Popular" posts={popular} />
           <HomeHowToFeature posts={howToPosts} />
         </div>
