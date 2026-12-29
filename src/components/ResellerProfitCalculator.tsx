@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
 import { resellerProfit, type ResellerInputs } from "@/lib/reseller-profit";
 import { trackAnalytics } from "@/lib/analytics-events";
 const initial={units:1,orders:1,cost:150,price:250,sourcing:15,packaging:10,courier:59.95,shippingCharged:0,platform:0,payment:0,fixedFee:0,returns:0,overhead:0,target:20};
@@ -27,6 +28,10 @@ export default function ResellerProfitCalculator(){
  const [result,setResult]=useState<ReturnType<typeof resellerProfit>>(null);
  const [error,setError]=useState(false);
  const [started,setStarted]=useState(false);
+ // Prefill from the delivery fee calculator. Only known, non-negative numbers are accepted.
+ useEffect(()=>{const params=new URLSearchParams(window.location.search);const next:Partial<Record<K,string>>={};
+ for(const k of Object.keys(initial) as K[]){const v=params.get(k);if(v!==null&&v.trim()!==""&&Number.isFinite(Number(v))&&Number(v)>=0)next[k]=v;}
+ if(Object.keys(next).length)setValues(prev=>({...prev,...next}));},[]);
  function set(k:K,v:string){setValues(prev=>({...prev,[k]:v}));setResult(null);setError(false);if(!started){setStarted(true);trackAnalytics("calculator_started",{calculator:"reseller-profit-calculator"});}}
  function calculate(e:React.FormEvent){e.preventDefault();const parsed=Object.fromEntries(Object.entries(values).map(([k,v])=>[k,v.trim()===""?NaN:Number(v)])) as unknown as Omit<ResellerInputs,"platformOnShipping">;
  const next=resellerProfit({...parsed,platformOnShipping:shippingCommission,paymentOnShipping:paymentShipping});setResult(next);setError(!next);if(next)trackAnalytics("calculator_completed",{calculator:"reseller-profit-calculator"});}
@@ -35,7 +40,7 @@ export default function ResellerProfitCalculator(){
  <div className="grid gap-4 sm:grid-cols-2">{fields.map(f=><label key={f.key} className="block text-sm font-semibold">{f.label}<input className="mt-1 block w-full border border-gold/30 bg-transparent p-3" type="number" min={f.key==="units"||f.key==="orders"?1:0} max={["platform","payment","target"].includes(f.key)?99.99:undefined} step={f.key==="units"||f.key==="orders"?"1":"0.01"} required value={values[f.key]} onChange={e=>set(f.key,e.target.value)}/>{f.hint&&<span className="mt-1 block text-xs font-normal opacity-70">{f.hint}</span>}</label>)}</div>
  <div className="border border-gold/30 p-4"><label className="block text-sm font-semibold">Quick courier reference (optional)
  <select className="mt-2 block w-full border border-gold/30 bg-transparent p-3" defaultValue="" onChange={e=>{if(e.target.value)set("courier",e.target.value);}}>
- <option value="">Enter your own courier quote above</option><option value="59">The Courier Guy XS locker – R59</option><option value="59.95">PAXI standard economy – R59.95</option><option value="109.95">PAXI standard faster – R109.95</option><option value="89.99">Aramex selected stores – R89.99</option><option value="109">PostNet2PostNet base – R109</option></select></label><p className="mt-2 text-xs opacity-70">Reference prices checked 16 Dec 2026; not live rates. Verify size, restrictions, extra fees and actual quote. You can edit the courier field after choosing.</p></div>
+ <option value="">Enter your own courier quote above</option><option value="59">The Courier Guy XS locker – R59</option><option value="59.95">PAXI standard economy – R59.95</option><option value="109.95">PAXI standard faster – R109.95</option><option value="89.99">Aramex selected stores – R89.99</option><option value="109">PostNet2PostNet base – R109</option></select></label><p className="mt-2 text-xs opacity-70">Reference prices checked 16 Dec 2026; not live rates. Verify size, restrictions, extra fees and actual quote. You can edit the courier field after choosing. <Link className="font-semibold underline" href="/calculators/delivery-fee-calculator">Work out your delivery cost and fee first</Link>.</p></div>
  <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={shippingCommission} onChange={e=>{setShippingCommission(e.target.checked);setResult(null);}}/>Marketplace commission also applies to customer delivery charges.</label><label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={paymentShipping} onChange={e=>{setPaymentShipping(e.target.checked);setResult(null);}}/>Payment percentage also applies to customer delivery charges.</label>
  <div className="flex flex-wrap gap-3"><button className="bg-gold px-6 py-3 font-bold text-navy" type="submit">Calculate profit</button><button type="button" className="border border-gold/40 px-5 py-3 font-semibold" onClick={()=>{setValues(Object.fromEntries(Object.entries(initial).map(([k,v])=>[k,String(v)])) as Record<K,string>);setShippingCommission(false);setPaymentShipping(true);setResult(null);setError(false);}}>Reset example</button></div>
  <div aria-live="polite">{error&&<p className="text-red-600">Enter valid non-negative values, whole item counts, and combined percentage fees below 100%.</p>}

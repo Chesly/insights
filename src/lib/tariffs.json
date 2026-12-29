@@ -1,0 +1,429 @@
+{
+ "checked": "2026-12-29",
+ "staleAfterDays": 45,
+ "services": [
+  {
+   "checked": "2026-12-29",
+   "id": "tcg-l2l-xs",
+   "group": "tcg-l2l",
+   "courier": "The Courier Guy",
+   "service": "Locker to locker",
+   "size": "XS",
+   "to": "collect",
+   "fit": "box",
+   "dims": [
+    60,
+    17,
+    8
+   ],
+   "maxKg": 2,
+   "priceCents": 5900,
+   "days": "1–4 business days",
+   "source": "https://www.ecommercedevelopment.co.za/pudo-locker-sizes-prices/",
+   "official": false,
+   "banned": [],
+   "note": ""
+  },
+  {
+   "checked": "2026-12-29",
+   "id": "tcg-l2d-xs",
+   "group": "tcg-l2d",
+   "courier": "The Courier Guy",
+   "service": "Locker to door",
+   "size": "XS",
+   "to": "door",
+   "fit": "box",
+   "dims": [
+    60,
+    17,
+    8
+   ],
+   "maxKg": 2,
+   "priceCents": 7900,
+   "days": "1–4 business days",
+   "source": "https://www.ecommercedevelopment.co.za/pudo-locker-sizes-prices/",
+   "official": false,
+   "banned": [],
+   "note": "Fuel surcharge is extra.",
+   "surcharge": true
+  },
+  {
+   "checked": "2026-12-29",
+   "id": "tcg-l2l-s",
+   "group": "tcg-l2l",
+   "courier": "The Courier Guy",
+   "service": "Locker to locker",
+   "size": "S",
+   "to": "collect",
+   "fit": "box",
+   "dims": [
+    60,
+    41,
+    8
+   ],
+   "maxKg": 5,
+   "priceCents": 6900,
+   "days": "1–4 business days",
+   "source": "https://www.ecommercedevelopment.co.za/pudo-locker-sizes-prices/",
+   "official": false,
+   "banned": [],
+   "note": ""
+  },
+  {
+   "checked": "2026-12-29",
+   "id": "tcg-l2d-s",
+   "group": "tcg-l2d",
+   "courier": "The Courier Guy",
+   "service": "Locker to door",
+   "size": "S",
+   "to": "door",
+   "fit": "box",
+   "dims": [
+    60,
+    41,
+    8
+   ],
+   "maxKg": 5,
+   "priceCents": 8900,
+   "days": "1–4 business days",
+   "source": "https://www.ecommercedevelopment.co.za/pudo-locker-sizes-prices/",
+   "official": false,
+   "banned": [],
+   "note": "Fuel surcharge is extra.",
+   "surcharge": true
+  },
+  {
+   "checked": "2026-12-29",
+   "id": "tcg-l2l-m",
+   "group": "tcg-l2l",
+   "courier": "The Courier Guy",
+   "service": "Locker to locker",
+   "size": "M",
+   "to": "collect",
+   "fit": "box",
+   "dims": [
+    60,
+    41,
+    19
+   ],
+   "maxKg": 10,
+   "priceCents": 7900,
+   "days": "1–4 business days",
+   "source": "https://www.ecommercedevelopment.co.za/pudo-locker-sizes-prices/",
+   "official": false,
+   "banned": [],
+   "note": ""
+  },
+  {
+   "checked": "2026-12-29",
+   "id": "tcg-l2d-m",
+   "group": "tcg-l2d",
+   "courier": "The Courier Guy",
+   "service": "Locker to door",
+   "size": "M",
+   "to": "door",
+   "fit": "box",
+   "dims": [
+    60,
+    41,
+    19
+   ],
+   "maxKg": 10,
+   "priceCents": 11900,
+   "days": "1–4 business days",
+   "source": "https://www.ecommercedevelopment.co.za/pudo-locker-sizes-prices/",
+   "official": false,
+   "banned": [],
+   "note": "Fuel surcharge is extra.",
+   "surcharge": true
+  },
+  {
+   "checked": "2026-12-29",
+   "id": "tcg-l2l-l",
+   "group": "tcg-l2l",
+   "courier": "The Courier Guy",
+   "service": "Locker to locker",
+   "size": "L",
+   "to": "collect",
+   "fit": "box",
+   "dims": [
+    60,
+    41,
+    41
+   ],
+   "maxKg": 15,
+   "priceCents": 10900,
+   "days": "1–4 business days",
+   "source": "https://www.ecommercedevelopment.co.za/pudo-locker-sizes-prices/",
+   "official": false,
+   "banned": [],
+   "note": ""
+  },
+  {
+   "checked": "2026-12-29",
+   "id": "tcg-l2d-l",
+   "group": "tcg-l2d",
+   "courier": "The Courier Guy",
+   "service": "Locker to door",
+   "size": "L",
+   "to": "door",
+   "fit": "box",
+   "dims": [
+    60,
+    41,
+    41
+   ],
+   "maxKg": 15,
+   "priceCents": 17600,
+   "days": "1–4 business days",
+   "source": "https://www.ecommercedevelopment.co.za/pudo-locker-sizes-prices/",
+   "official": false,
+   "banned": [],
+   "note": "Fuel surcharge is extra.",
+   "surcharge": true
+  },
+  {
+   "checked": "2026-12-29",
+   "id": "tcg-l2l-xl",
+   "group": "tcg-l2l",
+   "courier": "The Courier Guy",
+   "service": "Locker to locker",
+   "size": "XL",
+   "to": "collect",
+   "fit": "box",
+   "dims": [
+    60,
+    41,
+    69
+   ],
+   "maxKg": 20,
+   "priceCents": 24800,
+   "days": "1–4 business days",
+   "source": "https://www.ecommercedevelopment.co.za/pudo-locker-sizes-prices/",
+   "official": false,
+   "banned": [],
+   "note": ""
+  },
+  {
+   "checked": "2026-12-29",
+   "id": "tcg-l2d-xl",
+   "group": "tcg-l2d",
+   "courier": "The Courier Guy",
+   "service": "Locker to door",
+   "size": "XL",
+   "to": "door",
+   "fit": "box",
+   "dims": [
+    60,
+    41,
+    69
+   ],
+   "maxKg": 20,
+   "priceCents": 29900,
+   "days": "1–4 business days",
+   "source": "https://www.ecommercedevelopment.co.za/pudo-locker-sizes-prices/",
+   "official": false,
+   "banned": [],
+   "note": "Fuel surcharge is extra.",
+   "surcharge": true
+  },
+  {
+   "checked": "2026-12-29",
+   "id": "paxi-slow-standard",
+   "group": "paxi-slow",
+   "courier": "PAXI",
+   "service": "Store to store, economy",
+   "size": "Standard bag",
+   "to": "collect",
+   "fit": "bag",
+   "dims": [
+    45,
+    37
+   ],
+   "maxKg": 5,
+   "priceCents": 5995,
+   "days": "7–9 business days",
+   "source": "https://www.paxi.co.za/paxi-for-you",
+   "official": true,
+   "banned": [
+    "electronics",
+    "fragile",
+    "liquid"
+   ],
+   "note": "Includes R500 loss cover.",
+   "cover": "paxi"
+  },
+  {
+   "checked": "2026-12-29",
+   "id": "paxi-slow-large",
+   "group": "paxi-slow",
+   "courier": "PAXI",
+   "service": "Store to store, economy",
+   "size": "Large bag",
+   "to": "collect",
+   "fit": "bag",
+   "dims": [
+    64,
+    51
+   ],
+   "maxKg": 10,
+   "priceCents": 11995,
+   "days": "7–9 business days",
+   "source": "https://www.paxi.co.za/paxi-for-you",
+   "official": true,
+   "banned": [
+    "electronics",
+    "fragile",
+    "liquid"
+   ],
+   "note": "Includes R500 loss cover.",
+   "cover": "paxi"
+  },
+  {
+   "checked": "2026-12-29",
+   "id": "paxi-fast-standard",
+   "group": "paxi-fast",
+   "courier": "PAXI",
+   "service": "Store to store, faster",
+   "size": "Standard bag",
+   "to": "collect",
+   "fit": "bag",
+   "dims": [
+    45,
+    37
+   ],
+   "maxKg": 5,
+   "priceCents": 10995,
+   "days": "3–5 business days",
+   "source": "https://www.paxi.co.za/paxi-for-you",
+   "official": true,
+   "banned": [
+    "electronics",
+    "fragile",
+    "liquid"
+   ],
+   "note": "Includes R500 loss cover.",
+   "cover": "paxi"
+  },
+  {
+   "checked": "2026-12-29",
+   "id": "paxi-fast-large",
+   "group": "paxi-fast",
+   "courier": "PAXI",
+   "service": "Store to store, faster",
+   "size": "Large bag",
+   "to": "collect",
+   "fit": "bag",
+   "dims": [
+    64,
+    51
+   ],
+   "maxKg": 10,
+   "priceCents": 13995,
+   "days": "3–5 business days",
+   "source": "https://www.paxi.co.za/paxi-for-you",
+   "official": true,
+   "banned": [
+    "electronics",
+    "fragile",
+    "liquid"
+   ],
+   "note": "Includes R500 loss cover.",
+   "cover": "paxi"
+  },
+  {
+   "checked": "2026-12-29",
+   "id": "paxi-home-standard",
+   "group": "paxi-home",
+   "courier": "PAXI",
+   "service": "Store to home",
+   "size": "Standard bag",
+   "to": "door",
+   "fit": "bag",
+   "dims": [
+    45,
+    37
+   ],
+   "maxKg": 5,
+   "priceCents": 11995,
+   "days": "3–5 business days",
+   "source": "https://www.paxi.co.za/paxi-for-you",
+   "official": true,
+   "banned": [
+    "electronics",
+    "fragile",
+    "liquid"
+   ],
+   "note": "Includes R500 loss cover.",
+   "cover": "paxi"
+  },
+  {
+   "checked": "2026-12-29",
+   "id": "paxi-home-large",
+   "group": "paxi-home",
+   "courier": "PAXI",
+   "service": "Store to home",
+   "size": "Large bag",
+   "to": "door",
+   "fit": "bag",
+   "dims": [
+    64,
+    51
+   ],
+   "maxKg": 10,
+   "priceCents": 14995,
+   "days": "3–5 business days",
+   "source": "https://www.paxi.co.za/paxi-for-you",
+   "official": true,
+   "banned": [
+    "electronics",
+    "fragile",
+    "liquid"
+   ],
+   "note": "Includes R500 loss cover.",
+   "cover": "paxi"
+  },
+  {
+   "checked": "2026-12-29",
+   "id": "postnet",
+   "group": "postnet",
+   "courier": "PostNet",
+   "service": "PostNet2PostNet",
+   "size": "",
+   "to": "collect",
+   "fit": "weight",
+   "dims": null,
+   "maxKg": 15,
+   "priceCents": 10900,
+   "includedKg": 5,
+   "extraKgCents": 2500,
+   "days": "2–3 working days",
+   "source": "https://capewired.co.za/courier-costs-south-africa/",
+   "official": false,
+   "banned": [],
+   "note": "Confirm size limits at the counter."
+  },
+  {
+   "checked": "2026-12-29",
+   "id": "aramex-s2d",
+   "group": "aramex",
+   "courier": "Aramex",
+   "service": "Store to door",
+   "size": "Sleeve",
+   "to": "door",
+   "fit": "bag",
+   "dims": [
+    45,
+    35
+   ],
+   "maxKg": null,
+   "priceCents": 8999,
+   "days": "1–3 business days",
+   "source": "https://aramex.co.za/store-to-door/",
+   "official": true,
+   "banned": [],
+   "note": "Selected stores. Includes R1,000 cover, R100 excess. Food and flammables not accepted.",
+   "cover": "aramex"
+  }
+ ]
+}
