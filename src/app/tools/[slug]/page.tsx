@@ -360,13 +360,13 @@ export default async function DownloadDetailPage({
           <div className="container-page">
             <div className="mb-6 flex items-center justify-between">
               <h2 id="related-reading-heading" className="text-xl font-bold uppercase tracking-wide text-navy dark:text-white">
-                Related Reading
+                Practical guides for this product
               </h2>
               <Link href="/insights" className="text-xs font-semibold uppercase tracking-wide text-gold hover:underline">
                 View All →
               </Link>
             </div>
-            <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {relatedReading.map((post) => (
                 <Link
                   key={post.slug}
