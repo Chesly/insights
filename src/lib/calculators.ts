@@ -14,9 +14,9 @@ export interface CalculatorMeta {
 }
 
 export const CALCULATORS: CalculatorMeta[] = [
-  {slug:"gauteng-invoice-checker",image:"https://ik.imagekit.io/mkvu8hdr5/insights/business-tax-calculator.jpg",icon:"🧾",title:"Gauteng Government Invoice Checker",cardTitle:"Gauteng Invoice Checker (Free)",description:"Check a Gauteng government supplier invoice for number, PO, date, VAT, total and receipt issues before IMS submission. It flags possible errors; it cannot check government payment status."},
+  {slug:"gauteng-invoice-checker",image:"https://ik.imagekit.io/mkvu8hdr5/insights/gauteng-invoice-checker.jpg",icon:"🧾",title:"Gauteng Government Invoice Checker",cardTitle:"Gauteng Invoice Checker (Free)",description:"Check a Gauteng government supplier invoice for number, PO, date, VAT, total and receipt issues before IMS submission. It flags possible errors; it cannot check government payment status."},
   {slug:"business-tax-calculator",
-    image: "https://ik.imagekit.io/mkvu8hdr5/insights/business-tax-calculator.jpg",icon:"🧾",title:"Business Tax Calculator South Africa 2026/27",cardTitle:"Business Tax Calculator (Company & SBC)",description:"Estimate annual company income tax, income after tax and effective tax rate using the standard or qualifying SBC rates for 2026/27."},
+    image: "https://ik.imagekit.io/mkvu8hdr5/insights/business-tax-calculator_page.jpg",icon:"🧾",title:"Business Tax Calculator South Africa 2026/27",cardTitle:"Business Tax Calculator (Company & SBC)",description:"Estimate annual company income tax, income after tax and effective tax rate using the standard or qualifying SBC rates for 2026/27."},
   {slug:"reseller-profit-calculator",
     image: "https://ik.imagekit.io/mkvu8hdr5/insights/calculators_reseller-profit-calculator.jpg",icon:"📦",title:"Reseller Profit Calculator South Africa",cardTitle:"SA Reseller, Runner & Online Seller Calculator",description:"Calculate profit per order, margin and break-even selling price after sourcing, courier, packaging, platform and payment costs."},
   {slug:"reseller-monthly-profit-calculator",
