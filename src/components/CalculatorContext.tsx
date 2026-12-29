@@ -8,6 +8,11 @@ const CONTENT: Record<string, Reference> = {
   "business-tax-calculator": {
     "example": "At R350,000 taxable income, standard company tax is R94,500; a qualifying SBC pays an estimated R17,570 for a year ending 1 April 2026 to 31 March 2027."
   },
+  "delivery-fee-calculator": {
+    example: "Suppose a courier quote is R60, packaging is R10 and a R20 drop-off trip is shared between four parcels. Your estimated delivery cost is R75 per order. With a 3% payment fee on delivery, charging R80 (rounded up to R5) leaves R2.60 after that fee and delivery costs. All figures are illustrative.",
+    method: "Delivery cost = courier quote + cover + applicable surcharge + packaging + shared trip cost + loss/return allowance. Break-even charge = cost ÷ (1 − payment fee rate), rounded up to the next R5. A delivery margin uses cost ÷ (1 − payment fee rate − desired margin rate). Enter rates as percentages. Confirm current courier charges and any other fees before quoting.",
+    table: { caption: "Illustrative per-order delivery cost of R75 with a 3% payment fee", headers: ["Approach", "Charge customer", "Remaining after delivery cost and fee"], rows: [["Break even (rounded up)", "R80", "R2.60"], ["20% margin (rounded up)", "R100", "R22"], ["Customer pays R60", "R60", "−R16.80"]] }
+  },
   "reseller-profit-calculator": {
     "example": "Sell an item for R250, pay R150 for stock, R15 for sourcing, R10 for packaging and R59.95 delivery. Profit is R15.05 before any other fees or tax.",
     "method": "Order contribution = sales and delivery income minus stock, packaging, sourcing, courier, payment, platform and other variable costs. Margin = contribution ÷ order revenue × 100.",

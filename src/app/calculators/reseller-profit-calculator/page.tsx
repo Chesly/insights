@@ -18,7 +18,7 @@ const faq=[
 {question:"Does this calculate VAT and income tax?",answer:"No. Enter costs and revenue on a consistent basis, excluding VAT you can recover or including VAT where it is a real cost to you. This is a pre-income-tax estimate; consult a qualified adviser if needed."},
 {question:"What is break-even selling price?",answer:"It is the minimum price per item needed to cover modelled costs, percentage fees and shipping charge."},
 {question:"Can shopping runners use the calculator?",answer:"Yes, enter the customer's total product selling price including the runner fee and the real sourcing cost. Alternatively use the runner fee guide for a purchase-on-request service model."},
-{question:"Are the courier prices live?",answer:"No. The optional reference prices were checked on 16 December 2026. Use your actual quotation, and confirm packaging restrictions and current delivery terms."}
+{question:"Are the courier prices live?",answer:"No. The optional reference prices were checked on 29 December 2026. Use your actual quotation, and confirm packaging restrictions and current delivery terms."}
 ];
 export const metadata:Metadata={title,description,alternates:{canonical:url},openGraph:{title,description,url,type:"website"}};
 export default async function Page(){return <div>
