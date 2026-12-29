@@ -120,10 +120,10 @@ export default async function ResourceEcosystem({
         <div key={group.title} className="mt-6">
           <h3 className="font-semibold text-navy dark:text-white">{group.title}</h3>
           <p className="mt-1 text-sm text-navy/70 dark:text-white/70">{group.description}</p>
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {group.links.map(link => (
               <li key={link.href}>
-                <Link href={link.href} prefetch={false} className="block border border-gold/20 p-3 hover:border-gold focus-visible:outline-2 focus-visible:outline-gold">
+                <Link href={link.href} prefetch={false} className="block h-full border border-gold/20 p-3 hover:border-gold focus-visible:outline-2 focus-visible:outline-gold">
                   <span className="block text-xs font-semibold uppercase tracking-wide text-gold">{link.label}</span>
                   <span className="mt-1 block text-sm font-semibold text-navy dark:text-white">{link.title} →</span>
                 </Link>
