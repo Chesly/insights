@@ -229,7 +229,10 @@ export const COMMERCIAL_RESOURCES: SolutionHub[] = [
       "income-expense-tracker-south-african-edition"
     ],
     "articles": [
+      "how-spaza-shops-can-compete-with-supermarkets-south-africa-2027-2028",
       "spaza-shop-daily-cash-up-stock-control-south-africa",
+      "are-shopping-malls-taking-over-south-african-townships",
+      "10-small-businesses-you-can-start-alongside-spaza-shop",
       "50-products-every-south-african-spaza-shop-should-stock",
       "everything-you-need-before-applying-for-spaza-shop-funding",
       "calculate-business-vehicle-cost-per-kilometre-south-africa",
