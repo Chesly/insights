@@ -84,7 +84,7 @@ function rowToPost(row: any, includeBody = true): Post {
 
     slug: row.slug,
     content,
-    readingTime: readingTime(stripHtml(content)).text,
+    readingTime: readingTime(stripHtml(content || row.excerpt || "")).text,
   };
 }
 
