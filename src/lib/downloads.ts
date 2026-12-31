@@ -110,9 +110,19 @@ export const getAllDownloads = unstable_cache(async (): Promise<DownloadItem[]> 
     .select("*, category:categories(name)")
     .eq("is_published", true)
     .order("created_at", { ascending: false });
-  if (error || !data) return [];
+  if (error) {
+    // Do not turn a database failure into an empty catalogue. Throwing keeps
+    // Next.js from caching a false zero-result response; the page can recover
+    // automatically when Supabase is available again.
+    console.error("[downloads] Failed to load published downloads:", error.message);
+    throw new Error(`Failed to load published downloads: ${error.message}`);
+  }
+  if (!data) {
+    console.error("[downloads] Supabase returned no data for the published downloads query.");
+    throw new Error("Supabase returned no data for the published downloads query.");
+  }
   return data.map(rowToDownload);
-}, ["public-downloads"], { revalidate: 1800, tags: ["downloads"] });
+}, ["public-downloads-v2"], { revalidate: 300, tags: ["downloads"] });
 
 export const getDownloadBySlug = unstable_cache(async (slug: string): Promise<DownloadItem | null> => {
   const all = await getAllDownloads();
