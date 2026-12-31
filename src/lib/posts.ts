@@ -18,7 +18,7 @@ function formatDate(d: string | null): string {
 // shape the rest of the site already expects, so page components don't
 // need to change beyond adding `await`.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-function rowToPost(row: any): Post {
+function rowToPost(row: any, includeBody = true): Post {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const categories: string[] = (row.categories_json || []).map((c: any) => c.name);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -28,7 +28,7 @@ function rowToPost(row: any): Post {
     (name: string | null | undefined) => name && !/^uncategori[sz]ed$/i.test(name.trim())
   );
   const primaryCategory = validCategory || sectionLabel;
-  const content = row.body || "";
+  const content = includeBody ? (row.body || "") : "";
 
   return {
     id: row.id,
@@ -102,17 +102,37 @@ const fetchPostsRaw = unstable_cache(async (
     let page: Post[] | undefined;
     let lastError = "No data returned";
     for (let attempt = 0; attempt < 3; attempt++) {
-      let query = supabase.from("posts_with_categories").select("*")
+      // Archive/list pages need metadata, not the full HTML body.
+      // Excluding body reduces Supabase egress for homepage, category, tag,
+      // author and section listings. Full article pages still use getPostBySlug().
+      const listColumns = [
+        "id", "title", "excerpt", "primary_category_name", "categories_json",
+        "tags_json", "author_name", "author_slug", "featured_image",
+        "published_at", "created_at", "updated_at", "seo_title",
+        "meta_description", "keywords", "featured", "popular", "trending",
+        "status", "allow_comments", "section", "ai_summary", "key_takeaways",
+        "faq", "definitions", "expert_insight", "comparison_table", "pros",
+        "cons", "related_topics", "suggested_questions", "semantic_keywords",
+        "how_to_steps", "related_download_ids", "series_id", "series_name",
+        "series_slug", "series_order", "series_json", "slug"
+      ].join(",");
+      let query = supabase.from("posts_with_categories").select(listColumns)
         .order("published_at", { ascending: false })
         .order("id", { ascending: true });
       if (!includeDrafts) query = query.eq("status", "published");
       const { data, error } = await query.in("section", sections)
         .range(offset, offset + pageSize - 1);
       if (!error && data) {
-        page = data.map(rowToPost);
+        page = data.map((row) => rowToPost(row, false));
         break;
       }
       lastError = error?.message || "No data returned";
+      // Quota/billing restrictions are not transient. Retrying them multiplies
+      // failed requests without helping the visitor, so fail immediately.
+      const errorDetails = error
+        ? [error.message, error.code || "", "status" in error ? String(error.status) : ""].join(" ")
+        : lastError;
+      if (/402|exceed_egress_quota|egress.*quota/i.test(errorDetails)) break;
       if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 500 * (attempt + 1)));
     }
     if (!page) throw new Error(`Unable to load published articles (offset ${offset}): ${lastError}`);
