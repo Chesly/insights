@@ -4,6 +4,8 @@ import { createPublicClient } from "./supabase/public";
 import type { Post } from "./types";
 import { slugify } from "./types";
 import { defaultAuthor } from "./authors";
+import publicPostsSnapshot from "@/data/public-posts-fallback.json";
+import { isSupabaseQuotaBlocked, markSupabaseQuotaBlocked, isSupabaseQuotaError } from "./supabase/quota-state";
 
 function stripHtml(html: string): string {
   return html.replace(/<[^>]*>/g, " ");
@@ -65,6 +67,7 @@ function rowToPost(row: any, includeBody = true): Post {
     semanticKeywords: row.semantic_keywords || undefined,
     howToSteps: row.how_to_steps || undefined,
     relatedDownloadIds: row.related_download_ids || undefined,
+    relatedPostIds: row.related_post_ids || [],
 
     seriesId: row.series_id || undefined,
     seriesName: row.series_name || undefined,
@@ -88,23 +91,48 @@ function rowToPost(row: any, includeBody = true): Post {
   };
 }
 
+const snapshotRows = publicPostsSnapshot as unknown as Record<string, any>[];
+const snapshotPosts = snapshotRows.map((row) => rowToPost(row, true));
+const postMemoryCache = new Map<string, { expiresAt: number; data: Post[] }>();
+const postSlugMemoryCache = new Map<string, { expiresAt: number; data: Post | null }>();
+const POST_MEMORY_TTL = 6 * 60 * 60 * 1000;
+
+function getSnapshotPosts(includeDrafts: boolean, sections: ("insights" | "coffee" | "how-to")[]): Post[] {
+  return snapshotPosts
+    .filter((post) => sections.includes(post.section || "insights") && (includeDrafts || !post.draft))
+    .slice()
+    .sort((a, b) => b.publishedDate.localeCompare(a.publishedDate));
+}
+
+function getSnapshotPostBySlug(slug: string): Post | null {
+  const normalised = slug.toLowerCase();
+  return snapshotPosts.find((post) => post.slug.toLowerCase() === normalised) || null;
+}
+
 const fetchPostsRaw = unstable_cache(async (
   includeDrafts: boolean,
   sections: ("insights" | "coffee" | "how-to")[]
 ): Promise<Post[]> => {
+  const cacheKey = `${includeDrafts ? "drafts" : "published"}:${sections.join(",")}`;
+  const memoryHit = postMemoryCache.get(cacheKey);
+  if (memoryHit && memoryHit.expiresAt > Date.now()) return memoryHit.data;
+
+  // The database is the source of truth. When Supabase signals its non-transient
+  // egress restriction, use the last public content snapshot instead of making
+  // every server render fail or repeatedly retrying the same blocked request.
+  if (isSupabaseQuotaBlocked()) {
+    const fallback = getSnapshotPosts(includeDrafts, sections);
+    postMemoryCache.set(cacheKey, { expiresAt: Date.now() + POST_MEMORY_TTL, data: fallback });
+    return fallback;
+  }
+
   const supabase = createPublicClient();
-  // Fetch smaller batches so a growing archive cannot time out as one
-  // large response. Retry transient errors, never cache a failed fetch as
-  // an empty (or partially loaded) archive.
   const pageSize = 50;
   const posts: Post[] = [];
   for (let offset = 0; ; offset += pageSize) {
     let page: Post[] | undefined;
     let lastError = "No data returned";
     for (let attempt = 0; attempt < 3; attempt++) {
-      // Archive/list pages need metadata, not the full HTML body.
-      // Excluding body reduces Supabase egress for homepage, category, tag,
-      // author and section listings. Full article pages still use getPostBySlug().
       const listColumns = [
         "id", "title", "excerpt", "primary_category_name", "categories_json",
         "tags_json", "author_name", "author_slug", "featured_image",
@@ -113,8 +141,8 @@ const fetchPostsRaw = unstable_cache(async (
         "status", "allow_comments", "section", "ai_summary", "key_takeaways",
         "faq", "definitions", "expert_insight", "comparison_table", "pros",
         "cons", "related_topics", "suggested_questions", "semantic_keywords",
-        "how_to_steps", "related_download_ids", "series_id", "series_name",
-        "series_slug", "series_order", "series_json", "slug"
+        "how_to_steps", "series_id", "series_name", "series_slug",
+        "series_order", "series_json", "slug"
       ].join(",");
       let query = supabase.from("posts_with_categories").select(listColumns)
         .order("published_at", { ascending: false })
@@ -127,28 +155,41 @@ const fetchPostsRaw = unstable_cache(async (
         break;
       }
       lastError = error?.message || "No data returned";
-      // Quota/billing restrictions are not transient. Retrying them multiplies
-      // failed requests without helping the visitor, so fail immediately.
-      const errorDetails = error
-        ? [error.message, error.code || "", "status" in error ? String(error.status) : ""].join(" ")
-        : lastError;
-      if (/402|exceed_egress_quota|egress.*quota/i.test(errorDetails)) break;
+      if (isSupabaseQuotaError(error || lastError)) {
+        markSupabaseQuotaBlocked();
+        const fallback = getSnapshotPosts(includeDrafts, sections);
+        postMemoryCache.set(cacheKey, { expiresAt: Date.now() + POST_MEMORY_TTL, data: fallback });
+        return fallback;
+      }
       if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 500 * (attempt + 1)));
     }
     if (!page) throw new Error(`Unable to load published articles (offset ${offset}): ${lastError}`);
     posts.push(...page);
-    if (page.length < pageSize) return posts;
+    if (page.length < pageSize) {
+      postMemoryCache.set(cacheKey, { expiresAt: Date.now() + POST_MEMORY_TTL, data: posts });
+      return posts;
+    }
   }
-}, ["public-posts-v5"], { revalidate: 21600, tags: ["posts"] });
+}, ["public-posts-v6"], { revalidate: 21600, tags: ["posts"] });
 
 export async function getAllPosts(
   includeDrafts = false,
   sections: ("insights" | "coffee" | "how-to")[] = ["insights"]
 ): Promise<Post[]> {
-  return fetchPostsRaw(includeDrafts, sections);
+  const stableSections = Array.from(new Set(sections)).sort() as ("insights" | "coffee" | "how-to")[];
+  return fetchPostsRaw(includeDrafts, stableSections);
 }
 
 const fetchPostBySlug = unstable_cache(async (slug: string): Promise<Post | null> => {
+  const cacheKey = slug.toLowerCase();
+  const memoryHit = postSlugMemoryCache.get(cacheKey);
+  if (memoryHit && memoryHit.expiresAt > Date.now()) return memoryHit.data;
+  if (isSupabaseQuotaBlocked()) {
+    const fallback = getSnapshotPostBySlug(slug);
+    postSlugMemoryCache.set(cacheKey, { expiresAt: Date.now() + POST_MEMORY_TTL, data: fallback });
+    return fallback;
+  }
+
   const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("posts_with_categories")
@@ -156,20 +197,40 @@ const fetchPostBySlug = unstable_cache(async (slug: string): Promise<Post | null
     .eq("slug", slug)
     .limit(1)
     .maybeSingle();
-  if (error) return null;
-  if (data) return rowToPost(data);
-  // Old indexed links sometimes use capital letters. Resolve the original
-  // published slug rather than returning 404; the page route will redirect
-  // to its lowercase canonical address where necessary.
+  if (error) {
+    if (isSupabaseQuotaError(error)) {
+      markSupabaseQuotaBlocked();
+      const fallback = getSnapshotPostBySlug(slug);
+      postSlugMemoryCache.set(cacheKey, { expiresAt: Date.now() + POST_MEMORY_TTL, data: fallback });
+      return fallback;
+    }
+    return null;
+  }
+  if (data) {
+    const post = rowToPost(data);
+    postSlugMemoryCache.set(cacheKey, { expiresAt: Date.now() + POST_MEMORY_TTL, data: post });
+    return post;
+  }
+
   const { data: caseInsensitivePost, error: fallbackError } = await supabase
     .from("posts_with_categories")
     .select("*")
     .ilike("slug", slug)
     .limit(1)
     .maybeSingle();
-  if (fallbackError || !caseInsensitivePost) return null;
-  return rowToPost(caseInsensitivePost);
-}, ["public-post-by-slug-v4"], { revalidate: 21600, tags: ["posts"] });
+  if (fallbackError) {
+    if (isSupabaseQuotaError(fallbackError)) {
+      markSupabaseQuotaBlocked();
+      const fallback = getSnapshotPostBySlug(slug);
+      postSlugMemoryCache.set(cacheKey, { expiresAt: Date.now() + POST_MEMORY_TTL, data: fallback });
+      return fallback;
+    }
+    return null;
+  }
+  const post = caseInsensitivePost ? rowToPost(caseInsensitivePost) : null;
+  postSlugMemoryCache.set(cacheKey, { expiresAt: Date.now() + POST_MEMORY_TTL, data: post });
+  return post;
+}, ["public-post-by-slug-v5"], { revalidate: 21600, tags: ["posts"] });
 
 export async function getPostBySlug(slug: string): Promise<Post | null> {
   return fetchPostBySlug(slug);
@@ -199,13 +260,17 @@ export function getPostCategories(post: Post): string[] {
 }
 
 export async function getRelatedPosts(post: Post, limit = 3): Promise<Post[]> {
-  const supabase = createPublicClient();
-  const { data: editorial } = await supabase.from('posts').select('related_post_ids').eq('id', post.id).maybeSingle();
-  const curatedIds: string[] = Array.isArray(editorial?.related_post_ids) ? editorial.related_post_ids : [];
+  let curatedIds: string[] = post.relatedPostIds || [];
+  if (curatedIds.length === 0 && !isSupabaseQuotaBlocked()) {
+    const supabase = createPublicClient();
+    const { data, error } = await supabase.from("posts").select("related_post_ids").eq("id", post.id).maybeSingle();
+    if (error && isSupabaseQuotaError(error)) markSupabaseQuotaBlocked();
+    if (Array.isArray(data?.related_post_ids)) curatedIds = data.related_post_ids;
+  }
   const all = await getAllPosts(false, ["insights", "coffee", "how-to"]);
-  const curated = curatedIds.map(id => all.find(p=>p.id===id)).filter((p):p is Post=>!!p && p.slug!==post.slug).slice(0,limit);
+  const curated = curatedIds.map((id) => all.find((p) => p.id === id)).filter((p): p is Post => !!p && p.slug !== post.slug).slice(0, limit);
   const scored = all
-    .filter((p) => p.slug !== post.slug && !curated.some(c=>c.id===p.id))
+    .filter((p) => p.slug !== post.slug && !curated.some((c) => c.id === p.id))
     .map((p) => {
       const sharedTags = p.tags.filter((t) => post.tags.includes(t)).length;
       const postCats = getPostCategories(post);
@@ -215,8 +280,7 @@ export async function getRelatedPosts(post: Post, limit = 3): Promise<Post[]> {
     })
     .filter((s) => s.score > 0)
     .sort((a, b) => b.score - a.score);
-
-  return [...curated, ...scored.slice(0, Math.max(0,limit-curated.length)).map((s) => s.post)];
+  return [...curated, ...scored.slice(0, Math.max(0, limit - curated.length)).map((s) => s.post)];
 }
 
 export async function getAllCategories(
@@ -277,39 +341,16 @@ export async function getPostsByAuthor(authorSlug: string): Promise<Post[]> {
   return posts.filter((p) => p.authorSlug === authorSlug);
 }
 
-/** All published posts in a series, ordered by that series' own part number. */
-const fetchSeriesPosts = unstable_cache(
-  async (seriesId: string): Promise<Post[]> => {
-    const supabase = createPublicClient();
-    const { data: assignments, error: assignmentError } = await supabase
-      .from("post_series")
-      .select("post_id, series_order")
-      .eq("series_id", seriesId);
-    if (assignmentError || !assignments?.length) return [];
-
-    const { data, error } = await supabase
-      .from("posts_with_categories")
-      .select("*")
-      .in("id", assignments.map((assignment) => assignment.post_id))
-      .eq("status", "published");
-    if (error || !data) return [];
-
-    const orderByPostId = new Map<string, number | null>(assignments.map((assignment): [string, number | null] => [assignment.post_id, assignment.series_order]));
-    return data
-      .map((row) => ({
-        ...rowToPost(row),
-        seriesOrder: orderByPostId.get(row.id) ?? undefined,
-      }))
-      .sort((a, b) => {
-        const aOrder = a.seriesOrder ?? Number.MAX_SAFE_INTEGER;
-        const bOrder = b.seriesOrder ?? Number.MAX_SAFE_INTEGER;
-        return aOrder - bOrder || a.publishedDate.localeCompare(b.publishedDate);
-      });
-  },
-  ["public-series-posts-v2"],
-  { revalidate: 21600, tags: ["posts"] }
-);
-
+/** Series membership is already present on the public post view, so use the cached
+    article archive instead of issuing extra database requests for every series page. */
 export async function getSeriesPosts(seriesId: string): Promise<Post[]> {
-  return fetchSeriesPosts(seriesId);
+  const all = await getAllPosts(false, ["insights", "coffee", "how-to"]);
+  return all
+    .filter((post) => post.seriesId === seriesId || post.series?.some((item) => item.id === seriesId))
+    .slice()
+    .sort((a, b) => {
+      const aOrder = a.series?.find((item) => item.id === seriesId)?.order ?? a.seriesOrder ?? Number.MAX_SAFE_INTEGER;
+      const bOrder = b.series?.find((item) => item.id === seriesId)?.order ?? b.seriesOrder ?? Number.MAX_SAFE_INTEGER;
+      return aOrder - bOrder || a.publishedDate.localeCompare(b.publishedDate);
+    });
 }

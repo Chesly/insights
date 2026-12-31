@@ -2,6 +2,7 @@ import { unstable_cache } from "next/cache";
 import { createPublicClient } from "./supabase/public";
 import type { Author } from "./types";
 import { siteConfig } from "./siteConfig";
+import { isSupabaseQuotaBlocked } from "./supabase/quota-state";
 
 export const defaultAuthor: Author = {
   slug: "chesly-silaule",
@@ -20,6 +21,7 @@ export const defaultAuthor: Author = {
 // persistent Data Cache instead of querying profiles on crawler/page hits.
 export const getAllAuthors = unstable_cache(
   async (): Promise<Author[]> => {
+    if (isSupabaseQuotaBlocked()) return [defaultAuthor];
     const supabase = createPublicClient();
     const { data, error } = await supabase
       .from("profiles")

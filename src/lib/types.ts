@@ -67,6 +67,8 @@ export interface PostFrontmatter {
       the automatic same-category/tag related-article matching, so an
       editor can link a post directly to the product it's selling. */
   relatedDownloadIds?: string[];
+  /** Editorially curated related article IDs. */
+  relatedPostIds?: string[];
 
   /** Groups this post into a numbered series (e.g. a 3-part conversation) —
       all optional since most posts don't belong to one. */

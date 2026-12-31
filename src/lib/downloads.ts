@@ -1,6 +1,8 @@
 import { unstable_cache } from "next/cache";
 import { createPublicClient } from "./supabase/public";
 import { slugify, type FaqItem } from "./types";
+import publicDownloadsSnapshot from "@/data/public-downloads-fallback.json";
+import { isSupabaseQuotaBlocked, markSupabaseQuotaBlocked, isSupabaseQuotaError } from "./supabase/quota-state";
 
 export interface DownloadItem {
   id: string;
@@ -75,7 +77,7 @@ function rowToDownload(row: any): DownloadItem {
     description: row.description || "",
     thumbnailUrl: row.thumbnail_url || "",
     // Keep private deliverable URLs out of public page props and RSC payloads.
-    hasDeliverable: Boolean(row.file_url || (row.bundle_files || []).length),
+    hasDeliverable: typeof row.hasDeliverable === "boolean" ? row.hasDeliverable : Boolean(row.file_url || (row.bundle_files || []).length),
     fileType: row.file_type || "other",
     category: row.category?.name,
     tier: row.tier === "premium" || row.tier === "paid" ? row.tier : "free",
@@ -103,17 +105,26 @@ function rowToDownload(row: any): DownloadItem {
   };
 }
 
+const snapshotDownloads = (publicDownloadsSnapshot as unknown as Record<string, any>[]).map(rowToDownload);
+
 export const getAllDownloads = unstable_cache(async (): Promise<DownloadItem[]> => {
+  // Keep the public catalogue available when Supabase blocks Data API egress.
+  // The fallback contains public product metadata only; private file URLs are
+  // deliberately excluded and download delivery still uses the authenticated API.
+  if (isSupabaseQuotaBlocked()) return snapshotDownloads;
+
   const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("downloads")
-    .select("*, category:categories(name)")
+    .select("id,slug,name,subtitle,description,thumbnail_url,file_url,file_type,category:categories(name),tier,price,compare_at_price,download_count,target_audience,solves,seo_title,meta_description,store_url,gallery_images,key_features,how_it_helps,why_you_need_it,tags,bundle_files,faq,related_download_ids,related_post_ids")
     .eq("is_published", true)
     .order("created_at", { ascending: false });
   if (error) {
-    // Do not turn a database failure into an empty catalogue. Throwing keeps
-    // Next.js from caching a false zero-result response; the page can recover
-    // automatically when Supabase is available again.
+    if (isSupabaseQuotaError(error)) {
+      markSupabaseQuotaBlocked();
+      console.warn("[downloads] Supabase egress is restricted; serving the public catalogue snapshot.");
+      return snapshotDownloads;
+    }
     console.error("[downloads] Failed to load published downloads:", error.message);
     throw new Error(`Failed to load published downloads: ${error.message}`);
   }
@@ -122,7 +133,7 @@ export const getAllDownloads = unstable_cache(async (): Promise<DownloadItem[]> 
     throw new Error("Supabase returned no data for the published downloads query.");
   }
   return data.map(rowToDownload);
-}, ["public-downloads-v2"], { revalidate: 300, tags: ["downloads"] });
+}, ["public-downloads-v3"], { revalidate: 21600, tags: ["downloads"] });
 
 export const getDownloadBySlug = unstable_cache(async (slug: string): Promise<DownloadItem | null> => {
   const all = await getAllDownloads();

@@ -1,9 +1,11 @@
 import { unstable_cache } from "next/cache";
 import { createPublicClient } from "./supabase/public";
 import type { Fact } from "@/types";
+import { isSupabaseQuotaBlocked } from "./supabase/quota-state";
 
 export const getAllFacts = unstable_cache(
   async (): Promise<Fact[]> => {
+    if (isSupabaseQuotaBlocked()) return [];
     const supabase = createPublicClient();
     const { data, error } = await supabase
       .from("facts")
