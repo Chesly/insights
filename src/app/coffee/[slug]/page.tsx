@@ -33,7 +33,9 @@ export async function generateMetadata({
   const url = `${siteConfig.url}/coffee/${post.slug}`;
 
   return {
-    title,
+    // Avoid automatically appending the site-wide title suffix to every Coffee article.
+    // The editorial SEO title is already complete and should be emitted exactly once.
+    title: { absolute: title },
     description,
     keywords: [...(post.keywords || []), ...(post.semanticKeywords || [])],
     authors: [{ name: post.author || siteConfig.owner.name }],

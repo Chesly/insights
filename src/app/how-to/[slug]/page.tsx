@@ -37,7 +37,8 @@ export async function generateMetadata({
   const url = `${siteConfig.url}/how-to/${post.slug}`;
 
   return {
-    title: conciseTitles[post.slug] ? { absolute: `${title} | Chesly.Tech` } : title,
+    // Use the complete editorial SEO title without a second site-wide suffix.
+    title: { absolute: title },
     description,
     keywords: [...(post.keywords || []), ...(post.semanticKeywords || [])],
     authors: [{ name: post.author || siteConfig.owner.name }],
